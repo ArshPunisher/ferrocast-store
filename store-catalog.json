@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "generated_at": 1796218426784,
+  "creators": [
+    {
+      "id": "ferrocast",
+      "name": "Ferrocast",
+      "handle": "@ferrocast",
+      "bio": "Official Ferrocast overlay themes, alerts and widgets.",
+      "verified": true,
+      "links": {
+        "website": "https://ferrocast.clearcraftlabs.com/",
+        "github": "https://github.com/ArshPunisher"
+      }
+    }
+  ],
+  "items": []
+}
