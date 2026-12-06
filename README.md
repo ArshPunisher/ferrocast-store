@@ -12,7 +12,7 @@ Packs here are original work only: no game characters, logos or art from games.
 
 ## Checks
 
-`tools/check_previews.py` fails when a preview picture is blank, or empty in the middle (an
+`tools/check_previews.py` fails when a preview picture is blank, or empty in the middle, or is an alert on a bare stage in a pack that also has scene shots (an
 in-game scene is a dark gradient with a webcam frame, nothing to show a buyer). Its three limits
 sit at half of the weakest real picture, and a test keeps it that way. It runs in CI
 (`.github/workflows/previews.yml`) and by hand: `python3 tools/check_previews.py` (needs

@@ -87,6 +87,23 @@ class CheckPreviewsTest(unittest.TestCase):
         self.assertEqual(len(bad_list), 1, bad_list)
         self.assertTrue(bad_list[0].startswith("a/bad.png"), bad_list)
 
+    def test_a_pack_with_scene_shots_carries_no_bare_stage_alert_shot(self) -> None:
+        # An alert shot is an alert on a plain blue-grey stage: fine for a pack that is only
+        # an alert, plain next to the scene shots of a theme (the owner, 6 Dec).
+        def asset(n: str) -> dict:
+            return {"name": n, "role": "preview", "mime": "image/png", "url": f"assets/{n}"}
+
+        catalog = {
+            "items": [
+                {"id": "theme", "assets": [asset("landscape-brb.webp"), asset("landscape-alert.webp")]},
+                {"id": "mascot", "assets": [asset("landscape-alert.webp")]},
+            ]
+        }
+        self.assertEqual(
+            cp.plain_alert_shots(catalog),
+            ["theme/landscape-alert.webp: an alert on a bare stage next to the pack's scene shots"],
+        )
+
     def test_every_real_picture_clears_each_limit_by_at_least_twice(self) -> None:
         # The gate must not sit on the edge of the real pictures: a re-encode or another ffmpeg
         # build moves a score a little, never by half.

@@ -113,10 +113,28 @@ def previews(catalog: dict) -> list[tuple[str, str, str]]:
     return out
 
 
+def plain_alert_shots(catalog: dict) -> list[str]:
+    """Alert shots (an alert on a plain blue-grey stage) in packs that also have scene shots.
+
+    They tell a buyer little next to a theme's own scenes; a pack that is only an alert keeps its
+    alert shot, as it has nothing else to show.
+    """
+    out = []
+    for item in catalog.get("items", []):
+        names = [a["name"] for a in item.get("assets", []) if a.get("role") == "preview"]
+        if any(not n.endswith("alert.webp") for n in names):
+            out += [
+                f"{item['id']}/{n}: an alert on a bare stage next to the pack's scene shots"
+                for n in names
+                if n.endswith("alert.webp")
+            ]
+    return out
+
+
 def check(store_dir: str, list_all: bool = False) -> list[str]:
     with open(os.path.join(store_dir, "store-catalog.json"), "rb") as f:
         catalog = json.load(f)
-    bad = []
+    bad = plain_alert_shots(catalog)
     for item_id, name, rel in previews(catalog):
         path = os.path.join(store_dir, rel)
         try:
