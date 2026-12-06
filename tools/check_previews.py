@@ -116,7 +116,9 @@ def previews(catalog: dict) -> list[tuple[str, str, str]]:
 # An alert shot is judged on a coarse grid: the alert covers a part of the scene, the rest of the
 # picture must still be that scene. Measured on the 23 real alert-over-scene shots: 0.46 to 0.90.
 # The same alerts on a bare stage, against the same scenes (6 tried): -0.26 to 0.34. The limit
-# sits between the two.
+# sits between the two. The reference is always the starting-soon shot (the one the alert shots are
+# drawn over), not "any scene": a bare stage scored 0.49 against Still Pond's in-game shot, so
+# accepting the best of all scenes would let it pass.
 SAME_W, SAME_H = 32, 18
 MIN_SAME_SCENE = 0.4
 
