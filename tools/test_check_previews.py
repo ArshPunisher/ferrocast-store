@@ -118,6 +118,42 @@ class CheckPreviewsTest(unittest.TestCase):
         self.assertIn("theme/landscape-alert:", out[0])
         self.assertIn("not over the pack's scene", out[0])
 
+    def scene_catalog(self, scenes: list[str], shots: list[str]) -> dict:
+        item = {
+            "id": "theme",
+            "preview": {"design": {"kind": "theme", "content": {"scenes": [{"key": k} for k in scenes]}}},
+            "assets": [{"name": n, "role": "preview", "url": f"assets/theme-{n}"} for n in shots],
+        }
+        return {"items": [item]}
+
+    def test_every_scene_a_theme_pack_counts_has_a_shot_in_each_shape(self) -> None:
+        keys = ["starting_soon", "in_game", "brb"]
+        ok = [f"landscape-{k}.webp" for k in keys] + [f"vertical-{k}.webp" for k in keys] + ["landscape-alert.webp"]
+        self.assertEqual(cp.scene_shots_complete(self.scene_catalog(keys, ok)), [])
+
+    def test_a_scene_without_a_shot_is_named(self) -> None:
+        keys = ["starting_soon", "in_game", "brb"]
+        shots = [f"landscape-{k}.webp" for k in keys if k != "in_game"] + [
+            f"vertical-{k}.webp" for k in keys if k != "brb"
+        ]
+        out = cp.scene_shots_complete(self.scene_catalog(keys, shots))
+        self.assertEqual(
+            out,
+            [
+                "theme: the in_game scene has no landscape shot",
+                "theme: the brb scene has no vertical shot",
+            ],
+        )
+
+    def test_a_pack_with_no_vertical_shots_is_not_asked_for_them(self) -> None:
+        self.assertEqual(
+            cp.scene_shots_complete(self.scene_catalog(["brb"], ["landscape-brb.webp"])),
+            [],
+        )
+
+    def test_a_pack_with_a_scene_and_no_shots_at_all_is_left_to_the_other_checks(self) -> None:
+        self.assertEqual(cp.scene_shots_complete(self.scene_catalog(["brb"], [])), [])
+
     def test_a_pack_with_scene_shots_must_have_an_alert_shot(self) -> None:
         make_webp(os.path.join(self.dir, "assets", "theme-landscape-brb.png"), "testsrc2=s=960x540:d=1")
         cat = self.alert_catalog(("theme", ["landscape-brb.png", "vertical-brb.png"]))

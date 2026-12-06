@@ -165,10 +165,33 @@ def alert_shots_over_scenes(catalog: dict, store_dir: str) -> list[str]:
     return out
 
 
+def scene_shots_complete(catalog: dict) -> list[str]:
+    """The Store window says "N scenes" and shows a thumbnail per scene: every scene of a theme pack
+    must have a wide shot, and a vertical one when the pack ships vertical shots at all."""
+    out = []
+    for item in catalog.get("items", []):
+        design = (item.get("preview") or {}).get("design") or {}
+        if design.get("kind") != "theme":
+            continue
+        keys = [s.get("key") for s in (design.get("content") or {}).get("scenes", []) if s.get("key")]
+        shots = {
+            os.path.splitext(a["name"])[0] for a in item.get("assets", []) if a.get("role") == "preview"
+        }
+        if not shots:
+            continue
+        for shape in ("landscape", "vertical"):
+            if shape == "vertical" and not any(k.startswith("vertical-") for k in shots):
+                continue
+            for key in keys:
+                if f"{shape}-{key}" not in shots:
+                    out.append(f"{item['id']}: the {key} scene has no {shape} shot")
+    return out
+
+
 def check(store_dir: str, list_all: bool = False) -> list[str]:
     with open(os.path.join(store_dir, "store-catalog.json"), "rb") as f:
         catalog = json.load(f)
-    bad = alert_shots_over_scenes(catalog, store_dir)
+    bad = scene_shots_complete(catalog) + alert_shots_over_scenes(catalog, store_dir)
     for item_id, name, rel in previews(catalog):
         path = os.path.join(store_dir, rel)
         try:
@@ -197,7 +220,8 @@ def main() -> int:
     for line in bad:
         print(f"BAD PREVIEW  {line}")
     if bad:
-        print(f"\n{len(bad)} preview picture(s) are blank or empty in the middle. Drop them with "
+        print(f"\n{len(bad)} preview problem(s): a picture is blank or empty, is missing for a scene, or is an "
+              "alert on a bare stage. Fix the picture with `store-add.py add --preview`, or drop a bad one with "
               "`store-add.py curate --drop-asset ITEM:NAME`.", file=sys.stderr)
         return 1
     print("All preview pictures hold enough detail.")
