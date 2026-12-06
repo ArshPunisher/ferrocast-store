@@ -113,28 +113,62 @@ def previews(catalog: dict) -> list[tuple[str, str, str]]:
     return out
 
 
-def plain_alert_shots(catalog: dict) -> list[str]:
-    """Alert shots (an alert on a plain blue-grey stage) in packs that also have scene shots.
+# An alert shot is judged on a coarse grid: the alert covers a part of the scene, the rest of the
+# picture must still be that scene. Measured on the 23 real alert-over-scene shots: 0.46 to 0.90.
+# The same alerts on a bare stage, against the same scenes (6 tried): -0.26 to 0.34. The limit
+# sits between the two.
+SAME_W, SAME_H = 32, 18
+MIN_SAME_SCENE = 0.4
 
-    They tell a buyer little next to a theme's own scenes; a pack that is only an alert keeps its
-    alert shot, as it has nothing else to show.
-    """
+
+def correlation(a: bytes, b: bytes) -> float:
+    """Pearson correlation of two equally long gray pictures; 0 when either is flat."""
+    n = len(a)
+    ma, mb = sum(a) / n, sum(b) / n
+    va = sum((x - ma) ** 2 for x in a)
+    vb = sum((y - mb) ** 2 for y in b)
+    if va == 0 or vb == 0:
+        return 0.0
+    return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / (va * vb) ** 0.5
+
+
+def alert_shots_over_scenes(catalog: dict, store_dir: str) -> list[str]:
+    """A pack with scene shots shows its alert drawn over its own scene (what it looks like on a
+    stream), never on a bare stage, which tells a buyer little next to the theme's scenes. A pack
+    that is only an alert has no scene to draw it over and keeps its stage shot."""
     out = []
     for item in catalog.get("items", []):
-        names = [a["name"] for a in item.get("assets", []) if a.get("role") == "preview"]
-        if any(not n.endswith("alert.webp") for n in names):
-            out += [
-                f"{item['id']}/{n}: an alert on a bare stage next to the pack's scene shots"
-                for n in names
-                if n.endswith("alert.webp")
-            ]
+        shots = {
+            os.path.splitext(a["name"])[0]: a["url"]
+            for a in item.get("assets", [])
+            if a.get("role") == "preview"
+        }
+        scenes = sorted(k for k in shots if k.startswith("landscape-") and k != "landscape-alert")
+        if not scenes:
+            continue
+        if "landscape-alert" not in shots:
+            out.append(f"{item['id']}: no alert shot over the pack's scene")
+            continue
+        ref = "landscape-starting_soon" if "landscape-starting_soon" in shots else scenes[0]
+        try:
+            alert = gray_pixels(os.path.join(store_dir, shots["landscape-alert"]), SAME_W, SAME_H)
+            scene = gray_pixels(os.path.join(store_dir, shots[ref]), SAME_W, SAME_H)
+        except PreviewError as err:
+            out.append(f"{item['id']}/landscape-alert: {err}")
+            continue
+        same = correlation(alert, scene)
+        if same < MIN_SAME_SCENE:
+            out.append(
+                f"{item['id']}/landscape-alert: not over the pack's scene (it matches the {ref[10:]} shot "
+                f"{same:.2f}, needs {MIN_SAME_SCENE:g})"
+            )
     return out
 
 
 def check(store_dir: str, list_all: bool = False) -> list[str]:
     with open(os.path.join(store_dir, "store-catalog.json"), "rb") as f:
         catalog = json.load(f)
-    bad = plain_alert_shots(catalog)
+    bad = alert_shots_over_scenes(catalog, store_dir)
     for item_id, name, rel in previews(catalog):
         path = os.path.join(store_dir, rel)
         try:

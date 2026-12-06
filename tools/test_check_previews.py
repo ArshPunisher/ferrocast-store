@@ -87,22 +87,46 @@ class CheckPreviewsTest(unittest.TestCase):
         self.assertEqual(len(bad_list), 1, bad_list)
         self.assertTrue(bad_list[0].startswith("a/bad.png"), bad_list)
 
-    def test_a_pack_with_scene_shots_carries_no_bare_stage_alert_shot(self) -> None:
-        # An alert shot is an alert on a plain blue-grey stage: fine for a pack that is only
-        # an alert, plain next to the scene shots of a theme (the owner, 6 Dec).
-        def asset(n: str) -> dict:
-            return {"name": n, "role": "preview", "mime": "image/png", "url": f"assets/{n}"}
+    # ---- alert shots: every pack with scene shots shows its alert over its own scene -------------
 
-        catalog = {
-            "items": [
-                {"id": "theme", "assets": [asset("landscape-brb.webp"), asset("landscape-alert.webp")]},
-                {"id": "mascot", "assets": [asset("landscape-alert.webp")]},
-            ]
-        }
-        self.assertEqual(
-            cp.plain_alert_shots(catalog),
-            ["theme/landscape-alert.webp: an alert on a bare stage next to the pack's scene shots"],
+    def alert_catalog(self, *packs: tuple[str, list[str]]) -> dict:
+        def asset(i: str, n: str) -> dict:
+            return {"name": n, "role": "preview", "mime": "image/png", "url": f"assets/{i}-{n}"}
+
+        return {"items": [{"id": i, "assets": [asset(i, n) for n in names]} for i, names in packs]}
+
+    def test_an_alert_shot_over_the_packs_own_scene_passes(self) -> None:
+        scene = "testsrc2=s=960x540:d=1"
+        make_webp(os.path.join(self.dir, "assets", "theme-landscape-starting_soon.png"), scene)
+        # The alert is a black card over the middle of the same scene.
+        make_webp(
+            os.path.join(self.dir, "assets", "theme-landscape-alert.png"),
+            scene + ",drawbox=x=200:y=300:w=560:h=200:color=black:t=fill",
         )
+        cat = self.alert_catalog(("theme", ["landscape-starting_soon.png", "landscape-alert.png"]))
+        self.assertEqual(cp.alert_shots_over_scenes(cat, self.dir), [])
+
+    def test_an_alert_on_a_bare_stage_is_refused_next_to_scene_shots(self) -> None:
+        make_webp(os.path.join(self.dir, "assets", "theme-landscape-starting_soon.png"), "testsrc2=s=960x540:d=1")
+        make_webp(
+            os.path.join(self.dir, "assets", "theme-landscape-alert.png"),
+            "color=c=0x1d2733:s=960x540,drawbox=x=200:y=300:w=560:h=200:color=0x889099:t=fill",
+        )
+        cat = self.alert_catalog(("theme", ["landscape-starting_soon.png", "landscape-alert.png"]))
+        out = cp.alert_shots_over_scenes(cat, self.dir)
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("theme/landscape-alert:", out[0])
+        self.assertIn("not over the pack's scene", out[0])
+
+    def test_a_pack_with_scene_shots_must_have_an_alert_shot(self) -> None:
+        make_webp(os.path.join(self.dir, "assets", "theme-landscape-brb.png"), "testsrc2=s=960x540:d=1")
+        cat = self.alert_catalog(("theme", ["landscape-brb.png", "vertical-brb.png"]))
+        self.assertEqual(cp.alert_shots_over_scenes(cat, self.dir), ["theme: no alert shot over the pack's scene"])
+
+    def test_a_pack_that_is_only_an_alert_keeps_its_stage_alert_shot(self) -> None:
+        make_webp(os.path.join(self.dir, "assets", "mascot-landscape-alert.png"), "color=c=0x1d2733:s=960x540")
+        cat = self.alert_catalog(("mascot", ["landscape-alert.png"]))
+        self.assertEqual(cp.alert_shots_over_scenes(cat, self.dir), [])
 
     def test_every_real_picture_clears_each_limit_by_at_least_twice(self) -> None:
         # The gate must not sit on the edge of the real pictures: a re-encode or another ffmpeg
