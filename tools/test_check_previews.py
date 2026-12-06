@@ -164,6 +164,78 @@ class CheckPreviewsTest(unittest.TestCase):
         cat = self.alert_catalog(("mascot", ["landscape-alert.png"]))
         self.assertEqual(cp.alert_shots_over_scenes(cat, self.dir), [])
 
+    # ---- in-game shots: drawn over the pack's OWN art, never one shared sunset ---------------------
+
+    def write_sunset(self, name: str, w: int = 960, h: int = 540) -> None:
+        """The shared sunset as a picture (a binary PGM, which ffmpeg reads), with a webcam frame on it."""
+        gw, gh = 96, 54
+        small = bytearray(cp.sunset_gray(gw, gh))
+        pgm = os.path.join(self.dir, "assets", name + ".pgm")
+        with open(pgm, "wb") as f:
+            f.write(f"P5 {gw} {gh} 255\n".encode() + bytes(small))
+        subprocess.run(
+            [cp.ffmpeg(), "-v", "error", "-y", "-i", pgm, "-vf", f"scale={w}:{h}", "-frames:v", "1",
+             os.path.join(self.dir, "assets", name)],
+            check=True,
+        )
+
+    def in_game_catalog(self, shape: str = "landscape") -> dict:
+        return self.alert_catalog(("theme", [f"{shape}-starting_soon.png", f"{shape}-in_game.png"]))
+
+    def test_an_in_game_shot_over_a_different_picture_passes(self) -> None:
+        art = "testsrc2=s=960x540:d=1"
+        make_webp(os.path.join(self.dir, "assets", "theme-landscape-starting_soon.png"), art)
+        make_webp(
+            os.path.join(self.dir, "assets", "theme-landscape-in_game.png"),
+            art + ",drawbox=x=700:y=330:w=240:h=200:color=0x889099:t=fill",
+        )
+        self.assertEqual(cp.in_game_shots_not_the_shared_sunset(self.in_game_catalog(), self.dir), [])
+
+    def test_an_in_game_shot_over_the_shared_sunset_is_refused(self) -> None:
+        make_webp(os.path.join(self.dir, "assets", "theme-landscape-starting_soon.png"), "testsrc2=s=960x540:d=1")
+        self.write_sunset("theme-landscape-in_game.png")
+        out = cp.in_game_shots_not_the_shared_sunset(self.in_game_catalog(), self.dir)
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("theme/landscape-in_game:", out[0])
+        self.assertIn("shared sunset", out[0])
+
+    def test_the_vertical_in_game_shot_is_checked_too(self) -> None:
+        make_webp(os.path.join(self.dir, "assets", "theme-vertical-starting_soon.png"), "testsrc2=s=540x960:d=1")
+        self.write_sunset("theme-vertical-in_game.png", 540, 960)
+        out = cp.in_game_shots_not_the_shared_sunset(self.in_game_catalog("vertical"), self.dir)
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("theme/vertical-in_game:", out[0])
+        self.assertIn("shared sunset", out[0])
+
+    def test_the_sunset_reference_matches_the_old_shared_backdrop(self) -> None:
+        # Sky purple at the top, bright at the horizon (about 61 %), dark sea below.
+        gray = cp.sunset_gray(32, 18)
+        row = lambda y: sum(gray[y * 32 : (y + 1) * 32]) / 32  # noqa: E731
+        self.assertLess(row(0), 60)
+        self.assertGreater(row(10), 170)
+        self.assertLess(row(17), 50)
+
+    def test_every_real_in_game_shot_is_clear_of_the_sunset_by_a_margin(self) -> None:
+        repo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+        with open(os.path.join(repo, "store-catalog.json"), "rb") as f:
+            catalog = json.load(f)
+        worst_corr, worst_cells, seen = -1.0, 0.0, 0
+        for item in catalog["items"]:
+            for a in item["assets"]:
+                if not a["name"].endswith("-in_game.webp"):
+                    continue
+                w, h = (cp.SAME_W, cp.SAME_H) if a["name"].startswith("landscape") else (cp.SAME_H, cp.SAME_W)
+                path = os.path.join(repo, a["url"])
+                worst_corr = max(worst_corr, cp.correlation(cp.gray_pixels(path, w, h), cp.sunset_gray(w, h)))
+                fw, fh = w * 3 // 2, h * 3 // 2
+                fine, ref = cp.gray_pixels(path, fw, fh), cp.sunset_gray(fw, fh)
+                worst_cells = max(worst_cells, sum(abs(x - y) <= cp.CELL_TOLERANCE for x, y in zip(fine, ref)) / len(fine))
+                seen += 1
+        self.assertGreaterEqual(seen, 46, "every theme pack has a wide and a vertical in-game shot")
+        # Clear of each limit by at least a tenth, so a re-encode cannot flip the result.
+        self.assertLessEqual(worst_corr, cp.MAX_SUNSET * 0.9)
+        self.assertLessEqual(worst_cells, cp.MAX_SUNSET_CELLS * 0.9)
+
     def test_every_real_picture_clears_each_limit_by_at_least_twice(self) -> None:
         # The gate must not sit on the edge of the real pictures: a re-encode or another ffmpeg
         # build moves a score a little, never by half.

@@ -30,15 +30,17 @@ BUSY_STD = 6.0
 
 # Three plain tests for "blank or near-empty". Each limit is set at HALF of the weakest real
 # picture in the catalog, so a normal re-encode or a different ffmpeg build cannot flip one
-# (measured on the 216 real scene pictures: weakest values 0.139, 1.17 and 13.3).
-#  - the share of blocks holding detail in the middle half of the picture (real: 0.139 or more)
-MIN_CENTER_SHARE = 0.07
+# (measured on the 259 real scene pictures: weakest values 0.111, 1.17 and 13.3; the 0.111 is
+# Paper Cut Spring's vertical in-game shot, soft paper hills over a light sky).
+#  - the share of blocks holding detail in the middle half of the picture (real: 0.111 or more)
+MIN_CENTER_SHARE = 0.055
 #  - how sharp the middle is: mean gray step between neighbouring pixels (real: 1.17 or more)
 MIN_CENTER_EDGE = 0.58
 #  - how much the brightness varies over the whole picture: a flat colour is near 0 (real: 13.3)
 MIN_STD = 6.0
 # Of the 46 in-game shots dropped from the first 26 packs (a dark gradient, a webcam frame in a
-# corner, one small label), these limits flag 40; the other 6 were dropped by hand. The check
+# corner, one small label), the earlier limits flagged 40 (the share limit has since come down from 0.07 to 0.055); the
+# other 6 were dropped by hand. The check
 # is a guard against a blank or empty picture shipping again, not a judge of taste.
 
 
@@ -167,6 +169,79 @@ def alert_shots_over_scenes(catalog: dict, store_dir: str) -> list[str]:
     return out
 
 
+# The in-game shot is drawn over the pack's OWN art (its starting-soon backdrop), so every pack
+# looks like itself. It once used one shared sunset behind every pack, which made all 23 in-game
+# thumbnails look alike. The check fails a shot that matches that sunset, wide or vertical, in
+# either of two ways (the webcam frame and labels cover part of the picture, so neither alone
+# reaches 1):
+#  - the picture correlates with the sunset's gray values (the 23 sunset shots: 0.70 to 0.95,
+#    except Paper Cut Spring, which draws its own paper; the 46 own-art shots: 0.55 at most);
+#  - or most cells are within a few gray levels of the sunset (sunset shots: 0.36 to 0.58, own
+#    art: 0.27 at most).
+# A shot is not compared with the starting-soon picture: that one carries a big title card and
+# dimming, and the match between the two proved too weak to judge (0.03 to 0.9 on real packs).
+MAX_SUNSET = 0.65
+MAX_SUNSET_CELLS = 0.32
+CELL_TOLERANCE = 14
+# The shared sunset, as it was drawn (a vertical gradient with a warm glow behind the horizon),
+# as gray values on a w x h grid.
+_SUNSET_STOPS = [
+    (0.0, (0x24, 0x1A, 0x55)), (0.26, (0x5F, 0x3A, 0x9A)), (0.50, (0xDF, 0x6F, 0x68)),
+    (0.61, (0xF7, 0xC3, 0x7A)), (0.614, (0x1F, 0x7A, 0x80)), (0.78, (0x0F, 0x3F, 0x4F)),
+    (1.0, (0x07, 0x1D, 0x2A)),
+]
+
+
+def sunset_gray(width: int, height: int) -> bytes:
+    out = bytearray()
+    for y in range(height):
+        t = (y + 0.5) / height
+        for (t0, c0), (t1, c1) in zip(_SUNSET_STOPS, _SUNSET_STOPS[1:]):
+            if t0 <= t <= t1:
+                f = (t - t0) / (t1 - t0) if t1 > t0 else 0.0
+                rgb = [c0[i] + (c1[i] - c0[i]) * f for i in range(3)]
+                break
+        for x in range(width):
+            glow = max(0.0, 1.0 - (((x + 0.5) / width - 0.5) / 0.46) ** 2 - ((t - 0.44) / 0.38) ** 2)
+            a = 0.62 * glow
+            r = rgb[0] * (1 - a) + 255 * a
+            g = rgb[1] * (1 - a) + 240 * a
+            b = rgb[2] * (1 - a) + 190 * a
+            out.append(int(0.299 * r + 0.587 * g + 0.114 * b))
+    return bytes(out)
+
+
+def in_game_shots_not_the_shared_sunset(catalog: dict, store_dir: str) -> list[str]:
+    """No in-game shot is drawn over the shared sunset that once sat behind every pack."""
+    out = []
+    for item in catalog.get("items", []):
+        shots = {
+            os.path.splitext(a["name"])[0]: a["url"]
+            for a in item.get("assets", [])
+            if a.get("role") == "preview"
+        }
+        for shape, (gw, gh) in (("landscape", (SAME_W, SAME_H)), ("vertical", (SAME_H, SAME_W))):
+            name = f"{shape}-in_game"
+            if name not in shots:
+                continue
+            path = os.path.join(store_dir, shots[name])
+            try:
+                coarse = gray_pixels(path, gw, gh)
+                fine = gray_pixels(path, gw * 3 // 2, gh * 3 // 2)
+            except PreviewError as err:
+                out.append(f"{item['id']}/{name}: {err}")
+                continue
+            ref_fine = sunset_gray(gw * 3 // 2, gh * 3 // 2)
+            corr = correlation(coarse, sunset_gray(gw, gh))
+            cells = sum(abs(x - y) <= CELL_TOLERANCE for x, y in zip(fine, ref_fine)) / len(fine)
+            if corr > MAX_SUNSET or cells > MAX_SUNSET_CELLS:
+                out.append(
+                    f"{item['id']}/{name}: drawn over the shared sunset, not the pack's own art "
+                    f"(matches it {corr:.2f}, {cells:.0%} of cells; limits {MAX_SUNSET:g} and {MAX_SUNSET_CELLS:.0%})"
+                )
+    return out
+
+
 def scene_shots_complete(catalog: dict) -> list[str]:
     """The Store window says "N scenes" and shows a thumbnail per scene: every scene of a theme pack
     must have a wide shot, and a vertical one when the pack ships vertical shots at all."""
@@ -193,7 +268,11 @@ def scene_shots_complete(catalog: dict) -> list[str]:
 def check(store_dir: str, list_all: bool = False) -> list[str]:
     with open(os.path.join(store_dir, "store-catalog.json"), "rb") as f:
         catalog = json.load(f)
-    bad = scene_shots_complete(catalog) + alert_shots_over_scenes(catalog, store_dir)
+    bad = (
+        scene_shots_complete(catalog)
+        + alert_shots_over_scenes(catalog, store_dir)
+        + in_game_shots_not_the_shared_sunset(catalog, store_dir)
+    )
     for item_id, name, rel in previews(catalog):
         path = os.path.join(store_dir, rel)
         try:
