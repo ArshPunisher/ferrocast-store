@@ -1,0 +1,23 @@
+name: Preview pictures
+
+# A pack's detail view shows its preview pictures. A blank or empty-in-the-middle shot (an
+# in-game scene is only a dark gradient with a webcam frame) tells the buyer nothing and must
+# not ship. This fails the push or pull request that adds one.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  previews:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg (decodes the pictures)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Check every preview picture
+        run: python3 tools/check_previews.py
+      - name: Test the check
+        run: python3 -m unittest tools.test_check_previews

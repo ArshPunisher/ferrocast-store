@@ -1,0 +1,89 @@
+"""Tests for tools/check_previews.py. The test pictures are PNGs made with ffmpeg (many ffmpeg builds can read WebP but not write it); the real catalog test reads the repository's WebP files."""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_previews as cp  # noqa: E402
+
+
+def make_webp(path: str, filter_graph: str, size: str = "960x540") -> None:
+    subprocess.run(
+        [cp.ffmpeg(), "-v", "error", "-y", "-f", "lavfi", "-i", f"{filter_graph}", "-frames:v", "1", path],
+        check=True,
+    )
+
+
+@unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg is needed to make and read the test pictures")
+class CheckPreviewsTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.dir = self._tmp.name
+        os.makedirs(os.path.join(self.dir, "assets"))
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def judge(self, name: str, graph: str):
+        path = os.path.join(self.dir, "assets", name)
+        make_webp(path, graph)
+        return cp.verdict(*cp.score(cp.gray_pixels(path, cp.W, cp.H)))
+
+    def test_a_flat_picture_is_refused(self) -> None:
+        self.assertIn("flat", self.judge("flat.png", "color=c=0x202830:s=960x540"))
+
+    def test_a_dark_gradient_with_only_edge_labels_is_refused_as_empty_in_the_middle(self) -> None:
+        # What an in-game scene looks like: a smooth gradient and a busy webcam frame in a corner.
+        graph = (
+            "gradients=s=960x540:c0=0x10141c:c1=0x2a3550:x0=0:y0=0:x1=960:y1=540,"
+            "drawbox=x=700:y=330:w=240:h=200:color=0x889099:t=fill,"
+            "drawbox=x=20:y=20:w=200:h=24:color=0xe0e0e0:t=fill"
+        )
+        self.assertIn("empty in the middle", self.judge("ingame.png", graph))
+
+    def test_a_picture_with_detail_in_the_middle_passes(self) -> None:
+        graph = "testsrc2=s=960x540:d=1"
+        self.assertIsNone(self.judge("scene.png", graph))
+
+    def test_a_file_that_is_not_a_picture_is_refused(self) -> None:
+        path = os.path.join(self.dir, "assets", "bad.png")
+        with open(path, "wb") as f:
+            f.write(b"not a picture")
+        with self.assertRaises(cp.PreviewError):
+            cp.gray_pixels(path, cp.W, cp.H)
+
+    def test_the_catalog_check_names_every_bad_picture_and_only_those(self) -> None:
+        good = os.path.join(self.dir, "assets", "a-good.png")
+        bad = os.path.join(self.dir, "assets", "a-bad.png")
+        make_webp(good, "testsrc2=s=960x540:d=1")
+        make_webp(bad, "color=c=0x101010:s=960x540")
+        catalog = {
+            "items": [
+                {
+                    "id": "a",
+                    "assets": [
+                        {"name": "good.png", "role": "preview", "mime": "image/png", "url": "assets/a-good.png"},
+                        {"name": "bad.png", "role": "preview", "mime": "image/png", "url": "assets/a-bad.png"},
+                        {"name": "loop.mp4", "role": "media", "mime": "video/mp4", "url": "assets/a-loop.mp4"},
+                    ],
+                }
+            ]
+        }
+        with open(os.path.join(self.dir, "store-catalog.json"), "w", encoding="utf-8") as f:
+            json.dump(catalog, f)
+        bad_list = cp.check(self.dir)
+        self.assertEqual(len(bad_list), 1, bad_list)
+        self.assertTrue(bad_list[0].startswith("a/bad.png"), bad_list)
+
+    def test_the_catalog_in_this_repository_passes(self) -> None:
+        repo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+        self.assertEqual(cp.check(repo), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
