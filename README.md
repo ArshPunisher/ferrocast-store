@@ -13,7 +13,8 @@ Packs here are original work only: no game characters, logos or art from games.
 ## Checks
 
 `tools/check_previews.py` fails when a preview picture is blank, or empty in the middle (an
-in-game scene is a dark gradient with a webcam frame, nothing to show a buyer). It runs in CI
+in-game scene is a dark gradient with a webcam frame, nothing to show a buyer). Its three limits
+sit at half of the weakest real picture, and a test keeps it that way. It runs in CI
 (`.github/workflows/previews.yml`) and by hand: `python3 tools/check_previews.py` (needs
 `ffmpeg`). Drop a bad picture with `store-add.py curate --drop-asset ITEM:NAME` (in the Ferrocast
 repository's `tools/`), which also features packs: `--feature ID` lists a pack first.

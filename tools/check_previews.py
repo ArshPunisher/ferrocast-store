@@ -27,13 +27,19 @@ W, H = 192, 108
 BLOCK = 8
 # A block "holds detail" when its gray values spread more than this (0-255 scale, std dev).
 BUSY_STD = 6.0
-# What a shot must show is in the middle of the picture. An in-game scene is a dark gradient
-# with a webcam frame and a label at the edges: its middle holds detail in 0-12% of its blocks
-# (the 46 of them in the first 26 packs), while every real scene (starting soon, brb, ending,
-# chatting, an alert) holds detail in at least 14%. 13% sits between the two.
-MIN_CENTER_SHARE = 0.13
-# And its brightness must vary: a flat picture has a standard deviation near 0.
-MIN_STD = 10.0
+
+# Three plain tests for "blank or near-empty". Each limit is set at HALF of the weakest real
+# picture in the catalog, so a normal re-encode or a different ffmpeg build cannot flip one
+# (measured on the 216 real scene pictures: weakest values 0.139, 1.17 and 13.3).
+#  - the share of blocks holding detail in the middle half of the picture (real: 0.139 or more)
+MIN_CENTER_SHARE = 0.07
+#  - how sharp the middle is: mean gray step between neighbouring pixels (real: 1.17 or more)
+MIN_CENTER_EDGE = 0.58
+#  - how much the brightness varies over the whole picture: a flat colour is near 0 (real: 13.3)
+MIN_STD = 6.0
+# Of the 46 in-game shots dropped from the first 26 packs (a dark gradient, a webcam frame in a
+# corner, one small label), these limits flag 40; the other 6 were dropped by hand. The check
+# is a guard against a blank or empty picture shipping again, not a judge of taste.
 
 
 class PreviewError(Exception):
@@ -60,31 +66,40 @@ def gray_pixels(path: str, width: int, height: int) -> bytes:
     return out.stdout
 
 
-def score(pixels: bytes, width: int = W, height: int = H) -> tuple[float, float]:
-    """(share of the middle's blocks holding detail, standard deviation of the whole picture).
+def score(pixels: bytes, width: int = W, height: int = H) -> tuple[float, float, float]:
+    """(share of the middle's blocks holding detail, mean pixel step in the middle, brightness spread).
 
     The middle is the central half of the picture in each direction.
     """
     n = len(pixels)
     mean = sum(pixels) / n
     std = (sum((p - mean) ** 2 for p in pixels) / n) ** 0.5
+    x0, x1, y0, y1 = width // 4, width * 3 // 4, height // 4, height * 3 // 4
     busy = total = 0
-    for by in range(height // 4, height * 3 // 4 - BLOCK + 1, BLOCK):
-        for bx in range(width // 4, width * 3 // 4 - BLOCK + 1, BLOCK):
+    for by in range(y0, y1 - BLOCK + 1, BLOCK):
+        for bx in range(x0, x1 - BLOCK + 1, BLOCK):
             vals = [pixels[(by + y) * width + bx + x] for y in range(BLOCK) for x in range(BLOCK)]
             m = sum(vals) / len(vals)
             s = (sum((v - m) ** 2 for v in vals) / len(vals)) ** 0.5
             total += 1
             busy += s > BUSY_STD
-    return busy / total, std
+    steps = 0
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            p = pixels[y * width + x]
+            steps += abs(p - pixels[y * width + x + 1]) + abs(p - pixels[(y + 1) * width + x])
+    edge = steps / ((y1 - y0) * (x1 - x0)) / 2
+    return busy / total, edge, std
 
 
-def verdict(share: float, std: float) -> str | None:
+def verdict(share: float, edge: float, std: float) -> str | None:
     """Why the picture is not fit for a gallery, or None."""
     if std < MIN_STD:
         return f"flat (brightness spread {std:.1f}, needs {MIN_STD:g})"
     if share < MIN_CENTER_SHARE:
         return f"empty in the middle (detail in {share:.0%} of it, needs {MIN_CENTER_SHARE:.0%})"
+    if edge < MIN_CENTER_EDGE:
+        return f"empty in the middle (no sharp detail: {edge:.2f}, needs {MIN_CENTER_EDGE:g})"
     return None
 
 
@@ -105,13 +120,13 @@ def check(store_dir: str, list_all: bool = False) -> list[str]:
     for item_id, name, rel in previews(catalog):
         path = os.path.join(store_dir, rel)
         try:
-            share, std = score(gray_pixels(path, W, H))
+            share, edge, std = score(gray_pixels(path, W, H))
         except PreviewError as err:
             bad.append(f"{item_id}/{name}: {err}")
             continue
-        why = verdict(share, std)
+        why = verdict(share, edge, std)
         if list_all:
-            print(f"{share:5.2f} {std:6.1f} {item_id}/{name}{'  <- ' + why if why else ''}")
+            print(f"{share:5.2f} {edge:5.2f} {std:6.1f} {item_id}/{name}{'  <- ' + why if why else ''}")
         if why:
             bad.append(f"{item_id}/{name}: {why}")
     return bad

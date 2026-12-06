@@ -34,6 +34,10 @@ class CheckPreviewsTest(unittest.TestCase):
         make_webp(path, graph)
         return cp.verdict(*cp.score(cp.gray_pixels(path, cp.W, cp.H)))
 
+    def judge_nearly_blank(self):
+        # A picture that is a flat colour plus faint noise: bright enough, but nothing to see.
+        return self.judge("faint.png", "color=c=0x202830:s=960x540,noise=alls=3:allf=t")
+
     def test_a_flat_picture_is_refused(self) -> None:
         self.assertIn("flat", self.judge("flat.png", "color=c=0x202830:s=960x540"))
 
@@ -45,6 +49,9 @@ class CheckPreviewsTest(unittest.TestCase):
             "drawbox=x=20:y=20:w=200:h=24:color=0xe0e0e0:t=fill"
         )
         self.assertIn("empty in the middle", self.judge("ingame.png", graph))
+
+    def test_a_nearly_blank_picture_with_faint_noise_is_refused(self) -> None:
+        self.assertIsNotNone(self.judge_nearly_blank())
 
     def test_a_picture_with_detail_in_the_middle_passes(self) -> None:
         graph = "testsrc2=s=960x540:d=1"
@@ -79,6 +86,18 @@ class CheckPreviewsTest(unittest.TestCase):
         bad_list = cp.check(self.dir)
         self.assertEqual(len(bad_list), 1, bad_list)
         self.assertTrue(bad_list[0].startswith("a/bad.png"), bad_list)
+
+    def test_every_real_picture_clears_each_limit_by_at_least_twice(self) -> None:
+        # The gate must not sit on the edge of the real pictures: a re-encode or another ffmpeg
+        # build moves a score a little, never by half.
+        repo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+        with open(os.path.join(repo, "store-catalog.json"), "rb") as f:
+            catalog = json.load(f)
+        scores = [cp.score(cp.gray_pixels(os.path.join(repo, rel), cp.W, cp.H)) for _, _, rel in cp.previews(catalog)]
+        self.assertTrue(scores)
+        self.assertGreaterEqual(min(s[0] for s in scores), 2 * cp.MIN_CENTER_SHARE * 0.99)
+        self.assertGreaterEqual(min(s[1] for s in scores), 2 * cp.MIN_CENTER_EDGE * 0.99)
+        self.assertGreaterEqual(min(s[2] for s in scores), 2 * cp.MIN_STD * 0.99)
 
     def test_the_catalog_in_this_repository_passes(self) -> None:
         repo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
