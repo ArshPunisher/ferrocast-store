@@ -30,18 +30,20 @@ BUSY_STD = 6.0
 
 # Three plain tests for "blank or near-empty". Each limit is set at HALF of the weakest real
 # picture in the catalog, so a normal re-encode or a different ffmpeg build cannot flip one
-# (measured on the 259 real scene pictures: weakest values 0.111, 1.17 and 13.3; the 0.111 is
+# (measured on the 259 real scene pictures: weakest values 0.111, 0.94 and 11.4; the 0.111 is
 # Paper Cut Spring's vertical in-game shot, soft paper hills over a light sky).
 #  - the share of blocks holding detail in the middle half of the picture (real: 0.111 or more)
 MIN_CENTER_SHARE = 0.055
-#  - how sharp the middle is: mean gray step between neighbouring pixels (real: 1.17 or more)
-MIN_CENTER_EDGE = 0.58
-#  - how much the brightness varies over the whole picture: a flat colour is near 0 (real: 13.3)
-MIN_STD = 6.0
+#  - how sharp the middle is: mean gray step between neighbouring pixels (real: 0.94 or more)
+MIN_CENTER_EDGE = 0.47
+#  - how much the brightness varies over the whole picture: a flat colour is near 0 (real: 11.4 or more)
+MIN_STD = 5.5
 # Of the 46 in-game shots dropped from the first 26 packs (a dark gradient, a webcam frame in a
-# corner, one small label), the earlier limits flagged 40 (the share limit has since come down from 0.07 to 0.055); the
-# other 6 were dropped by hand. The check
-# is a guard against a blank or empty picture shipping again, not a judge of taste.
+# corner, one small label), the first limits flagged 40; the other 6 were dropped by hand. Since
+# then the real pictures changed (art-only in-game and just-chatting shots, no camera), so the
+# limits were lowered to stay at half of the weakest real picture: share 0.07 to 0.055, edge 0.58
+# to 0.47, spread 6 to 5.5. The check is a guard against a blank or empty picture shipping again,
+# not a judge of taste.
 
 
 class PreviewError(Exception):
@@ -171,16 +173,13 @@ def alert_shots_over_scenes(catalog: dict, store_dir: str) -> list[str]:
 
 # The in-game shot is drawn over the pack's OWN art (its starting-soon backdrop), so every pack
 # looks like itself. It once used one shared sunset behind every pack, which made all 23 in-game
-# thumbnails look alike. The check fails a shot that matches that sunset, wide or vertical, in
-# either of two ways (the webcam frame and labels cover part of the picture, so neither alone
-# reaches 1):
-#  - the picture correlates with the sunset's gray values (the 23 sunset shots: 0.70 to 0.95,
-#    except Paper Cut Spring, which draws its own paper; the 46 own-art shots: 0.55 at most);
-#  - or most cells are within a few gray levels of the sunset (sunset shots: 0.36 to 0.58, own
-#    art: 0.27 at most).
+# thumbnails look alike. The check fails a shot that matches that sunset, wide or vertical: most
+# of its cells are within a few gray levels of the sunset's (the webcam frame and labels covered
+# part of the old pictures, so it never reached 1; the 46 sunset shots scored 0.36 to 0.58, the
+# 46 own-art shots 0.27 at most). The sunset's overall shape is not used: soft vertical
+# gradients (a pastel sky over green hills) correlate with it without being it.
 # A shot is not compared with the starting-soon picture: that one carries a big title card and
 # dimming, and the match between the two proved too weak to judge (0.03 to 0.9 on real packs).
-MAX_SUNSET = 0.65
 MAX_SUNSET_CELLS = 0.32
 CELL_TOLERANCE = 14
 # The shared sunset, as it was drawn (a vertical gradient with a warm glow behind the horizon),
@@ -220,25 +219,108 @@ def in_game_shots_not_the_shared_sunset(catalog: dict, store_dir: str) -> list[s
             for a in item.get("assets", [])
             if a.get("role") == "preview"
         }
-        for shape, (gw, gh) in (("landscape", (SAME_W, SAME_H)), ("vertical", (SAME_H, SAME_W))):
+        for shape, (gw, gh) in (("landscape", (48, 27)), ("vertical", (27, 48))):
             name = f"{shape}-in_game"
             if name not in shots:
                 continue
-            path = os.path.join(store_dir, shots[name])
             try:
-                coarse = gray_pixels(path, gw, gh)
-                fine = gray_pixels(path, gw * 3 // 2, gh * 3 // 2)
+                fine = gray_pixels(os.path.join(store_dir, shots[name]), gw, gh)
             except PreviewError as err:
                 out.append(f"{item['id']}/{name}: {err}")
                 continue
-            ref_fine = sunset_gray(gw * 3 // 2, gh * 3 // 2)
-            corr = correlation(coarse, sunset_gray(gw, gh))
-            cells = sum(abs(x - y) <= CELL_TOLERANCE for x, y in zip(fine, ref_fine)) / len(fine)
-            if corr > MAX_SUNSET or cells > MAX_SUNSET_CELLS:
+            ref = sunset_gray(gw, gh)
+            cells = sum(abs(x - y) <= CELL_TOLERANCE for x, y in zip(fine, ref)) / len(fine)
+            if cells > MAX_SUNSET_CELLS:
                 out.append(
                     f"{item['id']}/{name}: drawn over the shared sunset, not the pack's own art "
-                    f"(matches it {corr:.2f}, {cells:.0%} of cells; limits {MAX_SUNSET:g} and {MAX_SUNSET_CELLS:.0%})"
+                    f"({cells:.0%} of it matches the sunset; the limit is {MAX_SUNSET_CELLS:.0%})"
                 )
+    return out
+
+
+# The preview tool once drew a grey "camera" (a flat slate plate with a lighter head and
+# shoulders) behind every webcam frame. Owner, 6 Dec: it looks bad, the store shots show the
+# theme's art and bars only. The picture is searched for that stand-in: a solid block made only of
+# the three greys it used, filled almost completely, with the head colour in it. Real art can hold
+# some of those greys here and there, but never as one solid block.
+CAM_PLATE = (0x3A, 0x41, 0x4D)
+CAM_HEAD = (0x9A, 0xA3, 0xB0)
+CAM_BODY = (0x7D, 0x86, 0x94)
+CAM_TOLERANCE = 9
+CAM_MIN_AREA = 0.01  # of the whole picture
+CAM_MIN_FILL = 0.88  # of the block's own box
+CAM_MIN_HEAD = 12  # head-coloured pixels inside the block (on the 192x108 grid)
+
+
+def rgb_pixels(path: str, width: int, height: int) -> bytes:
+    """The picture as `width*height*3` RGB bytes, shrunk with area averaging."""
+    cmd = [
+        ffmpeg(), "-v", "error", "-i", path,
+        "-vf", f"scale={width}:{height}:flags=area,format=rgb24",
+        "-frames:v", "1", "-f", "rawvideo", "-",
+    ]
+    out = subprocess.run(cmd, capture_output=True, check=False)
+    if out.returncode != 0 or len(out.stdout) != width * height * 3:
+        raise PreviewError(f"{path}: can't be decoded ({out.stderr.decode(errors='replace').strip()[:120]})")
+    return out.stdout
+
+
+def has_camera_placeholder(rgb: bytes, width: int, height: int) -> bool:
+    """True when the picture holds the grey stand-in for a camera (see above)."""
+    def near(i: int, c: tuple[int, int, int]) -> bool:
+        return (
+            abs(rgb[i] - c[0]) <= CAM_TOLERANCE
+            and abs(rgb[i + 1] - c[1]) <= CAM_TOLERANCE
+            and abs(rgb[i + 2] - c[2]) <= CAM_TOLERANCE
+        )
+
+    n = width * height
+    kind = bytearray(n)  # 1 plate, 2 head or body
+    for p in range(n):
+        i = p * 3
+        if near(i, CAM_PLATE):
+            kind[p] = 1
+        elif near(i, CAM_HEAD):
+            kind[p] = 3
+        elif near(i, CAM_BODY):
+            kind[p] = 2
+    seen = bytearray(n)
+    for start in range(n):
+        if not kind[start] or seen[start]:
+            continue
+        stack = [start]
+        seen[start] = 1
+        count = heads = 0
+        x0 = x1 = start % width
+        y0 = y1 = start // width
+        while stack:
+            p = stack.pop()
+            count += 1
+            heads += kind[p] == 3
+            x, y = p % width, p // width
+            x0, x1, y0, y1 = min(x0, x), max(x1, x), min(y0, y), max(y1, y)
+            for q in (p - 1 if x else -1, p + 1 if x < width - 1 else -1, p - width, p + width):
+                if 0 <= q < n and kind[q] and not seen[q]:
+                    seen[q] = 1
+                    stack.append(q)
+        box = (x1 - x0 + 1) * (y1 - y0 + 1)
+        if count >= CAM_MIN_AREA * n and count / box >= CAM_MIN_FILL and heads >= CAM_MIN_HEAD:
+            return True
+    return False
+
+
+def camera_placeholders(catalog: dict, store_dir: str) -> list[str]:
+    """No preview picture shows the grey camera stand-in."""
+    out = []
+    for item_id, name, rel in previews(catalog):
+        w, h = (108, 192) if name.startswith("vertical-") else (192, 108)
+        try:
+            found = has_camera_placeholder(rgb_pixels(os.path.join(store_dir, rel), w, h), w, h)
+        except PreviewError as err:
+            out.append(f"{item_id}/{name}: {err}")
+            continue
+        if found:
+            out.append(f"{item_id}/{name}: shows the grey camera placeholder (shots show the art and bars only)")
     return out
 
 
@@ -272,6 +354,7 @@ def check(store_dir: str, list_all: bool = False) -> list[str]:
         scene_shots_complete(catalog)
         + alert_shots_over_scenes(catalog, store_dir)
         + in_game_shots_not_the_shared_sunset(catalog, store_dir)
+        + camera_placeholders(catalog, store_dir)
     )
     for item_id, name, rel in previews(catalog):
         path = os.path.join(store_dir, rel)

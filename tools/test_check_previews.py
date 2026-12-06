@@ -219,22 +219,74 @@ class CheckPreviewsTest(unittest.TestCase):
         repo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
         with open(os.path.join(repo, "store-catalog.json"), "rb") as f:
             catalog = json.load(f)
-        worst_corr, worst_cells, seen = -1.0, 0.0, 0
+        worst, seen = 0.0, 0
         for item in catalog["items"]:
             for a in item["assets"]:
                 if not a["name"].endswith("-in_game.webp"):
                     continue
-                w, h = (cp.SAME_W, cp.SAME_H) if a["name"].startswith("landscape") else (cp.SAME_H, cp.SAME_W)
-                path = os.path.join(repo, a["url"])
-                worst_corr = max(worst_corr, cp.correlation(cp.gray_pixels(path, w, h), cp.sunset_gray(w, h)))
-                fw, fh = w * 3 // 2, h * 3 // 2
-                fine, ref = cp.gray_pixels(path, fw, fh), cp.sunset_gray(fw, fh)
-                worst_cells = max(worst_cells, sum(abs(x - y) <= cp.CELL_TOLERANCE for x, y in zip(fine, ref)) / len(fine))
+                w, h = (48, 27) if a["name"].startswith("landscape") else (27, 48)
+                fine = cp.gray_pixels(os.path.join(repo, a["url"]), w, h)
+                ref = cp.sunset_gray(w, h)
+                worst = max(worst, sum(abs(x - y) <= cp.CELL_TOLERANCE for x, y in zip(fine, ref)) / len(fine))
                 seen += 1
         self.assertGreaterEqual(seen, 46, "every theme pack has a wide and a vertical in-game shot")
-        # Clear of each limit by at least a tenth, so a re-encode cannot flip the result.
-        self.assertLessEqual(worst_corr, cp.MAX_SUNSET * 0.9)
-        self.assertLessEqual(worst_cells, cp.MAX_SUNSET_CELLS * 0.9)
+        # Clear of the limit by at least a tenth, so a re-encode cannot flip the result.
+        self.assertLessEqual(worst, cp.MAX_SUNSET_CELLS * 0.9)
+
+    # ---- the grey camera stand-in must not show in any shot -------------------------------------
+
+    def camera_picture(self, name: str, base: str = "testsrc2=s=960x540:d=1") -> str:
+        """A picture with the old grey camera (slate plate, lighter head and shoulders) drawn on it."""
+        graph = (
+            f"{base},drawbox=x=600:y=300:w=320:h=200:color=0x3a414d:t=fill,"
+            "drawbox=x=730:y=330:w=60:h=60:color=0x9aa3b0:t=fill,"
+            "drawbox=x=700:y=400:w=120:h=100:color=0x7d8694:t=fill"
+        )
+        path = os.path.join(self.dir, "assets", name)
+        make_webp(path, graph)
+        return path
+
+    def test_the_grey_camera_stand_in_is_found(self) -> None:
+        path = self.camera_picture("cam.png")
+        self.assertTrue(cp.has_camera_placeholder(cp.rgb_pixels(path, 192, 108), 192, 108))
+
+    def test_a_picture_without_it_is_not_flagged(self) -> None:
+        path = os.path.join(self.dir, "assets", "art.png")
+        make_webp(path, "testsrc2=s=960x540:d=1")
+        self.assertFalse(cp.has_camera_placeholder(cp.rgb_pixels(path, 192, 108), 192, 108))
+
+    def test_the_same_greys_scattered_in_art_are_not_flagged(self) -> None:
+        # Many small patches of the stand-in's greys, never one solid block.
+        boxes = ",".join(
+            f"drawbox=x={20 + 90 * i}:y={30 + 60 * (i % 7)}:w=14:h=14:color={c}:t=fill"
+            for i, c in zip(range(10), ["0x3a414d", "0x9aa3b0", "0x7d8694"] * 4)
+        )
+        path = os.path.join(self.dir, "assets", "scatter.png")
+        make_webp(path, f"testsrc2=s=960x540:d=1,{boxes}")
+        self.assertFalse(cp.has_camera_placeholder(cp.rgb_pixels(path, 192, 108), 192, 108))
+
+    def test_a_vertical_shot_with_the_stand_in_is_named_by_the_catalog_check(self) -> None:
+        graph = (
+            "testsrc2=s=540x960:d=1,drawbox=x=60:y=120:w=360:h=480:color=0x3a414d:t=fill,"
+            "drawbox=x=200:y=200:w=90:h=90:color=0x9aa3b0:t=fill,drawbox=x=170:y=300:w=150:h=200:color=0x7d8694:t=fill"
+        )
+        make_webp(os.path.join(self.dir, "assets", "t-vertical-in_game.png"), graph)
+        make_webp(os.path.join(self.dir, "assets", "t-landscape-in_game.png"), "testsrc2=s=960x540:d=1")
+        cat = {
+            "items": [
+                {
+                    "id": "t",
+                    "assets": [
+                        {"name": n, "role": "preview", "mime": "image/png", "url": f"assets/t-{n}"}
+                        for n in ("vertical-in_game.png", "landscape-in_game.png")
+                    ],
+                }
+            ]
+        }
+        out = cp.camera_placeholders(cat, self.dir)
+        self.assertEqual(len(out), 1, out)
+        self.assertTrue(out[0].startswith("t/vertical-in_game.png:"), out)
+        self.assertIn("grey camera placeholder", out[0])
 
     def test_every_real_picture_clears_each_limit_by_at_least_twice(self) -> None:
         # The gate must not sit on the edge of the real pictures: a re-encode or another ffmpeg
