@@ -1,0 +1,1211 @@
+{
+  "pack": "fonts-latin",
+  "name": "Latin Fonts",
+  "version": "1.0.0",
+  "about": "60 display, sans, serif, handwritten, and monospace fonts for captions and titles.",
+  "assets": [
+    {
+      "path": "fonts/Bungee-Regular.ttf",
+      "kind": "font",
+      "title": "Bungee",
+      "tags": [
+        "display",
+        "bold",
+        "urban"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bungee/Bungee-Regular.ttf",
+      "sha256": "c4f5361ce120af3e6b9156d0bf379fa19cda2ea0cd18ac01fd99596c6bf66e3f",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bungee/OFL.txt",
+      "licence_sha256": "d5787a50dde5be6c6daecab9ed459939b1bc37cff0d0e00257eaf1ec2cf4c16c",
+      "author": "David Jonathan Ross"
+    },
+    {
+      "path": "fonts/BungeeShade-Regular.ttf",
+      "kind": "font",
+      "title": "Bungee Shade",
+      "tags": [
+        "display",
+        "3d",
+        "shadow"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bungeeshade/BungeeShade-Regular.ttf",
+      "sha256": "665c626082682b462f4e696308eafa7071c114da8f8ff3fb73a289c7ff7df482",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bungeeshade/OFL.txt",
+      "licence_sha256": "d5787a50dde5be6c6daecab9ed459939b1bc37cff0d0e00257eaf1ec2cf4c16c",
+      "author": "David Jonathan Ross"
+    },
+    {
+      "path": "fonts/BungeeInline-Regular.ttf",
+      "kind": "font",
+      "title": "Bungee Inline",
+      "tags": [
+        "display",
+        "inline",
+        "retro"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bungeeinline/BungeeInline-Regular.ttf",
+      "sha256": "5a07361627376971fa195e8500ec0fc5e0daf7df2f94ba8eb30d1b10ed7e0375",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bungeeinline/OFL.txt",
+      "licence_sha256": "d5787a50dde5be6c6daecab9ed459939b1bc37cff0d0e00257eaf1ec2cf4c16c",
+      "author": "David Jonathan Ross"
+    },
+    {
+      "path": "fonts/Righteous-Regular.ttf",
+      "kind": "font",
+      "title": "Righteous",
+      "tags": [
+        "display",
+        "futuristic",
+        "clean"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/righteous/Righteous-Regular.ttf",
+      "sha256": "2ffb3fe5c27d7e6571210b800448c4e234e651b46c6b4426c1bb567e5341348a",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/righteous/OFL.txt",
+      "licence_sha256": "1c5bc055869d5e9151ec7774082727db720ec4293c65be67f91a4bdcaeb02998",
+      "author": "Astigmatic"
+    },
+    {
+      "path": "fonts/RussoOne-Regular.ttf",
+      "kind": "font",
+      "title": "Russo One",
+      "tags": [
+        "display",
+        "gaming",
+        "bold"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/russoone/RussoOne-Regular.ttf",
+      "sha256": "bc0abcc660bd8b7ad3000ecb2898a27c58a29a50f7ec81652fa12e75148d09df",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/russoone/OFL.txt",
+      "licence_sha256": "3ac1301549523d9861fedca12871f24e575fbd26d520632fc00ba849b471d275",
+      "author": "Jovanny Lemonad"
+    },
+    {
+      "path": "fonts/TitanOne-Regular.ttf",
+      "kind": "font",
+      "title": "Titan One",
+      "tags": [
+        "display",
+        "chunky",
+        "playful"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/titanone/TitanOne-Regular.ttf",
+      "sha256": "563ff6de179bbd44bcd7d2a6c448d6dc3bf935834237cf1250e506e65cd86ff1",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/titanone/OFL.txt",
+      "licence_sha256": "61be7c29f4835e2be7243db12213d75d53ff028f29f4b493212a1688b1d3a1ba",
+      "author": "Rodrigo Fuenzalida"
+    },
+    {
+      "path": "fonts/BlackOpsOne-Regular.ttf",
+      "kind": "font",
+      "title": "Black Ops One",
+      "tags": [
+        "display",
+        "stencil",
+        "gaming"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/blackopsone/BlackOpsOne-Regular.ttf",
+      "sha256": "282a825b5f294377387e3969f765408157dbea8da0f5d0aae68c6bc704b145b3",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/blackopsone/OFL.txt",
+      "licence_sha256": "f67ca4a200424868ee8fcd5464d7b35ac1cbf7723f6bfdbd19a8524689fab9a8",
+      "author": "James Grieshaber, Eben Sorkin"
+    },
+    {
+      "path": "fonts/AlfaSlabOne-Regular.ttf",
+      "kind": "font",
+      "title": "Alfa Slab One",
+      "tags": [
+        "display",
+        "slab",
+        "heavy"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/alfaslabone/AlfaSlabOne-Regular.ttf",
+      "sha256": "28664afa698a3393bd5a29eec750230a0645c5301d62200e5f2d3a027fb2299d",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/alfaslabone/OFL.txt",
+      "licence_sha256": "e315abc82a78710c7242e2f2e6529651fd631d4d50e6ad98ea194f9b54c3d701",
+      "author": "JM Solé"
+    },
+    {
+      "path": "fonts/PassionOne-Black.ttf",
+      "kind": "font",
+      "title": "Passion One Black",
+      "tags": [
+        "display",
+        "bold",
+        "impact"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/passionone/PassionOne-Black.ttf",
+      "sha256": "c954dbac8835bf16f938f8d97fe1627d47aa122d60246169ff55cec772949e96",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/passionone/OFL.txt",
+      "licence_sha256": "36c285c5472c625901d4a13da7e31c5ea6126678d31d56cf95572c49f27c8950",
+      "author": "Fontstage"
+    },
+    {
+      "path": "fonts/Staatliches-Regular.ttf",
+      "kind": "font",
+      "title": "Staatliches",
+      "tags": [
+        "display",
+        "condensed",
+        "poster"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/staatliches/Staatliches-Regular.ttf",
+      "sha256": "8395212aa4c6c3534bd39a745d956305ff080c3f3ed73ba61e4fbaae951e55cc",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/staatliches/OFL.txt",
+      "licence_sha256": "72afba97d1ac9409a9fd3bb91a02a639427ca1988977909dad273e293a508d7e",
+      "author": "Brian LaRossa, Erica Carras"
+    },
+    {
+      "path": "fonts/Ultra-Regular.ttf",
+      "kind": "font",
+      "title": "Ultra",
+      "tags": [
+        "display",
+        "slab",
+        "heavy"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/ultra/Ultra-Regular.ttf",
+      "sha256": "9ee63cffbc379e5d4eb5fed6a0b94b770da919497e5cba4a227a6393dae0939e",
+      "licence": "Apache-2.0",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/ultra/LICENSE.txt",
+      "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "author": "Astigmatic"
+    },
+    {
+      "path": "fonts/FugazOne-Regular.ttf",
+      "kind": "font",
+      "title": "Fugaz One",
+      "tags": [
+        "display",
+        "italic",
+        "sport"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/fugazone/FugazOne-Regular.ttf",
+      "sha256": "14fd5becce8b0ae987e44b3f9fa9e3e6c87463e9585ac15db6c8271462068a62",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/fugazone/OFL.txt",
+      "licence_sha256": "5951473ab31533bfe1452bbcece47f237a5546c7e7d45ff1aec0289619623294",
+      "author": "LatinoType"
+    },
+    {
+      "path": "fonts/CarterOne.ttf",
+      "kind": "font",
+      "title": "Carter One",
+      "tags": [
+        "display",
+        "brush",
+        "bold"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/carterone/CarterOne.ttf",
+      "sha256": "9267b32e571924b5977a3bfb068726603a1eecf2af8dadbc4262e943b53959c8",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/carterone/OFL.txt",
+      "licence_sha256": "c4afe82f49c05689c40dd4e262803b29c6e611e7b4efd3a0418f574b2be79d9a",
+      "author": "Vernon Adams"
+    },
+    {
+      "path": "fonts/BowlbyOneSC-Regular.ttf",
+      "kind": "font",
+      "title": "Bowlby One SC",
+      "tags": [
+        "display",
+        "chunky",
+        "caps"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bowlbyonesc/BowlbyOneSC-Regular.ttf",
+      "sha256": "dc9f2325fb6bab327c26619a752b274b8f0f4022756d896450911e885609f071",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bowlbyonesc/OFL.txt",
+      "licence_sha256": "f3ee3eb20a9d565bee2bbc0d616de382a113327d7506565b2f3d3bee5f489375",
+      "author": "Vernon Adams"
+    },
+    {
+      "path": "fonts/ChangaOne-Regular.ttf",
+      "kind": "font",
+      "title": "Changa One",
+      "tags": [
+        "display",
+        "bold",
+        "headline"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/changaone/ChangaOne-Regular.ttf",
+      "sha256": "7ac4d26a3a45b4731904b59cbb8a9cc15b7b70d447fc2b5dda40ef17c5d2e16d",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/changaone/OFL.txt",
+      "licence_sha256": "67261c7ceb3e627da5c94d6617dac6da29bf36b910bee304a7680ad62e2c8b46",
+      "author": "Eduardo Tunni"
+    },
+    {
+      "path": "fonts/LilitaOne-Regular.ttf",
+      "kind": "font",
+      "title": "Lilita One",
+      "tags": [
+        "display",
+        "playful",
+        "rounded"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lilitaone/LilitaOne-Regular.ttf",
+      "sha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lilitaone/OFL.txt",
+      "licence_sha256": "255d5debbb80eb2ea762644311f266a279e8778f00156655a516e2b7781a63e1",
+      "author": "Juan Montoreano"
+    },
+    {
+      "path": "fonts/Rowdies-Bold.ttf",
+      "kind": "font",
+      "title": "Rowdies Bold",
+      "tags": [
+        "display",
+        "bold",
+        "expressive"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/rowdies/Rowdies-Bold.ttf",
+      "sha256": "e56ac3fe30e56243483083a6ba271387e332f77920e850ce7dc1baead4fbede2",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/rowdies/OFL.txt",
+      "licence_sha256": "c585309492415154b9ad6401a9e0c5d9e3f9b2e92b71146d968e5bd4305ac74b",
+      "author": "Jaikishan Patel"
+    },
+    {
+      "path": "fonts/SigmarOne-Regular.ttf",
+      "kind": "font",
+      "title": "Sigmar One",
+      "tags": [
+        "display",
+        "bold",
+        "poster"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/sigmarone/SigmarOne-Regular.ttf",
+      "sha256": "0817eb698a5c4aac2c07bb84be1ead806494c489da468db23f5ffd9bcf3f0970",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/sigmarone/OFL.txt",
+      "licence_sha256": "2db02cb5d05d5f8a003ffefce36a32a16520ad4cab9ed90635ff953b583e4e82",
+      "author": "Vernon Adams"
+    },
+    {
+      "path": "fonts/ConcertOne-Regular.ttf",
+      "kind": "font",
+      "title": "Concert One",
+      "tags": [
+        "display",
+        "rounded",
+        "warm"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/concertone/ConcertOne-Regular.ttf",
+      "sha256": "54e934724b90a9c20d53b25a8d17574a7631f8461e29c8462bd7b36d49fc1e78",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/concertone/OFL.txt",
+      "licence_sha256": "162a3b5c72cba845280a6f887c11d02984540b924510138c8b1eb473bcdafb6a",
+      "author": "Johan Kallas, Mihkel Virkus"
+    },
+    {
+      "path": "fonts/RubikMonoOne-Regular.ttf",
+      "kind": "font",
+      "title": "Rubik Mono One",
+      "tags": [
+        "display",
+        "mono",
+        "heavy"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/rubikmonoone/RubikMonoOne-Regular.ttf",
+      "sha256": "b22624b6a36e543e942106edfccd198c50b57b65b924bfe02a6f0a5699429e6b",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/rubikmonoone/OFL.txt",
+      "licence_sha256": "43d530580461a574f6dfed9e15af6a74e95f7c04d9bfa1174a63ff036e8eee07",
+      "author": "Hubert and Fischer"
+    },
+    {
+      "path": "fonts/Lato-Black.ttf",
+      "kind": "font",
+      "title": "Lato Black",
+      "tags": [
+        "sans",
+        "clean",
+        "modern"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lato/Lato-Black.ttf",
+      "sha256": "808c62839c62dbce7de689af7603666fc7f8b81e0df537d8a5212c87580d4337",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lato/OFL.txt",
+      "licence_sha256": "74ba064d03f1f1c4a952da936c3eb71866c34404916734de3cae73b34357e59e",
+      "author": "Łukasz Dziedzic"
+    },
+    {
+      "path": "fonts/Barlow-Black.ttf",
+      "kind": "font",
+      "title": "Barlow Black",
+      "tags": [
+        "sans",
+        "clean",
+        "geometric"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/barlow/Barlow-Black.ttf",
+      "sha256": "fc4f74e8475b181003f7597450c62d630622b417e367a6842972b286c49f9440",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/barlow/OFL.txt",
+      "licence_sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+      "author": "Jeremy Tribby"
+    },
+    {
+      "path": "fonts/BarlowCondensed-Black.ttf",
+      "kind": "font",
+      "title": "Barlow Condensed Black",
+      "tags": [
+        "sans",
+        "condensed",
+        "titles"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/barlowcondensed/BarlowCondensed-Black.ttf",
+      "sha256": "e74b750df582c608f35db467b711b2b60d2217618e85e60b72b42dfd00446cab",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/barlowcondensed/OFL.txt",
+      "licence_sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+      "author": "Jeremy Tribby"
+    },
+    {
+      "path": "fonts/TitilliumWeb-Black.ttf",
+      "kind": "font",
+      "title": "Titillium Web Black",
+      "tags": [
+        "sans",
+        "tech",
+        "sharp"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/titilliumweb/TitilliumWeb-Black.ttf",
+      "sha256": "6e064771c29aee4c79c9aebbd560db79faa71f4c1944ea27f12d82be8a04b1cb",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/titilliumweb/OFL.txt",
+      "licence_sha256": "c0562e066174197902a4a10606673d189f067970ef89c6013943b9cf182aadbc",
+      "author": "Accademia di Belle Arti di Urbino"
+    },
+    {
+      "path": "fonts/Rajdhani-Bold.ttf",
+      "kind": "font",
+      "title": "Rajdhani Bold",
+      "tags": [
+        "sans",
+        "gaming",
+        "hud"
+      ],
+      "scripts": [
+        "latin",
+        "devanagari"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/rajdhani/Rajdhani-Bold.ttf",
+      "sha256": "691470dd3286a14e9677940d0bf75796179841ba5215cbda1a2c8910a3226afd",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/rajdhani/OFL.txt",
+      "licence_sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f",
+      "author": "Indian Type Foundry"
+    },
+    {
+      "path": "fonts/Kanit-Black.ttf",
+      "kind": "font",
+      "title": "Kanit Black",
+      "tags": [
+        "sans",
+        "modern",
+        "bold"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/kanit/Kanit-Black.ttf",
+      "sha256": "5d290c2cc9926764bd782aa6abc47a8f55bd64641d0afb56e115ee522698ee7e",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/kanit/OFL.txt",
+      "licence_sha256": "eb998cc5a685b240cdb46a0b5747e70334c8c57bbd7b1f6b044d75719358df67",
+      "author": "Cadson Demak"
+    },
+    {
+      "path": "fonts/ChakraPetch-Bold.ttf",
+      "kind": "font",
+      "title": "Chakra Petch Bold",
+      "tags": [
+        "sans",
+        "esports",
+        "tech"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/chakrapetch/ChakraPetch-Bold.ttf",
+      "sha256": "65fbf76d95651697275e19db4d717c0e95a789ddd3476478b05292104db278a0",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/chakrapetch/OFL.txt",
+      "licence_sha256": "13831d02389d917d22fcfa6c79f98f8acbf61d230add0e73a4d4dc5f3bfb9e56",
+      "author": "Cadson Demak"
+    },
+    {
+      "path": "fonts/VarelaRound-Regular.ttf",
+      "kind": "font",
+      "title": "Varela Round",
+      "tags": [
+        "sans",
+        "rounded",
+        "soft"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/varelaround/VarelaRound-Regular.ttf",
+      "sha256": "e1e47eb66dbc2ddc106661338e712d9176c9e83c669a82fde155324823d03aa2",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/varelaround/OFL.txt",
+      "licence_sha256": "45446732635812510428bf1bad902a8b133f3c7348ad8593ecca90895595b278",
+      "author": "Joe Prince"
+    },
+    {
+      "path": "fonts/FjallaOne-Regular.ttf",
+      "kind": "font",
+      "title": "Fjalla One",
+      "tags": [
+        "sans",
+        "condensed",
+        "editorial"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/fjallaone/FjallaOne-Regular.ttf",
+      "sha256": "ce3b299625abe3c76f8acd235b57b3e07ac6ee2d550e106a4b4e4d60095ae2ba",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/fjallaone/OFL.txt",
+      "licence_sha256": "047c204476dacfeddbf93d33ab3d43ba82fb7e66e398fdacfce8e815e9a5c270",
+      "author": "Sorkin Type, Irina Smirnova"
+    },
+    {
+      "path": "fonts/SecularOne-Regular.ttf",
+      "kind": "font",
+      "title": "Secular One",
+      "tags": [
+        "sans",
+        "bold",
+        "clean"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/secularone/SecularOne-Regular.ttf",
+      "sha256": "2f45092a521db5042887941edfef73178ed7c5ba7fdfc5b6f581d44aab7b0234",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/secularone/OFL.txt",
+      "licence_sha256": "0b27313ffedb61d9941c5ba17c8b9ef5d2724c6e9aff41cd1ece24baed059eae",
+      "author": "Michal Sahar"
+    },
+    {
+      "path": "fonts/BakbakOne-Regular.ttf",
+      "kind": "font",
+      "title": "Bakbak One",
+      "tags": [
+        "display",
+        "bold",
+        "captions"
+      ],
+      "scripts": [
+        "latin",
+        "devanagari"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bakbakone/BakbakOne-Regular.ttf",
+      "sha256": "238dd2cf76f0fa33e02ea67c2f9697731378ad567503ca6b1f778778093ff84f",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bakbakone/OFL.txt",
+      "licence_sha256": "f2f87c78860447f0bba5f99a1ff7c7e53cc39ead09bc7f130432e58df66be8ff",
+      "author": "Saumya Kishore, Sanchit Sawaria"
+    },
+    {
+      "path": "fonts/Michroma-Regular.ttf",
+      "kind": "font",
+      "title": "Michroma",
+      "tags": [
+        "sans",
+        "scifi",
+        "wide"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/michroma/Michroma-Regular.ttf",
+      "sha256": "b62301163788bc5b7f8fcac0b74b184e34e1827e577b499ecb724da065098f87",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/michroma/OFL.txt",
+      "licence_sha256": "33c39ce59a45bfb0dae3280e98bdb46be59d6d68efc62d4dc5fae90a26d2f393",
+      "author": "Vernon Adams"
+    },
+    {
+      "path": "fonts/Electrolize-Regular.ttf",
+      "kind": "font",
+      "title": "Electrolize",
+      "tags": [
+        "sans",
+        "tech",
+        "hud"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/electrolize/Electrolize-Regular.ttf",
+      "sha256": "aa81ab9015fc0190bb5e68c50290565c7a4a723ddf32b88774aaff05cdd66bca",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/electrolize/OFL.txt",
+      "licence_sha256": "c4955dfe15a5db10326aa58ef767460c42cd12a3acdb3e698eee2704eb373d94",
+      "author": "Gaslight"
+    },
+    {
+      "path": "fonts/Audiowide-Regular.ttf",
+      "kind": "font",
+      "title": "Audiowide",
+      "tags": [
+        "display",
+        "scifi",
+        "gaming"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/audiowide/Audiowide-Regular.ttf",
+      "sha256": "c7c0f2b0f6fad8c623e31772ce79f94a4edb9321ffce9fce978ea892d20ae730",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/audiowide/OFL.txt",
+      "licence_sha256": "4fe01b13ffb41faa8f030d84843a95dab32792dfeeca7c072abbfd3f4d6896ad",
+      "author": "Astigmatic"
+    },
+    {
+      "path": "fonts/Syncopate-Bold.ttf",
+      "kind": "font",
+      "title": "Syncopate Bold",
+      "tags": [
+        "sans",
+        "wide",
+        "minimal"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/syncopate/Syncopate-Bold.ttf",
+      "sha256": "c71f5a40a83115518443c13474e5132804f4a91ce26e26fd9718cd3814ad4b2e",
+      "licence": "Apache-2.0",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/syncopate/LICENSE.txt",
+      "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "author": "Astigmatic"
+    },
+    {
+      "path": "fonts/PT_Sans-Web-Bold.ttf",
+      "kind": "font",
+      "title": "PT Sans Bold",
+      "tags": [
+        "sans",
+        "readable",
+        "subtitles"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/ptsans/PT_Sans-Web-Bold.ttf",
+      "sha256": "3128bd5ecf01816e59a23d54c57a7a6b14615b07db53ff277c77376010265b05",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/ptsans/OFL.txt",
+      "licence_sha256": "2758cf7a872827f39661cf8cc24188113c030447aefb5ca7145993650076ca8c",
+      "author": "ParaType"
+    },
+    {
+      "path": "fonts/DidactGothic-Regular.ttf",
+      "kind": "font",
+      "title": "Didact Gothic",
+      "tags": [
+        "sans",
+        "clean",
+        "minimal"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/didactgothic/DidactGothic-Regular.ttf",
+      "sha256": "b98f9e091b6337a86f4e0f69c94c31905e1e287782853f472e176b4e28d3f81f",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/didactgothic/OFL.txt",
+      "licence_sha256": "36e2f1debc9778bac79fac1a0cb5a5ef51c102f00b58ef7d8a05324144b68166",
+      "author": "Daniel Johnson, Cyreal"
+    },
+    {
+      "path": "fonts/Prompt-Black.ttf",
+      "kind": "font",
+      "title": "Prompt Black",
+      "tags": [
+        "sans",
+        "geometric",
+        "clean"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/prompt/Prompt-Black.ttf",
+      "sha256": "4fbb63f90ce9ea4214461942b521b13f6d2f7194a67de848363d829c3fdf3e66",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/prompt/OFL.txt",
+      "licence_sha256": "1d08c63944e639bbfe8a1b81e3c6a63836806c126b3573b9cda0db83fd27ffe9",
+      "author": "Cadson Demak"
+    },
+    {
+      "path": "fonts/Arvo-Bold.ttf",
+      "kind": "font",
+      "title": "Arvo Bold",
+      "tags": [
+        "serif",
+        "slab",
+        "editorial"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/arvo/Arvo-Bold.ttf",
+      "sha256": "6239b2edee762db0ab99343137c9ba15ae81fc843da2e76a0a395781748cc21f",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/arvo/OFL.txt",
+      "licence_sha256": "359671bf16c00cae69cb66d041296b2adc7a4becd73a463cb8c5e101d97c7986",
+      "author": "Anton Koovit"
+    },
+    {
+      "path": "fonts/PT_Serif-Web-Bold.ttf",
+      "kind": "font",
+      "title": "PT Serif Bold",
+      "tags": [
+        "serif",
+        "classic",
+        "editorial"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/ptserif/PT_Serif-Web-Bold.ttf",
+      "sha256": "038ba7336bd7ea14f12ad155bed51a4345cac5153275d521dec3ba04021c526e",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/ptserif/OFL.txt",
+      "licence_sha256": "ddf311c28ddf5a5ad9747649837346b67bed9d356789c3072bb27dbce49e514d",
+      "author": "ParaType"
+    },
+    {
+      "path": "fonts/AbrilFatface-Regular.ttf",
+      "kind": "font",
+      "title": "Abril Fatface",
+      "tags": [
+        "serif",
+        "display",
+        "fashion"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/abrilfatface/AbrilFatface-Regular.ttf",
+      "sha256": "5971d4a3758a922a9fedc7f6fb825a96341a2e718c45a4b2c9a6b417c8c4dbe9",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/abrilfatface/OFL.txt",
+      "licence_sha256": "aba8997e16b1e3888c6e855ba883c70d96bd4375bff8cb9c7ce0f097200f74b8",
+      "author": "TypeTogether"
+    },
+    {
+      "path": "fonts/Prata-Regular.ttf",
+      "kind": "font",
+      "title": "Prata",
+      "tags": [
+        "serif",
+        "elegant",
+        "editorial"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/prata/Prata-Regular.ttf",
+      "sha256": "3b2b880737be3bda5f03554297b758516876157c88f9e3b3bae8fa1fc96a2c2c",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/prata/OFL.txt",
+      "licence_sha256": "1e055d25bde41906cc2e1a08bc156e7776d5084e1640d75dbd0065a937b488e3",
+      "author": "Cyreal"
+    },
+    {
+      "path": "fonts/OldStandard-Bold.ttf",
+      "kind": "font",
+      "title": "Old Standard Bold",
+      "tags": [
+        "serif",
+        "classic",
+        "book"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/oldstandardtt/OldStandard-Bold.ttf",
+      "sha256": "7d831e9d799ad23ee98e889381a9db2a283b2dac7f228dd5c06071decb9c54db",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/oldstandardtt/OFL.txt",
+      "licence_sha256": "4faa2d9e2ce0a4b5b37e62ee6fafe474a539b31578f7214ed97cc3503aeb8ebd",
+      "author": "Alexey Kryukov"
+    },
+    {
+      "path": "fonts/CinzelDecorative-Black.ttf",
+      "kind": "font",
+      "title": "Cinzel Decorative Black",
+      "tags": [
+        "serif",
+        "cinematic",
+        "title"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/cinzeldecorative/CinzelDecorative-Black.ttf",
+      "sha256": "a6c1eb3e228f639a98aafd8a8e8a035582dd50ad5f8a84e9dcbc8664e7457114",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/cinzeldecorative/OFL.txt",
+      "licence_sha256": "1e5d6660366ddcfca4f2fc10e2acfba9fa4d97d40aec80d7dbfd41d730a420ae",
+      "author": "Natanael Gama"
+    },
+    {
+      "path": "fonts/Cutive-Regular.ttf",
+      "kind": "font",
+      "title": "Cutive",
+      "tags": [
+        "serif",
+        "slab",
+        "typewriter"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/cutive/Cutive-Regular.ttf",
+      "sha256": "8f0eb3280328c0051bbe725ce9d68c9117484b769cf68dbacec4343ae92ee031",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/cutive/OFL.txt",
+      "licence_sha256": "65a69f7322cb0f78169312f3656ac11b23f052fe2500d091ee04ca31535cc47a",
+      "author": "Vernon Adams"
+    },
+    {
+      "path": "fonts/VesperLibre-Bold.ttf",
+      "kind": "font",
+      "title": "Vesper Libre Heavy",
+      "tags": [
+        "serif",
+        "bold",
+        "editorial"
+      ],
+      "scripts": [
+        "latin",
+        "devanagari"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/vesperlibre/VesperLibre-Bold.ttf",
+      "sha256": "11e59ae4fd3d5276573f95cea3e7e2361756817b5029b49f43c66701f81d96f8",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/vesperlibre/OFL.txt",
+      "licence_sha256": "f3758ee70600ecd5450f01ea373204b202e048d0454c9db2d1175c5a5dd1e92f",
+      "author": "Mota Italic"
+    },
+    {
+      "path": "fonts/RammettoOne-Regular.ttf",
+      "kind": "font",
+      "title": "Rammetto One",
+      "tags": [
+        "display",
+        "chunky",
+        "retro"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/rammettoone/RammettoOne-Regular.ttf",
+      "sha256": "0063c5480f7868be5dd95dd668575643ff953199541dce65fe5a88310bd7733f",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/rammettoone/OFL.txt",
+      "licence_sha256": "88ae96c3cfcaea1d7d573675d7513c25716a048fdfa21f16768142ef235f9136",
+      "author": "Vernon Adams"
+    },
+    {
+      "path": "fonts/Monoton-Regular.ttf",
+      "kind": "font",
+      "title": "Monoton",
+      "tags": [
+        "display",
+        "neon",
+        "retro"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/monoton/Monoton-Regular.ttf",
+      "sha256": "951c4cea65ffede784a7c9672feec5d329a7e1e12216c42d53ecf36c90d04dea",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/monoton/OFL.txt",
+      "licence_sha256": "585c6d2da8bcd8ffa651e0016f2e992a6891b625143a46a1dacf00699a817d9a",
+      "author": "Vernon Adams"
+    },
+    {
+      "path": "fonts/Pacifico-Regular.ttf",
+      "kind": "font",
+      "title": "Pacifico",
+      "tags": [
+        "script",
+        "brush",
+        "warm"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/pacifico/Pacifico-Regular.ttf",
+      "sha256": "5b6c0d5334a7bf77dea52b975c5a0c408878c0f7115ed5b6fb151f634b7bf701",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/pacifico/OFL.txt",
+      "licence_sha256": "a47e5daeda73568969395c656823102678f2eefb0d7d7ecb47aac4cc17e42204",
+      "author": "Vernon Adams, Jacques Le Bailly, Botjo Nikoltchev, Ani Petrova"
+    },
+    {
+      "path": "fonts/PermanentMarker-Regular.ttf",
+      "kind": "font",
+      "title": "Permanent Marker",
+      "tags": [
+        "handwritten",
+        "marker",
+        "callout"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/permanentmarker/PermanentMarker-Regular.ttf",
+      "sha256": "28f82c8a7943cb8e9d599f8554da1d4fc75dbcf69b9885ad6c0611d20c6946c5",
+      "licence": "Apache-2.0",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/permanentmarker/LICENSE.txt",
+      "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "author": "Font Diner"
+    },
+    {
+      "path": "fonts/RockSalt-Regular.ttf",
+      "kind": "font",
+      "title": "Rock Salt",
+      "tags": [
+        "handwritten",
+        "brush",
+        "rough"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/rocksalt/RockSalt-Regular.ttf",
+      "sha256": "c5421d1ced1949488f29d11b75b7ef967abe2d870f816246bf18fdc0f3e29c96",
+      "licence": "Apache-2.0",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/rocksalt/LICENSE.txt",
+      "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "author": "Sideshow"
+    },
+    {
+      "path": "fonts/Satisfy-Regular.ttf",
+      "kind": "font",
+      "title": "Satisfy",
+      "tags": [
+        "script",
+        "brush",
+        "casual"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/satisfy/Satisfy-Regular.ttf",
+      "sha256": "55bb141a0a23a32278d5fa7fd2e853824faa173b94774660ebeddb106be07c80",
+      "licence": "Apache-2.0",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/satisfy/LICENSE.txt",
+      "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "author": "Sideshow"
+    },
+    {
+      "path": "fonts/Yellowtail-Regular.ttf",
+      "kind": "font",
+      "title": "Yellowtail",
+      "tags": [
+        "script",
+        "retro",
+        "brush"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/yellowtail/Yellowtail-Regular.ttf",
+      "sha256": "3e06841b13000975f3cc38aa84e326e601a4378a4c52d50b5e9fee3598c5d236",
+      "licence": "Apache-2.0",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/yellowtail/LICENSE.txt",
+      "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "author": "Astigmatic"
+    },
+    {
+      "path": "fonts/KaushanScript-Regular.ttf",
+      "kind": "font",
+      "title": "Kaushan Script",
+      "tags": [
+        "script",
+        "brush",
+        "energetic"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/kaushanscript/KaushanScript-Regular.ttf",
+      "sha256": "6d8d379d9bba98178bee476d68114c8f83812c18005ecccf679e70f60e03d8f6",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/kaushanscript/OFL.txt",
+      "licence_sha256": "3336bf5d4e7eedba48ecb831f37bf676e901c39f2e6a422cceadd9d2ffa55be8",
+      "author": "Impallari Type"
+    },
+    {
+      "path": "fonts/SpaceMono-Bold.ttf",
+      "kind": "font",
+      "title": "Space Mono Bold",
+      "tags": [
+        "mono",
+        "tech",
+        "editorial"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/spacemono/SpaceMono-Bold.ttf",
+      "sha256": "405e73d41afb7e5906efce206a326af5c956f38e255f35421c260e861e599c59",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/spacemono/OFL.txt",
+      "licence_sha256": "8e4ee42b2553e1e01504e61cb0d46d148cd8c9e5eacaa3622a7df2d4f2955b9f",
+      "author": "Colophon Foundry"
+    },
+    {
+      "path": "fonts/ShareTechMono-Regular.ttf",
+      "kind": "font",
+      "title": "Share Tech Mono",
+      "tags": [
+        "mono",
+        "hud",
+        "terminal"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/sharetechmono/ShareTechMono-Regular.ttf",
+      "sha256": "9ceab1f87414829af259c0f537573ae03ef7dd3147c0b27a36a1a0beb6732677",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/sharetechmono/OFL.txt",
+      "licence_sha256": "9d96f445b6e9c701428811d0177f894874f8d6f07ecc30d568c506542368f3ff",
+      "author": "Carrois Apostrophe"
+    },
+    {
+      "path": "fonts/VT323-Regular.ttf",
+      "kind": "font",
+      "title": "VT323",
+      "tags": [
+        "mono",
+        "pixel",
+        "retro"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/vt323/VT323-Regular.ttf",
+      "sha256": "cf4de751ada78ceac033dbe16a687742939995b77bc2a052ae17a4957958594d",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/vt323/OFL.txt",
+      "licence_sha256": "27d9af34210253e7ca1251fbace86c6f65b40031d6ce1a75493a1b2093631298",
+      "author": "Peter Hull"
+    },
+    {
+      "path": "fonts/PressStart2P-Regular.ttf",
+      "kind": "font",
+      "title": "Press Start 2P",
+      "tags": [
+        "mono",
+        "pixel",
+        "8bit"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/pressstart2p/PressStart2P-Regular.ttf",
+      "sha256": "034c77f1f05ec89421e4a63f0e3a4ca1ecf852cc6d2bf611f126f275728e017d",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/pressstart2p/OFL.txt",
+      "licence_sha256": "705960c3281a5765ecc0b59bd4ed7ca59eed165748076bc2fc3e8fdbfeb944b0",
+      "author": "CodeMan38"
+    },
+    {
+      "path": "fonts/CourierPrime-Bold.ttf",
+      "kind": "font",
+      "title": "Courier Prime Bold",
+      "tags": [
+        "mono",
+        "screenplay",
+        "typewriter"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/courierprime/CourierPrime-Bold.ttf",
+      "sha256": "ff1f38786c849d1c41fa8e447960abdb2bd75fdfb0cfcdeb524fad65a5af3638",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/courierprime/OFL.txt",
+      "licence_sha256": "9a755af092b494944c99f471be6fddd19b006a448fefdc4717e4ee0aa09a97b0",
+      "author": "Alan Dague-Greene"
+    },
+    {
+      "path": "fonts/SpecialElite-Regular.ttf",
+      "kind": "font",
+      "title": "Special Elite",
+      "tags": [
+        "mono",
+        "typewriter",
+        "vintage"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/specialelite/SpecialElite-Regular.ttf",
+      "sha256": "a776fcb4ceb8bdf03e2967688ebdad42680de5b91a7e62c17e718ae212d14bc4",
+      "licence": "Apache-2.0",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/specialelite/LICENSE.txt",
+      "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "author": "Astigmatic"
+    }
+  ]
+}

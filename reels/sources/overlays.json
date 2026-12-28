@@ -1,0 +1,502 @@
+{
+  "pack": "overlays",
+  "name": "Video Overlays",
+  "version": "1.0.0",
+  "about": "24 transparent PNG borders, vignettes, and seamless looping sprite-sheet overlays (film grain, dust, 3 light leaks, confetti, sparks, snow, rain, bokeh, speed lines, VHS, glitch, flash, hearts, fire, smoke).",
+  "assets": [
+    {
+      "path": "overlays/vignette_soft.png",
+      "kind": "overlay",
+      "title": "Soft Vignette",
+      "tags": [
+        "vignette",
+        "soft",
+        "dark",
+        "framing",
+        "cinematic"
+      ],
+      "source_type": "generated",
+      "generator": "vignette",
+      "params": {
+        "strength": 0.56,
+        "power": 2.0,
+        "inner": 0.44
+      },
+      "sha256": "4726051fed5973734ec7298222cee1eac79c6d40255451e83a8f27921c8ccef8",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/vignette_strong.png",
+      "kind": "overlay",
+      "title": "Strong Vignette",
+      "tags": [
+        "vignette",
+        "strong",
+        "dramatic",
+        "spotlight",
+        "cinematic"
+      ],
+      "source_type": "generated",
+      "generator": "vignette",
+      "params": {
+        "strength": 0.94,
+        "power": 1.7,
+        "inner": 0.3
+      },
+      "sha256": "ebce721787cec53959f65add8a178857c7afae44a27a5cfc91f41dd06083281c",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/frame_rec.png",
+      "kind": "overlay",
+      "title": "REC Viewfinder",
+      "tags": [
+        "frame",
+        "border",
+        "rec",
+        "camera",
+        "viewfinder"
+      ],
+      "source_type": "generated",
+      "generator": "frame_rec",
+      "params": {},
+      "sha256": "79f1b2333fb45442f4d7f95491fd6490294d633ca9b1da286386c94ab96638dd",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/frame_cinema.png",
+      "kind": "overlay",
+      "title": "Cinema Scope Bars",
+      "tags": [
+        "frame",
+        "border",
+        "cinema",
+        "letterbox",
+        "widescreen"
+      ],
+      "source_type": "generated",
+      "generator": "frame_cinema",
+      "params": {
+        "bar_h": 216
+      },
+      "sha256": "dd451faf625af120142a5d168bd3ae7b6582159d7c8910df620a88710bd10cd6",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/frame_film.png",
+      "kind": "overlay",
+      "title": "35mm Film Frame",
+      "tags": [
+        "frame",
+        "border",
+        "film",
+        "retro",
+        "sprocket"
+      ],
+      "source_type": "generated",
+      "generator": "frame_film",
+      "params": {},
+      "sha256": "6d99da83e71f205a6baffff2d94704f054aa40c181ea0d396c37f41322875c41",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/frame_neon.png",
+      "kind": "overlay",
+      "title": "Neon Glow Frame",
+      "tags": [
+        "frame",
+        "border",
+        "neon",
+        "glow",
+        "cyber"
+      ],
+      "source_type": "generated",
+      "generator": "frame_neon",
+      "params": {},
+      "sha256": "9dfd06fd8edfba33caa88e5f44ce28086d8a8c210e9aece34b0bf9c9e9e5687c",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/frame_prism.png",
+      "kind": "overlay",
+      "title": "Prism Edge Border",
+      "tags": [
+        "frame",
+        "border",
+        "prism",
+        "rainbow",
+        "glow"
+      ],
+      "source_type": "generated",
+      "generator": "prism_border",
+      "params": {},
+      "sha256": "48d39cc119e03033e910b4a6f8f5bf0a1d813a4389d3571fe19775db615218bb",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/film_grain.png",
+      "kind": "overlay",
+      "title": "Film Grain 16mm",
+      "tags": [
+        "grain",
+        "film",
+        "retro",
+        "texture",
+        "animated"
+      ],
+      "source_type": "generated",
+      "generator": "film_grain",
+      "params": {
+        "seed": 101
+      },
+      "sha256": "2817707d86fa6b2f7c0be168fcf448ff15fd53e311fe7231375fda771172f523",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/dust_scratches.png",
+      "kind": "overlay",
+      "title": "Dust & Scratches",
+      "tags": [
+        "dust",
+        "scratches",
+        "vintage",
+        "film",
+        "animated"
+      ],
+      "source_type": "generated",
+      "generator": "dust_scratches",
+      "params": {
+        "seed": 202
+      },
+      "sha256": "2caca02252f71af4d7029c789a0d16fd19e24f070e624ae690d74d55f87a4364",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/light_leak_warm.png",
+      "kind": "overlay",
+      "title": "Warm Light Leak",
+      "tags": [
+        "light",
+        "leak",
+        "warm",
+        "amber",
+        "flare"
+      ],
+      "source_type": "generated",
+      "generator": "light_leak",
+      "params": {
+        "palette": "warm"
+      },
+      "sha256": "3a339f72c158295ef0a15c8d15c9e9f97e833b39d26bc168c3c84a155f8b49cc",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/light_leak_cool.png",
+      "kind": "overlay",
+      "title": "Cool Light Leak",
+      "tags": [
+        "light",
+        "leak",
+        "cool",
+        "cyan",
+        "flare"
+      ],
+      "source_type": "generated",
+      "generator": "light_leak",
+      "params": {
+        "palette": "cool"
+      },
+      "sha256": "7a94a152f9e2204d5e2756e9de46fb8986bd36d0b384c188a7d3c22480eee1af",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/light_leak_rose.png",
+      "kind": "overlay",
+      "title": "Rose Light Leak",
+      "tags": [
+        "light",
+        "leak",
+        "rose",
+        "magenta",
+        "flare"
+      ],
+      "source_type": "generated",
+      "generator": "light_leak",
+      "params": {
+        "palette": "rose"
+      },
+      "sha256": "5c33da85a467071814906317c844dce0bdeb0c6c93ee41d50f777e0fbf3947eb",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/confetti.png",
+      "kind": "overlay",
+      "title": "Confetti Shower",
+      "tags": [
+        "confetti",
+        "party",
+        "celebration",
+        "colorful",
+        "animated"
+      ],
+      "source_type": "generated",
+      "generator": "confetti",
+      "params": {
+        "seed": 303
+      },
+      "sha256": "1ae0392744e164e400d1cb3091c6befdd8a428160425b66511996e85ab1292cc",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/sparks.png",
+      "kind": "overlay",
+      "title": "Rising Sparks",
+      "tags": [
+        "sparks",
+        "fire",
+        "embers",
+        "glow",
+        "animated"
+      ],
+      "source_type": "generated",
+      "generator": "sparks",
+      "params": {
+        "seed": 404
+      },
+      "sha256": "23646eb4065db1d923bfe3fd54125acea1d6d088d4454b28af07574ad2886207",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/speed_lines.png",
+      "kind": "overlay",
+      "title": "Anime Speed Lines",
+      "tags": [
+        "speed",
+        "lines",
+        "anime",
+        "action",
+        "hype"
+      ],
+      "source_type": "generated",
+      "generator": "speed_lines",
+      "params": {
+        "seed": 505
+      },
+      "sha256": "28e877c1906eba4b1e8dbfb8f58efb86cab9585da5457dbd5d22d673569c64ed",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/snow.png",
+      "kind": "overlay",
+      "title": "Winter Snowfall",
+      "tags": [
+        "snow",
+        "winter",
+        "cold",
+        "flakes",
+        "animated"
+      ],
+      "source_type": "generated",
+      "generator": "snow",
+      "params": {
+        "seed": 606
+      },
+      "sha256": "b23928889f90638634af2d863769dcb24e0bf1b4eae2b0532f1c49f2041bf1aa",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/rain.png",
+      "kind": "overlay",
+      "title": "Cinematic Rain",
+      "tags": [
+        "rain",
+        "storm",
+        "weather",
+        "drops",
+        "animated"
+      ],
+      "source_type": "generated",
+      "generator": "rain",
+      "params": {
+        "seed": 707
+      },
+      "sha256": "b494d6d88654093a3f9bca3d62d191160d9984c941b5f9a295972103f39cbcae",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/bokeh.png",
+      "kind": "overlay",
+      "title": "Golden Bokeh",
+      "tags": [
+        "bokeh",
+        "lights",
+        "blur",
+        "dreamy",
+        "animated"
+      ],
+      "source_type": "generated",
+      "generator": "bokeh",
+      "params": {
+        "seed": 808
+      },
+      "sha256": "83e7d974eda89d600dfaec98bfc9a8bd3869250f17bb6ebd0f9a8a08866fd960",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/vhs_lines.png",
+      "kind": "overlay",
+      "title": "VHS Tracking Lines",
+      "tags": [
+        "vhs",
+        "scanlines",
+        "retro",
+        "analog",
+        "tape"
+      ],
+      "source_type": "generated",
+      "generator": "vhs_lines",
+      "params": {
+        "seed": 909
+      },
+      "sha256": "33a06cf29769a98e11053355eda494b8a696e83676dec2198f231c8478273627",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/glitch_bars.png",
+      "kind": "overlay",
+      "title": "Glitch Bars",
+      "tags": [
+        "glitch",
+        "cyber",
+        "rgb",
+        "digital",
+        "tear"
+      ],
+      "source_type": "generated",
+      "generator": "glitch_bars",
+      "params": {
+        "seed": 1010
+      },
+      "sha256": "ae11abff3868b87a75d08387f8d2c9a7ab7953edbbe8dadb2768e49c1be7fb40",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/flash.png",
+      "kind": "overlay",
+      "title": "Camera Flash",
+      "tags": [
+        "flash",
+        "strobe",
+        "paparazzi",
+        "impact",
+        "flare"
+      ],
+      "source_type": "generated",
+      "generator": "flash",
+      "params": {},
+      "sha256": "dfb2e094d83456ac5b89325e4dde4a5600112cb949e4a95528f928debbb339f0",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/heart_burst.png",
+      "kind": "overlay",
+      "title": "Heart Burst",
+      "tags": [
+        "heart",
+        "love",
+        "burst",
+        "like",
+        "reaction"
+      ],
+      "source_type": "generated",
+      "generator": "heart_burst",
+      "params": {
+        "seed": 1111
+      },
+      "sha256": "04a6a52a27c66c433341847e64c4fad07cd6e7e607b2f12a54fc1569b2b8d6ce",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/fire_edge.png",
+      "kind": "overlay",
+      "title": "Fire Edge",
+      "tags": [
+        "fire",
+        "flames",
+        "border",
+        "heat",
+        "animated"
+      ],
+      "source_type": "generated",
+      "generator": "fire_edge",
+      "params": {},
+      "sha256": "2f8ace865c4de9134a0f52918b5eb89c18fdad97b38494756f5174e7cb89db44",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/smoke.png",
+      "kind": "overlay",
+      "title": "Drifting Smoke",
+      "tags": [
+        "smoke",
+        "fog",
+        "mist",
+        "moody",
+        "animated"
+      ],
+      "source_type": "generated",
+      "generator": "smoke",
+      "params": {},
+      "sha256": "84e1789a7c64c0c017a29899fdbe7253d00a571daf2d67bfdea5e247f817d1e2",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    }
+  ]
+}

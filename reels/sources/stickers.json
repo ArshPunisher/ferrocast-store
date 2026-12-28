@@ -1,0 +1,4180 @@
+{
+  "pack": "stickers",
+  "name": "Stickers & Shapes",
+  "version": "1.0.0",
+  "about": "200 Microsoft Fluent Emoji 3D PNGs plus 20 custom 512px arrows, circles, underlines, and speech bubbles.",
+  "assets": [
+    {
+      "path": "emoji/fire.png",
+      "kind": "sticker",
+      "title": "Fire",
+      "tags": [
+        "emoji",
+        "3d",
+        "fire"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fire/3D/fire_3d.png",
+      "sha256": "d56355132d73df1741edcf37cb4e21ad54f1c46eeb76fa17224607abf4128c3f",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/hundred_points.png",
+      "kind": "sticker",
+      "title": "Hundred Points",
+      "tags": [
+        "emoji",
+        "3d",
+        "hundred",
+        "points"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hundred%20points/3D/hundred_points_3d.png",
+      "sha256": "2c9411a425e60a538a7ee5125d21c9fa2610e827f8d38d0c953e5d8cda8562cf",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/rocket.png",
+      "kind": "sticker",
+      "title": "Rocket",
+      "tags": [
+        "emoji",
+        "3d",
+        "rocket"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rocket/3D/rocket_3d.png",
+      "sha256": "4636925a1dfc76a45dc83c08b983699d39143a0978f794a4e2dfb6cbffdcd7ab",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/tears_of_joy.png",
+      "kind": "sticker",
+      "title": "Tears Of Joy",
+      "tags": [
+        "emoji",
+        "3d",
+        "tears",
+        "of",
+        "joy"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Face%20with%20tears%20of%20joy/3D/face_with_tears_of_joy_3d.png",
+      "sha256": "8af20fb0c64c44a8d8c8d047c1410c5e529a37c3158d496832b380198ed2e9c3",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/rofl.png",
+      "kind": "sticker",
+      "title": "Rofl",
+      "tags": [
+        "emoji",
+        "3d",
+        "rofl"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rolling%20on%20the%20floor%20laughing/3D/rolling_on_the_floor_laughing_3d.png",
+      "sha256": "22ebfd950c4df297e784babe1e31bc1713144615f78cb0262c8dc2ce0da90ca0",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/skull.png",
+      "kind": "sticker",
+      "title": "Skull",
+      "tags": [
+        "emoji",
+        "3d",
+        "skull"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Skull/3D/skull_3d.png",
+      "sha256": "9920d9e79017306b7af9eef09117070ff7fde28d7711fdb4861c14c446b5bf45",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/exploding_head.png",
+      "kind": "sticker",
+      "title": "Exploding Head",
+      "tags": [
+        "emoji",
+        "3d",
+        "exploding",
+        "head"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Exploding%20head/3D/exploding_head_3d.png",
+      "sha256": "a915d5b325dbe3130fed54ebaf793777ab88b54c130560f8f3c17ad1af2bcdaf",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/eyes.png",
+      "kind": "sticker",
+      "title": "Eyes",
+      "tags": [
+        "emoji",
+        "3d",
+        "eyes"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Eyes/3D/eyes_3d.png",
+      "sha256": "b3049f399cb0947b423610f5876077efa86bc640fba5cb9d138b149773d4c793",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/clapping_hands.png",
+      "kind": "sticker",
+      "title": "Clapping Hands",
+      "tags": [
+        "emoji",
+        "3d",
+        "clapping",
+        "hands"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Clapping%20hands/Default/3D/clapping_hands_3d_default.png",
+      "sha256": "54075bd39fd3e1860ba39898d73e61096c0e0e633ac5e9840beefddaf1d75113",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/thumbs_up.png",
+      "kind": "sticker",
+      "title": "Thumbs Up",
+      "tags": [
+        "emoji",
+        "3d",
+        "thumbs",
+        "up"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Thumbs%20up/Default/3D/thumbs_up_3d_default.png",
+      "sha256": "a48dbe89a1a16969593db76f5bec45e9e537e0f090e7609caa8d9a3ff598d1d2",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/red_heart.png",
+      "kind": "sticker",
+      "title": "Red Heart",
+      "tags": [
+        "emoji",
+        "3d",
+        "red",
+        "heart"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Red%20heart/3D/red_heart_3d.png",
+      "sha256": "7218cb9f08ed1ef38fcd83fe699a1125d07f50725f4c87a68cb7c9f4efb3c32b",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/trophy.png",
+      "kind": "sticker",
+      "title": "Trophy",
+      "tags": [
+        "emoji",
+        "3d",
+        "trophy"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Trophy/3D/trophy_3d.png",
+      "sha256": "7c4a9805f354eb2aec35063a95a4043306efc726324c0d128883f24497857bbc",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/high_voltage.png",
+      "kind": "sticker",
+      "title": "High Voltage",
+      "tags": [
+        "emoji",
+        "3d",
+        "high",
+        "voltage"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/High%20voltage/3D/high_voltage_3d.png",
+      "sha256": "f8f9d3ed8a6f350f1e3f009fb8b3f3bcc20276c008b2ce391bef057ea062ca71",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/sparkles.png",
+      "kind": "sticker",
+      "title": "Sparkles",
+      "tags": [
+        "emoji",
+        "3d",
+        "sparkles"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sparkles/3D/sparkles_3d.png",
+      "sha256": "e4490c9ff74a3fd73a8f99c760d65b6ed51b8a3e4ad28da137fec050b77e1058",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/warning.png",
+      "kind": "sticker",
+      "title": "Warning",
+      "tags": [
+        "emoji",
+        "3d",
+        "warning"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Warning/3D/warning_3d.png",
+      "sha256": "318f534c5d93100443f6e48defc47d76140473d797087af5821587f0feb8003c",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/crown.png",
+      "kind": "sticker",
+      "title": "Crown",
+      "tags": [
+        "emoji",
+        "3d",
+        "crown"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Crown/3D/crown_3d.png",
+      "sha256": "817095bb1423468afa155317ba04ca333957d51757a8d3326856ee8707c0edd6",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/glowing_star.png",
+      "kind": "sticker",
+      "title": "Glowing Star",
+      "tags": [
+        "emoji",
+        "3d",
+        "glowing",
+        "star"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Glowing%20star/3D/glowing_star_3d.png",
+      "sha256": "a8041e122bfebbc72ff85c294568561ae77dc97ae322f747292c082901a3bef7",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/party_popper.png",
+      "kind": "sticker",
+      "title": "Party Popper",
+      "tags": [
+        "emoji",
+        "3d",
+        "party",
+        "popper"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Party%20popper/3D/party_popper_3d.png",
+      "sha256": "70a8e2f9daf1646be9e773751b7f3b6b281a2415cf29c3c3aeebd9c923cdc3e0",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/check_mark.png",
+      "kind": "sticker",
+      "title": "Check Mark",
+      "tags": [
+        "emoji",
+        "3d",
+        "check",
+        "mark"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Check%20mark%20button/3D/check_mark_button_3d.png",
+      "sha256": "256e3dd950cf1705ab72511ab242472b4bd7db519aa402a6182c1aaf8c58def9",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/stopwatch.png",
+      "kind": "sticker",
+      "title": "Stopwatch",
+      "tags": [
+        "emoji",
+        "3d",
+        "stopwatch"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Stopwatch/3D/stopwatch_3d.png",
+      "sha256": "8dc8f855072855723fde9ef8d6ce5b25db19102222b4a838bceea1e442bd78cf",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/heart_eyes.png",
+      "kind": "sticker",
+      "title": "Heart Eyes",
+      "tags": [
+        "emoji",
+        "3d",
+        "heart",
+        "eyes"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Smiling%20face%20with%20heart-eyes/3D/smiling_face_with_heart-eyes_3d.png",
+      "sha256": "2b5ab00dd73673faa86463eac8787b7fc366935c4d82a54451df33443190b9cc",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/sunglasses.png",
+      "kind": "sticker",
+      "title": "Sunglasses",
+      "tags": [
+        "emoji",
+        "3d",
+        "sunglasses"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Smiling%20face%20with%20sunglasses/3D/smiling_face_with_sunglasses_3d.png",
+      "sha256": "e98cb43a7a531289c82eb57441eb20cd88cb53b895c212d8e3abf05dd2647da1",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/star_struck.png",
+      "kind": "sticker",
+      "title": "Star Struck",
+      "tags": [
+        "emoji",
+        "3d",
+        "star",
+        "struck"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Star-struck/3D/star-struck_3d.png",
+      "sha256": "89a14e242892cbe067095b75eb51cd55692841bceb384a45a90f8f3f8b9b2e9b",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/screaming.png",
+      "kind": "sticker",
+      "title": "Screaming",
+      "tags": [
+        "emoji",
+        "3d",
+        "screaming"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Face%20screaming%20in%20fear/3D/face_screaming_in_fear_3d.png",
+      "sha256": "fe82efcca47346ff85d85b6e947f9c70dcb9e8ba463b1900053b23f1faf37789",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/astonished.png",
+      "kind": "sticker",
+      "title": "Astonished",
+      "tags": [
+        "emoji",
+        "3d",
+        "astonished"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Astonished%20face/3D/astonished_face_3d.png",
+      "sha256": "7b4fd7ff6da369b503ad95c4a33e984f6ba1fbd9e08f7851d9d5ad7e67c7c51f",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/flushed.png",
+      "kind": "sticker",
+      "title": "Flushed",
+      "tags": [
+        "emoji",
+        "3d",
+        "flushed"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Flushed%20face/3D/flushed_face_3d.png",
+      "sha256": "6058b2f5d07f7e3bfb569cbfc0d156b059bd672b53d467ca66ba3d64f81c5a9e",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/zany_face.png",
+      "kind": "sticker",
+      "title": "Zany Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "zany",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Zany%20face/3D/zany_face_3d.png",
+      "sha256": "3d7805655cb653c12dc4662a58dc447fadae80b29ffc2f5a28e3dbabba2f81da",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/winking_face.png",
+      "kind": "sticker",
+      "title": "Winking Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "winking",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Winking%20face/3D/winking_face_3d.png",
+      "sha256": "f14edbaa23f127ee6ee7c4a17b35969405a3c441b3f79c3356cc6406c1bf9ae4",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/thinking_face.png",
+      "kind": "sticker",
+      "title": "Thinking Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "thinking",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Thinking%20face/3D/thinking_face_3d.png",
+      "sha256": "cd29da5c3886e1e25726d3cf6ff79faa2f0d631b1c0873b115be287d358fc4be",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/shushing_face.png",
+      "kind": "sticker",
+      "title": "Shushing Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "shushing",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Shushing%20face/3D/shushing_face_3d.png",
+      "sha256": "0045661e6269e01b454cf9c54aea5c81e00891b76f36932046dc2a77502fe95b",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/smirking_face.png",
+      "kind": "sticker",
+      "title": "Smirking Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "smirking",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Smirking%20face/3D/smirking_face_3d.png",
+      "sha256": "bf047787b8a7984d1def106ff6fc92b9178fe32b8c2c2b775daec9bae56165b6",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/nerd_face.png",
+      "kind": "sticker",
+      "title": "Nerd Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "nerd",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Nerd%20face/3D/nerd_face_3d.png",
+      "sha256": "315caf53dc0f11091494c8cceacda4ef316ae2eb28e02d2cf95a7bb34bad806e",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/disguised_face.png",
+      "kind": "sticker",
+      "title": "Disguised Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "disguised",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Disguised%20face/3D/disguised_face_3d.png",
+      "sha256": "0a0848bf71468635f752d46be66d8c292b400ec6502f5b8f9e1898d55c41ae90",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/partying_face.png",
+      "kind": "sticker",
+      "title": "Partying Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "partying",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Partying%20face/3D/partying_face_3d.png",
+      "sha256": "e01bd94de6b85468f6e59da55d380985c363f6bc300b412d18290f143f7e44a9",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/pleading_face.png",
+      "kind": "sticker",
+      "title": "Pleading Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "pleading",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pleading%20face/3D/pleading_face_3d.png",
+      "sha256": "7dfc89c51118f0adecf886063b5eafce140a613075394ebe22ed9dd2bd9e9c4f",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/loudly_crying.png",
+      "kind": "sticker",
+      "title": "Loudly Crying",
+      "tags": [
+        "emoji",
+        "3d",
+        "loudly",
+        "crying"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Loudly%20crying%20face/3D/loudly_crying_face_3d.png",
+      "sha256": "9e7b740110d12731e7416c8958b88bfadd75e0e7121ab0245e581e8f70491e02",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/angry_face.png",
+      "kind": "sticker",
+      "title": "Angry Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "angry",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Angry%20face/3D/angry_face_3d.png",
+      "sha256": "7e1ae11f16a882e61391c42d860632525290d11d7e9bb5e8ecab02f63d305414",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/pouting_face.png",
+      "kind": "sticker",
+      "title": "Pouting Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "pouting",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pouting%20face/3D/pouting_face_3d.png",
+      "sha256": "053597c33ff5340a6971eaee06acfde543820375ca77652cc1fff3461f795c06",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/cursing_face.png",
+      "kind": "sticker",
+      "title": "Cursing Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "cursing",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Face%20with%20symbols%20on%20mouth/3D/face_with_symbols_on_mouth_3d.png",
+      "sha256": "94c3b5fe459640d3628667b607cb2b2a0d7df032da7322e3d0595a6b697cece7",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/hot_face.png",
+      "kind": "sticker",
+      "title": "Hot Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "hot",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hot%20face/3D/hot_face_3d.png",
+      "sha256": "6266103d439cfbe33857199b407d16b108bd68b452cb594f477167b7ff9a7059",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/cold_face.png",
+      "kind": "sticker",
+      "title": "Cold Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "cold",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cold%20face/3D/cold_face_3d.png",
+      "sha256": "0196625191a24519055a6eec8526b4c6b215197a93dc477a1f51657fa5486bad",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/woozy_face.png",
+      "kind": "sticker",
+      "title": "Woozy Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "woozy",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Woozy%20face/3D/woozy_face_3d.png",
+      "sha256": "8a5a340485347248c924baf1b6615eaae281d17be0b1abe92a6101c47295287b",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/knocked_out.png",
+      "kind": "sticker",
+      "title": "Knocked Out",
+      "tags": [
+        "emoji",
+        "3d",
+        "knocked",
+        "out"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Knocked-out%20face/3D/knocked-out_face_3d.png",
+      "sha256": "20f01fd74de2b3a4ebc3a60daedf84b379af57167d33fdd7af6bff9c6b197a61",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/sleeping_face.png",
+      "kind": "sticker",
+      "title": "Sleeping Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "sleeping",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sleeping%20face/3D/sleeping_face_3d.png",
+      "sha256": "c7d1cd5d04ae7214b6ae92b9802b6c860729c755da0020ccec22c7c8171f18fa",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/melting_face.png",
+      "kind": "sticker",
+      "title": "Melting Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "melting",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Melting%20face/3D/melting_face_3d.png",
+      "sha256": "39967c77e124e7f1e44043b3b98c634b2c09aca01b1cc5b52b7a6b563f7c99d8",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/peeking_eye.png",
+      "kind": "sticker",
+      "title": "Peeking Eye",
+      "tags": [
+        "emoji",
+        "3d",
+        "peeking",
+        "eye"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Face%20with%20peeking%20eye/3D/face_with_peeking_eye_3d.png",
+      "sha256": "f20bf09f252c389ba7908f26a2326e4f8a38ec4e58fb9d14bf5efb64191c0251",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/saluting_face.png",
+      "kind": "sticker",
+      "title": "Saluting Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "saluting",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Saluting%20face/3D/saluting_face_3d.png",
+      "sha256": "3a18f67e9cb6edaa18e9331451f9b93527aca574c52f9e6d896cce691e737b5a",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/halo_face.png",
+      "kind": "sticker",
+      "title": "Halo Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "halo",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Smiling%20face%20with%20halo/3D/smiling_face_with_halo_3d.png",
+      "sha256": "e8f119ffa91001b094448ae148ee6d29fbbdbf6d718b5669b670c75b61e2f03b",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/devil_smile.png",
+      "kind": "sticker",
+      "title": "Devil Smile",
+      "tags": [
+        "emoji",
+        "3d",
+        "devil",
+        "smile"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Smiling%20face%20with%20horns/3D/smiling_face_with_horns_3d.png",
+      "sha256": "bfb04bbb4b3179ff990ff9d94a49ff070332f7f7bf2dc3ea0799ba7000a147b1",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/clown_face.png",
+      "kind": "sticker",
+      "title": "Clown Face",
+      "tags": [
+        "emoji",
+        "3d",
+        "clown",
+        "face"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Clown%20face/3D/clown_face_3d.png",
+      "sha256": "9a4c1f94b7bc3fa43ce6695213dd8a001d972d4609bbd58d988bd7f9128db9c7",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/ghost.png",
+      "kind": "sticker",
+      "title": "Ghost",
+      "tags": [
+        "emoji",
+        "3d",
+        "ghost"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ghost/3D/ghost_3d.png",
+      "sha256": "2a07c00a4af13532717a201e201b7219f02ce91232ea86abd7e74cbf1b5fb42f",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/alien.png",
+      "kind": "sticker",
+      "title": "Alien",
+      "tags": [
+        "emoji",
+        "3d",
+        "alien"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Alien/3D/alien_3d.png",
+      "sha256": "7b2318a60f36814c289e92643cbfa8d72caac26d98e955d8cae196d3db9abddf",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/alien_monster.png",
+      "kind": "sticker",
+      "title": "Alien Monster",
+      "tags": [
+        "emoji",
+        "3d",
+        "alien",
+        "monster"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Alien%20monster/3D/alien_monster_3d.png",
+      "sha256": "b4c7568f82af02448cc9be488732e46a35417dc8954455983d72f05d568e9452",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/robot.png",
+      "kind": "sticker",
+      "title": "Robot",
+      "tags": [
+        "emoji",
+        "3d",
+        "robot"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Robot/3D/robot_3d.png",
+      "sha256": "3f9b5a00b53c8bddda36b6a3f68d00718d9d7d8c04f986a3248e55ae93a7961b",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/poop.png",
+      "kind": "sticker",
+      "title": "Poop",
+      "tags": [
+        "emoji",
+        "3d",
+        "poop"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pile%20of%20poo/3D/pile_of_poo_3d.png",
+      "sha256": "4cef7c6d6f48b0a96f9cd803417b7d63161c19e8247520b6a8a2ebe286237da8",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/heart_on_fire.png",
+      "kind": "sticker",
+      "title": "Heart On Fire",
+      "tags": [
+        "emoji",
+        "3d",
+        "heart",
+        "on",
+        "fire"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Heart%20on%20fire/3D/heart_on_fire_3d.png",
+      "sha256": "0dfc88192e5ea866be9300a568ca62e0505ea1878b8615c70e3f49fcb3c3da36",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/broken_heart.png",
+      "kind": "sticker",
+      "title": "Broken Heart",
+      "tags": [
+        "emoji",
+        "3d",
+        "broken",
+        "heart"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Broken%20heart/3D/broken_heart_3d.png",
+      "sha256": "d4f336d4cc70a2dd316ecb546995f9fbae3d80f3c9d236ad69046097bc80befb",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/sparkling_heart.png",
+      "kind": "sticker",
+      "title": "Sparkling Heart",
+      "tags": [
+        "emoji",
+        "3d",
+        "sparkling",
+        "heart"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sparkling%20heart/3D/sparkling_heart_3d.png",
+      "sha256": "c458860ef79e7baedd7346104fb1f6cd27f2be165200c94fb3d7781c75269ae7",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/growing_heart.png",
+      "kind": "sticker",
+      "title": "Growing Heart",
+      "tags": [
+        "emoji",
+        "3d",
+        "growing",
+        "heart"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Growing%20heart/3D/growing_heart_3d.png",
+      "sha256": "12b81e40030817b9d58a9270d624bf805b8a006f75287c2f2e74817f278f4938",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/two_hearts.png",
+      "kind": "sticker",
+      "title": "Two Hearts",
+      "tags": [
+        "emoji",
+        "3d",
+        "two",
+        "hearts"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Two%20hearts/3D/two_hearts_3d.png",
+      "sha256": "b882b5354fd3da839dfb0d2dc0481dfbedddd0d4e91eef43a4894580199dbad9",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/orange_heart.png",
+      "kind": "sticker",
+      "title": "Orange Heart",
+      "tags": [
+        "emoji",
+        "3d",
+        "orange",
+        "heart"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Orange%20heart/3D/orange_heart_3d.png",
+      "sha256": "623c508a92d4651817462f6ae0374c4ec62c2a88779b9306a95d80883b5618da",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/yellow_heart.png",
+      "kind": "sticker",
+      "title": "Yellow Heart",
+      "tags": [
+        "emoji",
+        "3d",
+        "yellow",
+        "heart"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Yellow%20heart/3D/yellow_heart_3d.png",
+      "sha256": "5258d02eff2080ffd5b28cbac16b8a9f579ec692eee5e8051ab8c80dd4c04fc6",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/green_heart.png",
+      "kind": "sticker",
+      "title": "Green Heart",
+      "tags": [
+        "emoji",
+        "3d",
+        "green",
+        "heart"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Green%20heart/3D/green_heart_3d.png",
+      "sha256": "0fd65dfc7eafc3006e78feacb45c18bcb52402385550b708679dd991c2f7d07f",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/blue_heart.png",
+      "kind": "sticker",
+      "title": "Blue Heart",
+      "tags": [
+        "emoji",
+        "3d",
+        "blue",
+        "heart"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Blue%20heart/3D/blue_heart_3d.png",
+      "sha256": "8aa6e1c088684e048c32f23bf66b5a23a95d65cbfda4592e3530c7cae7593a34",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/purple_heart.png",
+      "kind": "sticker",
+      "title": "Purple Heart",
+      "tags": [
+        "emoji",
+        "3d",
+        "purple",
+        "heart"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Purple%20heart/3D/purple_heart_3d.png",
+      "sha256": "183e6b57c851f7ede51732d61ddee9d36d2882c0e385c575da42553330d27619",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/white_heart.png",
+      "kind": "sticker",
+      "title": "White Heart",
+      "tags": [
+        "emoji",
+        "3d",
+        "white",
+        "heart"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/White%20heart/3D/white_heart_3d.png",
+      "sha256": "653fc282b8cec750a170a75b32cb413d9c4fb8f90ed32b9360299f8a30a45a77",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/black_heart.png",
+      "kind": "sticker",
+      "title": "Black Heart",
+      "tags": [
+        "emoji",
+        "3d",
+        "black",
+        "heart"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Black%20heart/3D/black_heart_3d.png",
+      "sha256": "6d6fb494995ef95b146fd3d4a4ba6c85b4b08f658c606e7dd3760e5d51f9976e",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/thumbs_down.png",
+      "kind": "sticker",
+      "title": "Thumbs Down",
+      "tags": [
+        "emoji",
+        "3d",
+        "thumbs",
+        "down"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Thumbs%20down/Default/3D/thumbs_down_3d_default.png",
+      "sha256": "12020dc8a616138d0ab3daa94008b97d0ed35dbdb1f0d80d5f17657e8aee492f",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/flexed_biceps.png",
+      "kind": "sticker",
+      "title": "Flexed Biceps",
+      "tags": [
+        "emoji",
+        "3d",
+        "flexed",
+        "biceps"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Flexed%20biceps/Default/3D/flexed_biceps_3d_default.png",
+      "sha256": "c765683c47844d18dd1daa38556f27347d059d7cf54b315a41403326f5af8a38",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/folded_hands.png",
+      "kind": "sticker",
+      "title": "Folded Hands",
+      "tags": [
+        "emoji",
+        "3d",
+        "folded",
+        "hands"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Folded%20hands/Default/3D/folded_hands_3d_default.png",
+      "sha256": "69090ea19b7741e691f878fe3f1649a8d18f42fc59e1912ea799bf4e35045039",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/raising_hands.png",
+      "kind": "sticker",
+      "title": "Raising Hands",
+      "tags": [
+        "emoji",
+        "3d",
+        "raising",
+        "hands"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Raising%20hands/Default/3D/raising_hands_3d_default.png",
+      "sha256": "e645fbc6c7e174cb74ce168e4ad7d360d3aecc56bbadabbcb51a6d80c9375992",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/waving_hand.png",
+      "kind": "sticker",
+      "title": "Waving Hand",
+      "tags": [
+        "emoji",
+        "3d",
+        "waving",
+        "hand"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Waving%20hand/Default/3D/waving_hand_3d_default.png",
+      "sha256": "fd8d684a2dd4bca71b53eea530ffa226fdd9a17a50b9bebec2788447477f0d39",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/ok_hand.png",
+      "kind": "sticker",
+      "title": "Ok Hand",
+      "tags": [
+        "emoji",
+        "3d",
+        "ok",
+        "hand"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ok%20hand/Default/3D/ok_hand_3d_default.png",
+      "sha256": "cb506278a6b54b1d60b7a9e513f1513aa1d1cd245f9cf7c14e930b3ee8cc8fa1",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/victory_hand.png",
+      "kind": "sticker",
+      "title": "Victory Hand",
+      "tags": [
+        "emoji",
+        "3d",
+        "victory",
+        "hand"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Victory%20hand/Default/3D/victory_hand_3d_default.png",
+      "sha256": "8b2a28bc1662f54491dec60f2c8ac867aae56784a2cc33e8a7b444942c5c74f1",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/crossed_fingers.png",
+      "kind": "sticker",
+      "title": "Crossed Fingers",
+      "tags": [
+        "emoji",
+        "3d",
+        "crossed",
+        "fingers"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Crossed%20fingers/Default/3D/crossed_fingers_3d_default.png",
+      "sha256": "cdbf02a0b55bf69c322578a35f55530f3e0cebec71bd274c53870d1e94bb3366",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/call_me_hand.png",
+      "kind": "sticker",
+      "title": "Call Me Hand",
+      "tags": [
+        "emoji",
+        "3d",
+        "call",
+        "me",
+        "hand"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Call%20me%20hand/Default/3D/call_me_hand_3d_default.png",
+      "sha256": "e282b9f9b016cf12b9129ef0b8705c1fe854f56faeba906b32534019377f9902",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/pinched_fingers.png",
+      "kind": "sticker",
+      "title": "Pinched Fingers",
+      "tags": [
+        "emoji",
+        "3d",
+        "pinched",
+        "fingers"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pinched%20fingers/Default/3D/pinched_fingers_3d_default.png",
+      "sha256": "654785fb6e5c26df24ba2157f6608c1498e47592976ed17612afb97c814ccfa2",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/pinching_hand.png",
+      "kind": "sticker",
+      "title": "Pinching Hand",
+      "tags": [
+        "emoji",
+        "3d",
+        "pinching",
+        "hand"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pinching%20hand/Default/3D/pinching_hand_3d_default.png",
+      "sha256": "9f0c3a8994ca20bf0871bc86cf58611ff75773e79166dea185732f8586b3b258",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/point_right.png",
+      "kind": "sticker",
+      "title": "Point Right",
+      "tags": [
+        "emoji",
+        "3d",
+        "point",
+        "right"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Backhand%20index%20pointing%20right/Default/3D/backhand_index_pointing_right_3d_default.png",
+      "sha256": "af6942496976b7e1ccb76da13b307576b83fcfa1c3153462dc190db7c96cee9d",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/point_left.png",
+      "kind": "sticker",
+      "title": "Point Left",
+      "tags": [
+        "emoji",
+        "3d",
+        "point",
+        "left"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Backhand%20index%20pointing%20left/Default/3D/backhand_index_pointing_left_3d_default.png",
+      "sha256": "1675f449d38145e54f2b3ffa8551d2b2a9b98efd64b54547c55471c0ce978f12",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/point_up.png",
+      "kind": "sticker",
+      "title": "Point Up",
+      "tags": [
+        "emoji",
+        "3d",
+        "point",
+        "up"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Backhand%20index%20pointing%20up/Default/3D/backhand_index_pointing_up_3d_default.png",
+      "sha256": "71a036d4d74cb61d92c037724dc1ba8696b07625d4692ef7edd47768f0d10c63",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/point_down.png",
+      "kind": "sticker",
+      "title": "Point Down",
+      "tags": [
+        "emoji",
+        "3d",
+        "point",
+        "down"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Backhand%20index%20pointing%20down/Default/3D/backhand_index_pointing_down_3d_default.png",
+      "sha256": "ace09c0778f6653b1254fe3040eacbfea1795195f19f598fb788f2ace3e00e1f",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/index_up.png",
+      "kind": "sticker",
+      "title": "Index Up",
+      "tags": [
+        "emoji",
+        "3d",
+        "index",
+        "up"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Index%20pointing%20up/Default/3D/index_pointing_up_3d_default.png",
+      "sha256": "01c60cb58d08f446877022f90c4083e8e8c651947db26ff7c35c218f1e54f0bb",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/love_you_gesture.png",
+      "kind": "sticker",
+      "title": "Love You Gesture",
+      "tags": [
+        "emoji",
+        "3d",
+        "love",
+        "you",
+        "gesture"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Love-you%20gesture/Default/3D/love-you_gesture_3d_default.png",
+      "sha256": "0928e36d745c4ab87f7309f6738da444ced2a8bb33069653f053f8b57b167144",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/brain.png",
+      "kind": "sticker",
+      "title": "Brain",
+      "tags": [
+        "emoji",
+        "3d",
+        "brain"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Brain/3D/brain_3d.png",
+      "sha256": "37906c3f0b0495215df114d72565a389496dc4c5b2af02398abf9dc7dc5a2a43",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/medal_1st.png",
+      "kind": "sticker",
+      "title": "Medal 1St",
+      "tags": [
+        "emoji",
+        "3d",
+        "medal",
+        "1st"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/1st%20place%20medal/3D/1st_place_medal_3d.png",
+      "sha256": "3f4dc5626b0e9f62585d317572e9c11d8ec64856c3e82f03c16c40be3a31dae5",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/medal_2nd.png",
+      "kind": "sticker",
+      "title": "Medal 2Nd",
+      "tags": [
+        "emoji",
+        "3d",
+        "medal",
+        "2nd"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/2nd%20place%20medal/3D/2nd_place_medal_3d.png",
+      "sha256": "cd9cea56595cdca5db22e0891499e5d1d033fb30bd03a77fe2836ecccbb97c80",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/medal_3rd.png",
+      "kind": "sticker",
+      "title": "Medal 3Rd",
+      "tags": [
+        "emoji",
+        "3d",
+        "medal",
+        "3rd"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/3rd%20place%20medal/3D/3rd_place_medal_3d.png",
+      "sha256": "b88e840433181b12ad1c1de0ab0e1fc84437b4c3f187f6a9e13013dfe4da7c32",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/sports_medal.png",
+      "kind": "sticker",
+      "title": "Sports Medal",
+      "tags": [
+        "emoji",
+        "3d",
+        "sports",
+        "medal"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sports%20medal/3D/sports_medal_3d.png",
+      "sha256": "7d62249a2978fb4be1bb6286d6dbd569e8cf1013d760ae89e7a38c63801c0f5c",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/military_medal.png",
+      "kind": "sticker",
+      "title": "Military Medal",
+      "tags": [
+        "emoji",
+        "3d",
+        "military",
+        "medal"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Military%20medal/3D/military_medal_3d.png",
+      "sha256": "47d4457eb1ca2c963a3f6708e5a29ec9e4d220b3450d81a0ca8709830bdab3d7",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/star.png",
+      "kind": "sticker",
+      "title": "Star",
+      "tags": [
+        "emoji",
+        "3d",
+        "star"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Star/3D/star_3d.png",
+      "sha256": "b935cdf502b69054bc2b08e7ba4e4eaba6499564a2041dd77d6291e21bf8cfe8",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/shooting_star.png",
+      "kind": "sticker",
+      "title": "Shooting Star",
+      "tags": [
+        "emoji",
+        "3d",
+        "shooting",
+        "star"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Shooting%20star/3D/shooting_star_3d.png",
+      "sha256": "780df133da58745c45b7da2f61e5fadba3c7eeb39ac8372d6703fd01190b47eb",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/dizzy_star.png",
+      "kind": "sticker",
+      "title": "Dizzy Star",
+      "tags": [
+        "emoji",
+        "3d",
+        "dizzy",
+        "star"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Dizzy/3D/dizzy_3d.png",
+      "sha256": "e32cf2e338b41862c0e8e4e60e198cc19146b9ae55e2d78f05b778aeaed594b5",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/collision.png",
+      "kind": "sticker",
+      "title": "Collision",
+      "tags": [
+        "emoji",
+        "3d",
+        "collision"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Collision/3D/collision_3d.png",
+      "sha256": "124ac1fc19f11512b0370197e6ddbd7b035f193df52c75e569f8e9059b7ccc13",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/bomb.png",
+      "kind": "sticker",
+      "title": "Bomb",
+      "tags": [
+        "emoji",
+        "3d",
+        "bomb"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bomb/3D/bomb_3d.png",
+      "sha256": "6f45a1da377130a4e0ace88be53d4753db221a60deebaf3375a27bae3874c3c7",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/firecracker.png",
+      "kind": "sticker",
+      "title": "Firecracker",
+      "tags": [
+        "emoji",
+        "3d",
+        "firecracker"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Firecracker/3D/firecracker_3d.png",
+      "sha256": "99f51785cc3d2b0e2132554d029de8f2672b1374a38f99fab0c92fdf7cd6633e",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/fireworks.png",
+      "kind": "sticker",
+      "title": "Fireworks",
+      "tags": [
+        "emoji",
+        "3d",
+        "fireworks"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fireworks/3D/fireworks_3d.png",
+      "sha256": "25838694c923a57e5c7912af18893d7eb031da0b1591a1c3e648a3e7807bfd2c",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/sparkler.png",
+      "kind": "sticker",
+      "title": "Sparkler",
+      "tags": [
+        "emoji",
+        "3d",
+        "sparkler"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sparkler/3D/sparkler_3d.png",
+      "sha256": "972a621d1e903152335c62ee1210f54356e3b219f0685d32c4ad01f5276a7778",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/confetti_ball.png",
+      "kind": "sticker",
+      "title": "Confetti Ball",
+      "tags": [
+        "emoji",
+        "3d",
+        "confetti",
+        "ball"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Confetti%20ball/3D/confetti_ball_3d.png",
+      "sha256": "92dc91f0566a3e103c71bf8e96ef693aa7509cf810b239203ae2d8b66a11bf0b",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/balloon.png",
+      "kind": "sticker",
+      "title": "Balloon",
+      "tags": [
+        "emoji",
+        "3d",
+        "balloon"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Balloon/3D/balloon_3d.png",
+      "sha256": "1f3ae11652b440750cfd3e724888b3827d8e9349367cea80e57e33fd45588215",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/wrapped_gift.png",
+      "kind": "sticker",
+      "title": "Wrapped Gift",
+      "tags": [
+        "emoji",
+        "3d",
+        "wrapped",
+        "gift"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Wrapped%20gift/3D/wrapped_gift_3d.png",
+      "sha256": "fc9c446401c9fb347f4e9f47e6023247208126047d9ec32059d5e14e127fb562",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/mirror_ball.png",
+      "kind": "sticker",
+      "title": "Mirror Ball",
+      "tags": [
+        "emoji",
+        "3d",
+        "mirror",
+        "ball"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mirror%20ball/3D/mirror_ball_3d.png",
+      "sha256": "128ceb2aee9555fd12ba2790f2f94d8ae89bd641fe6459857b9247bb6326fc77",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/bullseye.png",
+      "kind": "sticker",
+      "title": "Bullseye",
+      "tags": [
+        "emoji",
+        "3d",
+        "bullseye"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bullseye/3D/bullseye_3d.png",
+      "sha256": "2b2a2d9eec76c5649b8207b050f9135ce666c9d94694e5577aade50c53768437",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/video_game.png",
+      "kind": "sticker",
+      "title": "Video Game",
+      "tags": [
+        "emoji",
+        "3d",
+        "video",
+        "game"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Video%20game/3D/video_game_3d.png",
+      "sha256": "4b01e22089defe553717d49624e673cb5492ecdd9c6a8eddb7e6ba12d400c0da",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/joystick.png",
+      "kind": "sticker",
+      "title": "Joystick",
+      "tags": [
+        "emoji",
+        "3d",
+        "joystick"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Joystick/3D/joystick_3d.png",
+      "sha256": "bd09340c1f65269351e469798f30124902785b128073d86e2c20e7945f56b3c2",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/game_die.png",
+      "kind": "sticker",
+      "title": "Game Die",
+      "tags": [
+        "emoji",
+        "3d",
+        "game",
+        "die"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Game%20die/3D/game_die_3d.png",
+      "sha256": "454d51562973cf3af447db64832905d8f3fc3bbc7508c5a8bf79d2771edbbe4c",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/chess_pawn.png",
+      "kind": "sticker",
+      "title": "Chess Pawn",
+      "tags": [
+        "emoji",
+        "3d",
+        "chess",
+        "pawn"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chess%20pawn/3D/chess_pawn_3d.png",
+      "sha256": "d8790d1ca7b8766c739fcdadcc89a5621d2a7747f4ea1c920f39959437a4c92e",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/magic_wand.png",
+      "kind": "sticker",
+      "title": "Magic Wand",
+      "tags": [
+        "emoji",
+        "3d",
+        "magic",
+        "wand"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Magic%20wand/3D/magic_wand_3d.png",
+      "sha256": "ba15c729deed09fc6d51114ab14356135e08e8562cb82d040dfe601594138308",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/crystal_ball.png",
+      "kind": "sticker",
+      "title": "Crystal Ball",
+      "tags": [
+        "emoji",
+        "3d",
+        "crystal",
+        "ball"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Crystal%20ball/3D/crystal_ball_3d.png",
+      "sha256": "f42c5484bea4f33f7ba8ee2b5c7e2a51d17a9fcec36f2ba92334f62b7f95eb43",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/megaphone.png",
+      "kind": "sticker",
+      "title": "Megaphone",
+      "tags": [
+        "emoji",
+        "3d",
+        "megaphone"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Megaphone/3D/megaphone_3d.png",
+      "sha256": "78fd3bd1d93600888d4b06e157672c2dfb8058aaeb0f924fc461ca6af6e44c29",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/loudspeaker.png",
+      "kind": "sticker",
+      "title": "Loudspeaker",
+      "tags": [
+        "emoji",
+        "3d",
+        "loudspeaker"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Loudspeaker/3D/loudspeaker_3d.png",
+      "sha256": "e09f1d2d3327377cff3da41d6e324e17c7a0baf35caacfc99d76de90acd87db1",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/speaker_loud.png",
+      "kind": "sticker",
+      "title": "Speaker Loud",
+      "tags": [
+        "emoji",
+        "3d",
+        "speaker",
+        "loud"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Speaker%20high%20volume/3D/speaker_high_volume_3d.png",
+      "sha256": "fd343b44a0fd2de6019a24a061d7954b2f9efcc6c2fc805895fec132e09beb71",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/speaker_muted.png",
+      "kind": "sticker",
+      "title": "Speaker Muted",
+      "tags": [
+        "emoji",
+        "3d",
+        "speaker",
+        "muted"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Muted%20speaker/3D/muted_speaker_3d.png",
+      "sha256": "1f0d3fde8751b531831067a0725cce15dd4b745bcafc0168b8cc0d957ac1097f",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/bell.png",
+      "kind": "sticker",
+      "title": "Bell",
+      "tags": [
+        "emoji",
+        "3d",
+        "bell"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bell/3D/bell_3d.png",
+      "sha256": "e1c9efed838326cb746462b824456ef382742237017871f4d0fe54c407a9d5bf",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/bell_slash.png",
+      "kind": "sticker",
+      "title": "Bell Slash",
+      "tags": [
+        "emoji",
+        "3d",
+        "bell",
+        "slash"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bell%20with%20slash/3D/bell_with_slash_3d.png",
+      "sha256": "4063b651ea5e16432b9b9d21290ea8ed49de02aeae016acb585fd2827fc0f271",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/musical_note.png",
+      "kind": "sticker",
+      "title": "Musical Note",
+      "tags": [
+        "emoji",
+        "3d",
+        "musical",
+        "note"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Musical%20note/3D/musical_note_3d.png",
+      "sha256": "24f7ec2e5cdf032c3605ec8c57399f72b96585ea6495f8da59695f5ea86da2ff",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/musical_notes.png",
+      "kind": "sticker",
+      "title": "Musical Notes",
+      "tags": [
+        "emoji",
+        "3d",
+        "musical",
+        "notes"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Musical%20notes/3D/musical_notes_3d.png",
+      "sha256": "72bd5c2870b7bcad31bb591a789107c92825b7dd844006366e6fc4e1fa31ab36",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/microphone.png",
+      "kind": "sticker",
+      "title": "Microphone",
+      "tags": [
+        "emoji",
+        "3d",
+        "microphone"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Microphone/3D/microphone_3d.png",
+      "sha256": "99ccf1ae9f0df5a0449441da687cd5337581c029f452db8ed135f14c6a6e0121",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/studio_mic.png",
+      "kind": "sticker",
+      "title": "Studio Mic",
+      "tags": [
+        "emoji",
+        "3d",
+        "studio",
+        "mic"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Studio%20microphone/3D/studio_microphone_3d.png",
+      "sha256": "7a0c685baf47e2d2d7107ff5c01433a19553bea1115d19332e5b865e2f323a61",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/headphones.png",
+      "kind": "sticker",
+      "title": "Headphones",
+      "tags": [
+        "emoji",
+        "3d",
+        "headphones"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Headphone/3D/headphone_3d.png",
+      "sha256": "e7c26d433340b1706f20c733558da412cbf70b1a95048d51a80eb0ed2c0a02c9",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/clapper_board.png",
+      "kind": "sticker",
+      "title": "Clapper Board",
+      "tags": [
+        "emoji",
+        "3d",
+        "clapper",
+        "board"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Clapper%20board/3D/clapper_board_3d.png",
+      "sha256": "1a6e2d6681865c8834b29576398f82045b170177e4e745d7bce210e80cc98561",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/camera.png",
+      "kind": "sticker",
+      "title": "Camera",
+      "tags": [
+        "emoji",
+        "3d",
+        "camera"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Camera/3D/camera_3d.png",
+      "sha256": "1b16f78a3feb212e66c0263b81d651347d702383e4a23f6e0211f83c79d3c7e3",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/camera_flash.png",
+      "kind": "sticker",
+      "title": "Camera Flash",
+      "tags": [
+        "emoji",
+        "3d",
+        "camera",
+        "flash"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Camera%20with%20flash/3D/camera_with_flash_3d.png",
+      "sha256": "fabe124e007add8f59f1312760b0f634deafe039e81a640f91e9dba3582d7a80",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/video_camera.png",
+      "kind": "sticker",
+      "title": "Video Camera",
+      "tags": [
+        "emoji",
+        "3d",
+        "video",
+        "camera"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Video%20camera/3D/video_camera_3d.png",
+      "sha256": "8fe22c0b07fbb82039d698b0c13745611b9dcd369abb02f72da3d2290a472996",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/movie_camera.png",
+      "kind": "sticker",
+      "title": "Movie Camera",
+      "tags": [
+        "emoji",
+        "3d",
+        "movie",
+        "camera"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Movie%20camera/3D/movie_camera_3d.png",
+      "sha256": "1a62dfdbca5a6a9e90aeacd9a0b3781ff588f4cb96025155fb55829f4020dd0c",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/television.png",
+      "kind": "sticker",
+      "title": "Television",
+      "tags": [
+        "emoji",
+        "3d",
+        "television"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Television/3D/television_3d.png",
+      "sha256": "a6b7ba810428f99aed9c59b89ce16727ee61d3b61b2434977a0836ef6a7c12f2",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/mobile_phone.png",
+      "kind": "sticker",
+      "title": "Mobile Phone",
+      "tags": [
+        "emoji",
+        "3d",
+        "mobile",
+        "phone"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mobile%20phone/3D/mobile_phone_3d.png",
+      "sha256": "c72cf9f888cb74cb8852679184e0dac945ed0340839c98a86c653f51e1e3504d",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/laptop.png",
+      "kind": "sticker",
+      "title": "Laptop",
+      "tags": [
+        "emoji",
+        "3d",
+        "laptop"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Laptop/3D/laptop_3d.png",
+      "sha256": "3b8a267f6c3d2721af925782bdbc11c4e1bc9ae806c5c875557b100393665aab",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/desktop_computer.png",
+      "kind": "sticker",
+      "title": "Desktop Computer",
+      "tags": [
+        "emoji",
+        "3d",
+        "desktop",
+        "computer"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Desktop%20computer/3D/desktop_computer_3d.png",
+      "sha256": "f0ec12ccf1e9a2ff83f95cd8ba85e357e401d8dcdbc6bae596d23d77be7f74da",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/keyboard.png",
+      "kind": "sticker",
+      "title": "Keyboard",
+      "tags": [
+        "emoji",
+        "3d",
+        "keyboard"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Keyboard/3D/keyboard_3d.png",
+      "sha256": "448ea066381ca784676b617c9c76a3ea175e93a025d3b1103a685996496521c0",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/computer_mouse.png",
+      "kind": "sticker",
+      "title": "Computer Mouse",
+      "tags": [
+        "emoji",
+        "3d",
+        "computer",
+        "mouse"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Computer%20mouse/3D/computer_mouse_3d.png",
+      "sha256": "f3d221fe962db9828e7d70e9df964e65a0ed550bd86c944d645cfd8ef1bb6dc3",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/alarm_clock.png",
+      "kind": "sticker",
+      "title": "Alarm Clock",
+      "tags": [
+        "emoji",
+        "3d",
+        "alarm",
+        "clock"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Alarm%20clock/3D/alarm_clock_3d.png",
+      "sha256": "1aa6929e1baa440db535fd321868dc76ddd888bf3e4f4333d37800ff2ec41c74",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/hourglass_done.png",
+      "kind": "sticker",
+      "title": "Hourglass Done",
+      "tags": [
+        "emoji",
+        "3d",
+        "hourglass",
+        "done"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hourglass%20done/3D/hourglass_done_3d.png",
+      "sha256": "3b5e903ed916a692cdb7db131d43f6fc6040ea21303809fd1bfc148cf4af531a",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/hourglass_flowing.png",
+      "kind": "sticker",
+      "title": "Hourglass Flowing",
+      "tags": [
+        "emoji",
+        "3d",
+        "hourglass",
+        "flowing"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hourglass%20not%20done/3D/hourglass_not_done_3d.png",
+      "sha256": "ab4183328a0ec7a0440a6fb48113fdb9145f51235e960c7f17097ebb9f13af97",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/money_bag.png",
+      "kind": "sticker",
+      "title": "Money Bag",
+      "tags": [
+        "emoji",
+        "3d",
+        "money",
+        "bag"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Money%20bag/3D/money_bag_3d.png",
+      "sha256": "cec19b9cf0beac5bbd27a07dcbe1e68c54b04112b4641165705ccb920f230292",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/money_wings.png",
+      "kind": "sticker",
+      "title": "Money Wings",
+      "tags": [
+        "emoji",
+        "3d",
+        "money",
+        "wings"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Money%20with%20wings/3D/money_with_wings_3d.png",
+      "sha256": "fbc654b97fd38b9599e300bd2ba6c032a744a01ebc16e7f71484d4b89f6041ab",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/dollar_banknote.png",
+      "kind": "sticker",
+      "title": "Dollar Banknote",
+      "tags": [
+        "emoji",
+        "3d",
+        "dollar",
+        "banknote"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Dollar%20banknote/3D/dollar_banknote_3d.png",
+      "sha256": "972991729e1ac8acc79b719184f760d41d5decb0f47812b2fab5ff608bebb86e",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/coin.png",
+      "kind": "sticker",
+      "title": "Coin",
+      "tags": [
+        "emoji",
+        "3d",
+        "coin"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Coin/3D/coin_3d.png",
+      "sha256": "17e2a0c226342fe2cdd2612c56f5dd188870d1435076f47600313c04876f843b",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/gem_stone.png",
+      "kind": "sticker",
+      "title": "Gem Stone",
+      "tags": [
+        "emoji",
+        "3d",
+        "gem",
+        "stone"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Gem%20stone/3D/gem_stone_3d.png",
+      "sha256": "50dd4109b524203fc9e208e24498f6f468c54f104b4eb41e914dec203e841820",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/chart_increasing.png",
+      "kind": "sticker",
+      "title": "Chart Increasing",
+      "tags": [
+        "emoji",
+        "3d",
+        "chart",
+        "increasing"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chart%20increasing/3D/chart_increasing_3d.png",
+      "sha256": "dd5e6b29aa4067c5a4d9e152119497832d70e094b380998e5f5b0c51abbb3a64",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/chart_decreasing.png",
+      "kind": "sticker",
+      "title": "Chart Decreasing",
+      "tags": [
+        "emoji",
+        "3d",
+        "chart",
+        "decreasing"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chart%20decreasing/3D/chart_decreasing_3d.png",
+      "sha256": "def4556976f4ea37549cdff95a9e677994acb2fe359a1b21dcd38ebc92b82925",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/light_bulb.png",
+      "kind": "sticker",
+      "title": "Light Bulb",
+      "tags": [
+        "emoji",
+        "3d",
+        "light",
+        "bulb"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Light%20bulb/3D/light_bulb_3d.png",
+      "sha256": "df7b09aa18301507e6fb8c279df66d9afa465b6fed3e63d2efa84dacebdbbf79",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/magnifying_glass.png",
+      "kind": "sticker",
+      "title": "Magnifying Glass",
+      "tags": [
+        "emoji",
+        "3d",
+        "magnifying",
+        "glass"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Magnifying%20glass%20tilted%20left/3D/magnifying_glass_tilted_left_3d.png",
+      "sha256": "e8fea91e4652a36486aa9392a67873c987a13389afdae06bbcdae78ab30b4f4f",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/key.png",
+      "kind": "sticker",
+      "title": "Key",
+      "tags": [
+        "emoji",
+        "3d",
+        "key"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Key/3D/key_3d.png",
+      "sha256": "ae59ce2b8dcfaa1afcdfe91bde7cc88cf06a8493686a6676706d1c891bb349eb",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/locked.png",
+      "kind": "sticker",
+      "title": "Locked",
+      "tags": [
+        "emoji",
+        "3d",
+        "locked"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Locked/3D/locked_3d.png",
+      "sha256": "8c8e9209b8420ac7caf8c94fde6586044d9b91e85728aaaf4b98c2482761ea16",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/unlocked.png",
+      "kind": "sticker",
+      "title": "Unlocked",
+      "tags": [
+        "emoji",
+        "3d",
+        "unlocked"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Unlocked/3D/unlocked_3d.png",
+      "sha256": "0bf5a01afbe49e92a7e5f20cbae121daef47445a1b07ce79941d926c80541e0e",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/shield.png",
+      "kind": "sticker",
+      "title": "Shield",
+      "tags": [
+        "emoji",
+        "3d",
+        "shield"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Shield/3D/shield_3d.png",
+      "sha256": "3c1cc1b14f8dd43e8532f9fb751769cd68382a9f25c012b0549e352a8d953a94",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/crossed_swords.png",
+      "kind": "sticker",
+      "title": "Crossed Swords",
+      "tags": [
+        "emoji",
+        "3d",
+        "crossed",
+        "swords"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Crossed%20swords/3D/crossed_swords_3d.png",
+      "sha256": "342d82ff21f3799ae05ef9f6cc33862cd72432063e072ec900c8d58013ea96a0",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/hammer.png",
+      "kind": "sticker",
+      "title": "Hammer",
+      "tags": [
+        "emoji",
+        "3d",
+        "hammer"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hammer/3D/hammer_3d.png",
+      "sha256": "a021c0ea3c9525e9acbf61319b1da28f68dabb0db9e3b1e7415553045f87390c",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/wrench.png",
+      "kind": "sticker",
+      "title": "Wrench",
+      "tags": [
+        "emoji",
+        "3d",
+        "wrench"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Wrench/3D/wrench_3d.png",
+      "sha256": "0a87edecc4a5f6c4e7dcf19d688044fe2c1ac7402929a35ac0e269a62d56f607",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/gear.png",
+      "kind": "sticker",
+      "title": "Gear",
+      "tags": [
+        "emoji",
+        "3d",
+        "gear"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Gear/3D/gear_3d.png",
+      "sha256": "415296d4fadabc2e0f6593143ea632948fef20a1cd73fbbc3dbda571f0421988",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/magnet.png",
+      "kind": "sticker",
+      "title": "Magnet",
+      "tags": [
+        "emoji",
+        "3d",
+        "magnet"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Magnet/3D/magnet_3d.png",
+      "sha256": "56687f679214a76166acd38ce1431f3de003733f0e0c58a3a83cc2acf9c7f7cf",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/battery.png",
+      "kind": "sticker",
+      "title": "Battery",
+      "tags": [
+        "emoji",
+        "3d",
+        "battery"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Battery/3D/battery_3d.png",
+      "sha256": "99af4c4b9f7ba0619c4692dafa8f64c0db46e5defc47932ff0fca25f4c707cbd",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/electric_plug.png",
+      "kind": "sticker",
+      "title": "Electric Plug",
+      "tags": [
+        "emoji",
+        "3d",
+        "electric",
+        "plug"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Electric%20plug/3D/electric_plug_3d.png",
+      "sha256": "e0ba4840a13c08caea817f9fde77a63fdb8f18813984175466577e975a409788",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/satellite_antenna.png",
+      "kind": "sticker",
+      "title": "Satellite Antenna",
+      "tags": [
+        "emoji",
+        "3d",
+        "satellite",
+        "antenna"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Satellite%20antenna/3D/satellite_antenna_3d.png",
+      "sha256": "0d06d85fff90343e09ce91e75baaf3fe83f309d3f7866c4dc235fea6f706084a",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/telescope.png",
+      "kind": "sticker",
+      "title": "Telescope",
+      "tags": [
+        "emoji",
+        "3d",
+        "telescope"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Telescope/3D/telescope_3d.png",
+      "sha256": "b4b243dae2a73f8b3da3d6b5089494baa5ee93709497241373443dddbb490551",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/cross_mark.png",
+      "kind": "sticker",
+      "title": "Cross Mark",
+      "tags": [
+        "emoji",
+        "3d",
+        "cross",
+        "mark"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cross%20mark/3D/cross_mark_3d.png",
+      "sha256": "2753b89dcd790c7f25fa3c5fd5641821860257364163abd87a2f57bb268466b9",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/prohibited.png",
+      "kind": "sticker",
+      "title": "Prohibited",
+      "tags": [
+        "emoji",
+        "3d",
+        "prohibited"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Prohibited/3D/prohibited_3d.png",
+      "sha256": "20d8e0eba08431ab2df0cf16b20780cf0edbfe54043890b0e4c5d5412af3af2e",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/no_entry.png",
+      "kind": "sticker",
+      "title": "No Entry",
+      "tags": [
+        "emoji",
+        "3d",
+        "no",
+        "entry"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/No%20entry/3D/no_entry_3d.png",
+      "sha256": "dc34988e83af66a6c9485d3bc64975908da6c857c73261e7bca125acc1e31198",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/stop_sign.png",
+      "kind": "sticker",
+      "title": "Stop Sign",
+      "tags": [
+        "emoji",
+        "3d",
+        "stop",
+        "sign"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Stop%20sign/3D/stop_sign_3d.png",
+      "sha256": "0f4ee16d06621100accaf48b082137fffb481cb5ba435178cfe200fdc6f11f79",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/exclamation_mark.png",
+      "kind": "sticker",
+      "title": "Exclamation Mark",
+      "tags": [
+        "emoji",
+        "3d",
+        "exclamation",
+        "mark"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Red%20exclamation%20mark/3D/red_exclamation_mark_3d.png",
+      "sha256": "a058bdb1b245cb6134bcc99975722c6093873a5c59e59cd3e2aee8bf0a362f58",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/question_mark.png",
+      "kind": "sticker",
+      "title": "Question Mark",
+      "tags": [
+        "emoji",
+        "3d",
+        "question",
+        "mark"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Red%20question%20mark/3D/red_question_mark_3d.png",
+      "sha256": "fb2af4458d9bf975a4a3a841e8368c9d7315dc881a3080b3fcbcf522934d4cca",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/double_exclamation.png",
+      "kind": "sticker",
+      "title": "Double Exclamation",
+      "tags": [
+        "emoji",
+        "3d",
+        "double",
+        "exclamation"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Double%20exclamation%20mark/3D/double_exclamation_mark_3d.png",
+      "sha256": "144260091a4041a939bc579db61ca8d44f87c56ec03f28622071e8e8f323c91d",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/exclamation_question.png",
+      "kind": "sticker",
+      "title": "Exclamation Question",
+      "tags": [
+        "emoji",
+        "3d",
+        "exclamation",
+        "question"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Exclamation%20question%20mark/3D/exclamation_question_mark_3d.png",
+      "sha256": "0b48b08570e8cc01c2ddadf848ba07f0a822b4cba33383673d95c772263ffde1",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/plus_sign.png",
+      "kind": "sticker",
+      "title": "Plus Sign",
+      "tags": [
+        "emoji",
+        "3d",
+        "plus",
+        "sign"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Plus/3D/plus_3d.png",
+      "sha256": "d3e169258dd3e0d90886c6adb89fbcf79d5094c47a9cba8dfdc877296a696856",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/minus_sign.png",
+      "kind": "sticker",
+      "title": "Minus Sign",
+      "tags": [
+        "emoji",
+        "3d",
+        "minus",
+        "sign"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Minus/3D/minus_3d.png",
+      "sha256": "393b2f4b842c04138c9de88fecf39c8e7eb71c64d07ce1ecc513c287f0b342be",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/check_box.png",
+      "kind": "sticker",
+      "title": "Check Box",
+      "tags": [
+        "emoji",
+        "3d",
+        "check",
+        "box"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Check%20box%20with%20check/3D/check_box_with_check_3d.png",
+      "sha256": "f471e406ca3b94ff1839c74eed328d592deafeb753fb71c733fbbc9cd1f240d9",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/play_button.png",
+      "kind": "sticker",
+      "title": "Play Button",
+      "tags": [
+        "emoji",
+        "3d",
+        "play",
+        "button"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Play%20button/3D/play_button_3d.png",
+      "sha256": "0731d5e1ba56a3929bcd05526af88faa504440127e5f0d1d2956ebf7d2e4a114",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/pause_button.png",
+      "kind": "sticker",
+      "title": "Pause Button",
+      "tags": [
+        "emoji",
+        "3d",
+        "pause",
+        "button"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pause%20button/3D/pause_button_3d.png",
+      "sha256": "628ce66757a7567a3f16ff54793b83e06f4a34c56b9eba76b5d24dee2e9c2edc",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/fast_forward.png",
+      "kind": "sticker",
+      "title": "Fast Forward",
+      "tags": [
+        "emoji",
+        "3d",
+        "fast",
+        "forward"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fast-forward%20button/3D/fast-forward_button_3d.png",
+      "sha256": "9bcc5ecc301a33e51298dce7dcdb9082abb7c1abde73be96f9c4eb814e10150d",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/rewind_button.png",
+      "kind": "sticker",
+      "title": "Rewind Button",
+      "tags": [
+        "emoji",
+        "3d",
+        "rewind",
+        "button"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fast%20reverse%20button/3D/fast_reverse_button_3d.png",
+      "sha256": "c92775949262e55b279a4c4c2a78bd5b19a8d3f4ae611a83d9928a202418f991",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/record_button.png",
+      "kind": "sticker",
+      "title": "Record Button",
+      "tags": [
+        "emoji",
+        "3d",
+        "record",
+        "button"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Record%20button/3D/record_button_3d.png",
+      "sha256": "7cdbe4cbc076c7ccc84354244658e5a59822a6f6c01b2aa830a3ac085f3450c1",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/right_arrow.png",
+      "kind": "sticker",
+      "title": "Right Arrow",
+      "tags": [
+        "emoji",
+        "3d",
+        "right",
+        "arrow"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Right%20arrow/3D/right_arrow_3d.png",
+      "sha256": "499ad6a8d1327d60c756134fff21fc879cebd43e478a1b1d99fc07e83adca2d6",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/left_arrow.png",
+      "kind": "sticker",
+      "title": "Left Arrow",
+      "tags": [
+        "emoji",
+        "3d",
+        "left",
+        "arrow"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Left%20arrow/3D/left_arrow_3d.png",
+      "sha256": "67a377760bb0dbc7b4a25fe5298125c59a11c43167d21052cb3d64c6701badd4",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/up_arrow.png",
+      "kind": "sticker",
+      "title": "Up Arrow",
+      "tags": [
+        "emoji",
+        "3d",
+        "up",
+        "arrow"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Up%20arrow/3D/up_arrow_3d.png",
+      "sha256": "4f01db9cddb09aaf01741dd39695aa71dff1d3871f2537e9ccfa68f8bc3047c8",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/down_arrow.png",
+      "kind": "sticker",
+      "title": "Down Arrow",
+      "tags": [
+        "emoji",
+        "3d",
+        "down",
+        "arrow"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Down%20arrow/3D/down_arrow_3d.png",
+      "sha256": "cb1059241bdc6409798f70be74381e4683042a33181f887de1e6b551f39a2513",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/up_right_arrow.png",
+      "kind": "sticker",
+      "title": "Up Right Arrow",
+      "tags": [
+        "emoji",
+        "3d",
+        "up",
+        "right",
+        "arrow"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Up-right%20arrow/3D/up-right_arrow_3d.png",
+      "sha256": "d7791bf00e122c2d0d83efa7700857e04a75256658e393ef943bc8f00e795754",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/down_right_arrow.png",
+      "kind": "sticker",
+      "title": "Down Right Arrow",
+      "tags": [
+        "emoji",
+        "3d",
+        "down",
+        "right",
+        "arrow"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Down-right%20arrow/3D/down-right_arrow_3d.png",
+      "sha256": "33e040ed2715c44fe82d73b4b1d188df8876841ff203742a29c7dc549384542e",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/back_arrow.png",
+      "kind": "sticker",
+      "title": "Back Arrow",
+      "tags": [
+        "emoji",
+        "3d",
+        "back",
+        "arrow"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Back%20arrow/3D/back_arrow_3d.png",
+      "sha256": "b98d21873c9373f7939ac2b6f09467f32a9c964869f6401e008f64a2cb21b4cf",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/top_arrow.png",
+      "kind": "sticker",
+      "title": "Top Arrow",
+      "tags": [
+        "emoji",
+        "3d",
+        "top",
+        "arrow"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Top%20arrow/3D/top_arrow_3d.png",
+      "sha256": "5663395ada72fb21020c516cdcb104ffd25f4a6b82ca14df901a7290335b6b03",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/soon_arrow.png",
+      "kind": "sticker",
+      "title": "Soon Arrow",
+      "tags": [
+        "emoji",
+        "3d",
+        "soon",
+        "arrow"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Soon%20arrow/3D/soon_arrow_3d.png",
+      "sha256": "3f37492aca3815e71cc05e490a4f3c27f9de9010d6190c2ccf5d446c871ddc12",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/new_button.png",
+      "kind": "sticker",
+      "title": "New Button",
+      "tags": [
+        "emoji",
+        "3d",
+        "new",
+        "button"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/New%20button/3D/new_button_3d.png",
+      "sha256": "91a749792ce9a18f3b08b1508662315339718748798c39aa7e142249f965a5d2",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/cool_button.png",
+      "kind": "sticker",
+      "title": "Cool Button",
+      "tags": [
+        "emoji",
+        "3d",
+        "cool",
+        "button"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cool%20button/3D/cool_button_3d.png",
+      "sha256": "0eec7e1990b5c0b26a8b1120b47d96fb1ea52605328124e21a6abe326347a576",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/free_button.png",
+      "kind": "sticker",
+      "title": "Free Button",
+      "tags": [
+        "emoji",
+        "3d",
+        "free",
+        "button"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Free%20button/3D/free_button_3d.png",
+      "sha256": "cfbfbf08ee68eccabbbfbf36fdef9f5231b8fba0514094d40bf931ee139a0259",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/up_button.png",
+      "kind": "sticker",
+      "title": "Up Button",
+      "tags": [
+        "emoji",
+        "3d",
+        "up",
+        "button"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Up%21%20button/3D/up%21_button_3d.png",
+      "sha256": "f0cc0b328133ab2746c2427b545aab68452c14c43a8f3be059383ab53dc0a267",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/sos_button.png",
+      "kind": "sticker",
+      "title": "Sos Button",
+      "tags": [
+        "emoji",
+        "3d",
+        "sos",
+        "button"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sos%20button/3D/sos_button_3d.png",
+      "sha256": "780df0263772bb6492e82298c41cfb4a20e98177604c5710df77f471baaa43d1",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/red_circle.png",
+      "kind": "sticker",
+      "title": "Red Circle",
+      "tags": [
+        "emoji",
+        "3d",
+        "red",
+        "circle"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Red%20circle/3D/red_circle_3d.png",
+      "sha256": "3c2db2998b57dfde1666e065d482d401a6c5b5ab98a4ad0f1f852edef7aa7790",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/green_circle.png",
+      "kind": "sticker",
+      "title": "Green Circle",
+      "tags": [
+        "emoji",
+        "3d",
+        "green",
+        "circle"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Green%20circle/3D/green_circle_3d.png",
+      "sha256": "e0001101fcba5f3b1cc1b983fd59fcda4cf61ca2277c2ef5be77f39e74c02108",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/yellow_circle.png",
+      "kind": "sticker",
+      "title": "Yellow Circle",
+      "tags": [
+        "emoji",
+        "3d",
+        "yellow",
+        "circle"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Yellow%20circle/3D/yellow_circle_3d.png",
+      "sha256": "5ff1a237a0e38abdfbf302c22ef1e1367dd4f9560345cfe341ec28c66af798d3",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/blue_circle.png",
+      "kind": "sticker",
+      "title": "Blue Circle",
+      "tags": [
+        "emoji",
+        "3d",
+        "blue",
+        "circle"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Blue%20circle/3D/blue_circle_3d.png",
+      "sha256": "2f18c5c4e03b8c14ff5cc31d8a78ad9f0a7b3040c9119b0efdfc4a4046a74954",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/sun.png",
+      "kind": "sticker",
+      "title": "Sun",
+      "tags": [
+        "emoji",
+        "3d",
+        "sun"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sun/3D/sun_3d.png",
+      "sha256": "c9bb15d03d4b1e6151d97e12119ac93bbd2bcb5e713a49c1fcfc11ece54caec1",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/crescent_moon.png",
+      "kind": "sticker",
+      "title": "Crescent Moon",
+      "tags": [
+        "emoji",
+        "3d",
+        "crescent",
+        "moon"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Crescent%20moon/3D/crescent_moon_3d.png",
+      "sha256": "0a5b5192390983789d430e37582dfda343be19bf8246feda73108484771ba09d",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/rainbow.png",
+      "kind": "sticker",
+      "title": "Rainbow",
+      "tags": [
+        "emoji",
+        "3d",
+        "rainbow"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rainbow/3D/rainbow_3d.png",
+      "sha256": "81c60a96369047dd287b9fb54d02d29fe1e9b7fe3f00924330037e861b1fbd81",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/cloud_lightning.png",
+      "kind": "sticker",
+      "title": "Cloud Lightning",
+      "tags": [
+        "emoji",
+        "3d",
+        "cloud",
+        "lightning"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cloud%20with%20lightning/3D/cloud_with_lightning_3d.png",
+      "sha256": "e81dfa0546d527f3c27b265df8dd1a27a5d1358fdf711c6fb5ba01195b08bc59",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/snowflake.png",
+      "kind": "sticker",
+      "title": "Snowflake",
+      "tags": [
+        "emoji",
+        "3d",
+        "snowflake"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Snowflake/3D/snowflake_3d.png",
+      "sha256": "82f12779eb8658ebd4bae02c8136c4588bea55cdf60536d4d88f5eb530e7cb90",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/droplet.png",
+      "kind": "sticker",
+      "title": "Droplet",
+      "tags": [
+        "emoji",
+        "3d",
+        "droplet"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Droplet/3D/droplet_3d.png",
+      "sha256": "e5d71667f30307af984a42f204871b8eef0d3c3af7501e637b50472822c994da",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/tornado.png",
+      "kind": "sticker",
+      "title": "Tornado",
+      "tags": [
+        "emoji",
+        "3d",
+        "tornado"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Tornado/3D/tornado_3d.png",
+      "sha256": "48b06fdc54ce6f8debf9dd12e6e2afb2304859f7a3e6ce5b51b1180a317c06ce",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/pizza.png",
+      "kind": "sticker",
+      "title": "Pizza",
+      "tags": [
+        "emoji",
+        "3d",
+        "pizza"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pizza/3D/pizza_3d.png",
+      "sha256": "beb2d1ac000003d96711ea8364815641442523285fa59007dd5b589059c74b9a",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/burger.png",
+      "kind": "sticker",
+      "title": "Burger",
+      "tags": [
+        "emoji",
+        "3d",
+        "burger"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hamburger/3D/hamburger_3d.png",
+      "sha256": "5a078744b30da58e854ab7700c501180e0b11337c9d64e33b70585c8b98088a5",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "emoji/coffee.png",
+      "kind": "sticker",
+      "title": "Coffee",
+      "tags": [
+        "emoji",
+        "3d",
+        "coffee"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hot%20beverage/3D/hot_beverage_3d.png",
+      "sha256": "edeaa3fca5eace5f2546efcd3b3e42ef1fd389a0c51d374dbf7863731db8f314",
+      "licence": "MIT",
+      "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "author": "Microsoft Corporation"
+    },
+    {
+      "path": "shapes/arrow_right_red.png",
+      "kind": "sticker",
+      "title": "Arrow Right Red",
+      "tags": [
+        "arrow",
+        "callout",
+        "red"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#arrow",
+      "generator": "arrow",
+      "params": {
+        "dir": "right",
+        "fill": [
+          255,
+          59,
+          48
+        ],
+        "stroke": [
+          20,
+          20,
+          24
+        ],
+        "outline": 10
+      },
+      "sha256": "68124e745016de0144c2b043fe6180082d5698c1891408b39bffcf218750c808",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/arrow_left_red.png",
+      "kind": "sticker",
+      "title": "Arrow Left Red",
+      "tags": [
+        "arrow",
+        "callout",
+        "red"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#arrow",
+      "generator": "arrow",
+      "params": {
+        "dir": "left",
+        "fill": [
+          255,
+          59,
+          48
+        ],
+        "stroke": [
+          20,
+          20,
+          24
+        ],
+        "outline": 10
+      },
+      "sha256": "574acc680172a856ff4b49ea56a1d74b584031b9c465a6b8168c36f8895011d9",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/arrow_up_yellow.png",
+      "kind": "sticker",
+      "title": "Arrow Up Yellow",
+      "tags": [
+        "arrow",
+        "callout",
+        "yellow"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#arrow",
+      "generator": "arrow",
+      "params": {
+        "dir": "up",
+        "fill": [
+          255,
+          204,
+          0
+        ],
+        "stroke": [
+          20,
+          20,
+          24
+        ],
+        "outline": 10
+      },
+      "sha256": "76b118642336271c9c9569f7d87db9dcc4f5070002e7a13a2a538da45053534e",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/arrow_down_cyan.png",
+      "kind": "sticker",
+      "title": "Arrow Down Cyan",
+      "tags": [
+        "arrow",
+        "callout",
+        "cyan"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#arrow",
+      "generator": "arrow",
+      "params": {
+        "dir": "down",
+        "fill": [
+          48,
+          212,
+          255
+        ],
+        "stroke": [
+          20,
+          20,
+          24
+        ],
+        "outline": 10
+      },
+      "sha256": "40388684c6a2956423f3f257d74e5349e14ee9f7c314201ffc519f00f2dabd1c",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/arrow_curved_down.png",
+      "kind": "sticker",
+      "title": "Curved Arrow Down",
+      "tags": [
+        "arrow",
+        "curved",
+        "callout"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#curved_arrow",
+      "generator": "curved_arrow",
+      "params": {
+        "flip_y": false,
+        "fill": [
+          255,
+          72,
+          66
+        ],
+        "stroke": [
+          255,
+          255,
+          255
+        ],
+        "outline": 10
+      },
+      "sha256": "2c2ca41c412687f08a5a41560dbed9a4788fbc67dbe6c761dca2c81ce7a7b695",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/arrow_curved_up.png",
+      "kind": "sticker",
+      "title": "Curved Arrow Up",
+      "tags": [
+        "arrow",
+        "curved",
+        "callout"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#curved_arrow",
+      "generator": "curved_arrow",
+      "params": {
+        "flip_y": true,
+        "fill": [
+          255,
+          214,
+          10
+        ],
+        "stroke": [
+          20,
+          20,
+          24
+        ],
+        "outline": 10
+      },
+      "sha256": "dc57de7fc968afbb71834f1783e9aedbf767fe40c2855ce12994898e897d030a",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/circle_red.png",
+      "kind": "sticker",
+      "title": "Circle Highlight Red",
+      "tags": [
+        "circle",
+        "highlight",
+        "red"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#circle",
+      "generator": "circle",
+      "params": {
+        "radius": 188,
+        "thick": 24,
+        "fill": [
+          255,
+          59,
+          48
+        ],
+        "stroke": [
+          255,
+          255,
+          255
+        ],
+        "outline": 6
+      },
+      "sha256": "24c1e7f78715eb24d5ad3f2f0c1a9972b2e9e1e6092363e7ec52cc1f5a6224ac",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/circle_yellow.png",
+      "kind": "sticker",
+      "title": "Circle Highlight Yellow",
+      "tags": [
+        "circle",
+        "highlight",
+        "yellow"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#circle",
+      "generator": "circle",
+      "params": {
+        "radius": 188,
+        "thick": 24,
+        "fill": [
+          255,
+          214,
+          10
+        ],
+        "stroke": [
+          20,
+          20,
+          24
+        ],
+        "outline": 8
+      },
+      "sha256": "db026dfa98219b80650305480208236f60adfa00ac369fcfcf88d492440dac3a",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/circle_green.png",
+      "kind": "sticker",
+      "title": "Circle Highlight Green",
+      "tags": [
+        "circle",
+        "highlight",
+        "green"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#circle",
+      "generator": "circle",
+      "params": {
+        "radius": 188,
+        "thick": 24,
+        "fill": [
+          52,
+          218,
+          120
+        ],
+        "stroke": [
+          20,
+          20,
+          24
+        ],
+        "outline": 8
+      },
+      "sha256": "5661e5616eccd4821f8b651f6f36909ae6115712f4d99e55f27d8240a03731b8",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/frame_highlight_red.png",
+      "kind": "sticker",
+      "title": "Frame Highlight Red",
+      "tags": [
+        "frame",
+        "box",
+        "highlight"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#rect_frame",
+      "generator": "rect_frame",
+      "params": {
+        "thick": 22,
+        "fill": [
+          255,
+          59,
+          48
+        ],
+        "stroke": [
+          255,
+          255,
+          255
+        ],
+        "outline": 6
+      },
+      "sha256": "d1fac5e47068a734299f0efc22a1a28a1bc1a582375be868e5c494e31ee5585b",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/underline_yellow.png",
+      "kind": "sticker",
+      "title": "Underline Straight Yellow",
+      "tags": [
+        "underline",
+        "accent",
+        "yellow"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#underline",
+      "generator": "underline",
+      "params": {
+        "style": "straight",
+        "fill": [
+          255,
+          214,
+          10
+        ],
+        "stroke": [
+          20,
+          20,
+          24
+        ],
+        "outline": 8
+      },
+      "sha256": "570f80fe02380e7caa90fd08beabfdd9bd376cfb6692508fd6ba5326a0da9325",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/underline_double_cyan.png",
+      "kind": "sticker",
+      "title": "Underline Double Cyan",
+      "tags": [
+        "underline",
+        "accent",
+        "cyan"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#underline",
+      "generator": "underline",
+      "params": {
+        "style": "double",
+        "fill": [
+          48,
+          212,
+          255
+        ],
+        "stroke": [
+          20,
+          20,
+          24
+        ],
+        "outline": 8
+      },
+      "sha256": "f09d91826e8dd135add751dc6ac46c57e979eaefeb25fb5392612795b87ccff3",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/underline_wave_red.png",
+      "kind": "sticker",
+      "title": "Underline Wave Red",
+      "tags": [
+        "underline",
+        "wave",
+        "red"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#underline",
+      "generator": "underline",
+      "params": {
+        "style": "wave",
+        "fill": [
+          255,
+          69,
+          58
+        ],
+        "stroke": [
+          255,
+          255,
+          255
+        ],
+        "outline": 6
+      },
+      "sha256": "a24757d83935c85951151b8040c02dbcc3389a58e3811fa4a38fc2bc4e214f1e",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/underline_arc_white.png",
+      "kind": "sticker",
+      "title": "Underline Arc White",
+      "tags": [
+        "underline",
+        "arc",
+        "white"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#underline",
+      "generator": "underline",
+      "params": {
+        "style": "arc",
+        "fill": [
+          250,
+          250,
+          255
+        ],
+        "stroke": [
+          20,
+          20,
+          24
+        ],
+        "outline": 8
+      },
+      "sha256": "f7391680f0e56770b7b94e4a951cb259d84d2a34cf2ee49a9cd9f0143331050f",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/speech_bubble_white.png",
+      "kind": "sticker",
+      "title": "Speech Bubble White",
+      "tags": [
+        "bubble",
+        "speech",
+        "caption"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#bubble",
+      "generator": "bubble",
+      "params": {
+        "style": "speech",
+        "fill": [
+          255,
+          255,
+          255
+        ],
+        "stroke": [
+          24,
+          24,
+          28
+        ],
+        "outline": 12
+      },
+      "sha256": "90df10f1a8bcd934ad1c99974a70637eaa8b5fe697f80e9ba65286e7068a9007",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/speech_bubble_dark.png",
+      "kind": "sticker",
+      "title": "Speech Bubble Dark",
+      "tags": [
+        "bubble",
+        "speech",
+        "dark"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#bubble",
+      "generator": "bubble",
+      "params": {
+        "style": "speech",
+        "fill": [
+          28,
+          32,
+          42
+        ],
+        "stroke": [
+          255,
+          255,
+          255
+        ],
+        "outline": 10
+      },
+      "sha256": "17812b94b5d73984919d7504a9c561638fd50e0e4f25d0cbc80a05872f9e1d88",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/speech_bubble_yellow.png",
+      "kind": "sticker",
+      "title": "Speech Bubble Yellow",
+      "tags": [
+        "bubble",
+        "speech",
+        "yellow"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#bubble",
+      "generator": "bubble",
+      "params": {
+        "style": "speech",
+        "fill": [
+          255,
+          214,
+          10
+        ],
+        "stroke": [
+          24,
+          24,
+          28
+        ],
+        "outline": 12
+      },
+      "sha256": "48533053a13a5667554692a5f16a86be3711b3314a860e89cd3e489eb461b383",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/thought_bubble_white.png",
+      "kind": "sticker",
+      "title": "Thought Bubble White",
+      "tags": [
+        "bubble",
+        "thought",
+        "comic"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#bubble",
+      "generator": "bubble",
+      "params": {
+        "style": "thought",
+        "fill": [
+          255,
+          255,
+          255
+        ],
+        "stroke": [
+          24,
+          24,
+          28
+        ],
+        "outline": 10
+      },
+      "sha256": "2991b48a6729ec4af8c791c7c4818a6095d7255634f5678964b724007e133626",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/pill_callout_red.png",
+      "kind": "sticker",
+      "title": "Pill Callout Red",
+      "tags": [
+        "badge",
+        "pill",
+        "callout"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#bubble",
+      "generator": "bubble",
+      "params": {
+        "style": "pill",
+        "fill": [
+          235,
+          52,
+          52
+        ],
+        "stroke": [
+          255,
+          255,
+          255
+        ],
+        "outline": 8
+      },
+      "sha256": "f240835029e4d9863a77fcc4186f8d64c1f0112b35c03b1a4d23e7526bacc495",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "shapes/starburst_yellow.png",
+      "kind": "sticker",
+      "title": "Starburst Comic Yellow",
+      "tags": [
+        "burst",
+        "comic",
+        "callout"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#starburst",
+      "generator": "starburst",
+      "params": {
+        "spikes": 12,
+        "fill": [
+          255,
+          214,
+          10
+        ],
+        "stroke": [
+          24,
+          24,
+          28
+        ],
+        "outline": 10
+      },
+      "sha256": "ed806e3c10741930b67123d821badd90f3214013cf6496a582d8836592504b0d",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    }
+  ]
+}

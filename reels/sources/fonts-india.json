@@ -1,0 +1,540 @@
+{
+  "pack": "fonts-india",
+  "name": "Indian Script Fonts",
+  "version": "1.0.0",
+  "about": "25 fonts covering Devanagari, Gurmukhi, Tamil, Telugu, Bengali, Gujarati, Kannada, and Malayalam.",
+  "assets": [
+    {
+      "path": "fonts/BalooBhai2-ExtraBold.ttf",
+      "kind": "font",
+      "title": "Baloo Bhai 2 ExtraBold",
+      "tags": [
+        "display",
+        "bold",
+        "rounded",
+        "gujarati"
+      ],
+      "scripts": [
+        "latin",
+        "gujarati"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/fonts/ttf/BalooBhai2/BalooBhai2-ExtraBold.ttf",
+      "sha256": "c460703046bcf6c29b292717c92049028ddec18a0b5cc54ebfdefdac68c11da5",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/OFL.txt",
+      "licence_sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+      "author": "Ek Type"
+    },
+    {
+      "path": "fonts/BalooChettan2-ExtraBold.ttf",
+      "kind": "font",
+      "title": "Baloo Chettan 2 ExtraBold",
+      "tags": [
+        "display",
+        "bold",
+        "rounded",
+        "malayalam"
+      ],
+      "scripts": [
+        "latin",
+        "malayalam"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/fonts/ttf/BalooChettan2/BalooChettan2-ExtraBold.ttf",
+      "sha256": "58d997b3145ccc072c1632c3f8a1c680f77298a0bc57c61ce34fde22192e0b27",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/OFL.txt",
+      "licence_sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+      "author": "Ek Type"
+    },
+    {
+      "path": "fonts/BalooDa2-ExtraBold.ttf",
+      "kind": "font",
+      "title": "Baloo Da 2 ExtraBold",
+      "tags": [
+        "display",
+        "bold",
+        "rounded",
+        "bengali"
+      ],
+      "scripts": [
+        "latin",
+        "bengali"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/fonts/ttf/BalooDa2/BalooDa2-ExtraBold.ttf",
+      "sha256": "3348cf2a4fd854240186700e788173ef558550e6bb6bb503e4c63553fb81985d",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/OFL.txt",
+      "licence_sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+      "author": "Ek Type"
+    },
+    {
+      "path": "fonts/BalooPaaji2-ExtraBold.ttf",
+      "kind": "font",
+      "title": "Baloo Paaji 2 ExtraBold",
+      "tags": [
+        "display",
+        "bold",
+        "rounded",
+        "gurmukhi"
+      ],
+      "scripts": [
+        "latin",
+        "gurmukhi"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/fonts/ttf/BalooPaaji2/BalooPaaji2-ExtraBold.ttf",
+      "sha256": "7f016e64764a68a1f8bd6fdd4acfb72508370d8a9b7b406d80c849b9bc7a7323",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/OFL.txt",
+      "licence_sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+      "author": "Ek Type"
+    },
+    {
+      "path": "fonts/BalooTamma2-ExtraBold.ttf",
+      "kind": "font",
+      "title": "Baloo Tamma 2 ExtraBold",
+      "tags": [
+        "display",
+        "bold",
+        "rounded",
+        "kannada"
+      ],
+      "scripts": [
+        "latin",
+        "kannada"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/fonts/ttf/BalooTamma2/BalooTamma2-ExtraBold.ttf",
+      "sha256": "5ea1539bd3f9154d7c12392b606c6629ac7c24880911b7c3097a3767d8630a22",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/OFL.txt",
+      "licence_sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+      "author": "Ek Type"
+    },
+    {
+      "path": "fonts/BalooTammudu2-ExtraBold.ttf",
+      "kind": "font",
+      "title": "Baloo Tammudu 2 ExtraBold",
+      "tags": [
+        "display",
+        "bold",
+        "rounded",
+        "telugu"
+      ],
+      "scripts": [
+        "latin",
+        "telugu"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/fonts/ttf/BalooTammudu2/BalooTammudu2-ExtraBold.ttf",
+      "sha256": "f3bb33797d0c7e9df6732e7d6f85aea986e3a0634715761e49bd4914e3bc9bbc",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/OFL.txt",
+      "licence_sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+      "author": "Ek Type"
+    },
+    {
+      "path": "fonts/BalooThambi2-ExtraBold.ttf",
+      "kind": "font",
+      "title": "Baloo Thambi 2 ExtraBold",
+      "tags": [
+        "display",
+        "bold",
+        "rounded",
+        "tamil"
+      ],
+      "scripts": [
+        "latin",
+        "tamil"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/fonts/ttf/BalooThambi2/BalooThambi2-ExtraBold.ttf",
+      "sha256": "a218f495010618fa46bb7882f0d7ae804bfc3b29ce4ce117ae7066a16e565122",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/OFL.txt",
+      "licence_sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+      "author": "Ek Type"
+    },
+    {
+      "path": "fonts/Benne-Regular.ttf",
+      "kind": "font",
+      "title": "Benne",
+      "tags": [
+        "serif",
+        "editorial",
+        "kannada"
+      ],
+      "scripts": [
+        "latin",
+        "kannada"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/benne/Benne-Regular.ttf",
+      "sha256": "681a3aadbde40f411b34bf6fb555971b1d6c1e979adf7eea5793f9bdd5ec7f3d",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/benne/OFL.txt",
+      "licence_sha256": "d4a77174d44252b564b086e4003b9e84c7a4f52859ea3b316c1242d813bbc5c4",
+      "author": "John Harrington"
+    },
+    {
+      "path": "fonts/Galada-Regular.ttf",
+      "kind": "font",
+      "title": "Galada",
+      "tags": [
+        "display",
+        "script",
+        "bengali"
+      ],
+      "scripts": [
+        "latin",
+        "bengali"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/galada/Galada-Regular.ttf",
+      "sha256": "acc22b41ee470dc542e15b5f8907c7fbebef1b9c01eb20e4127bdbf052b006ee",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/galada/OFL.txt",
+      "licence_sha256": "6a809aeba8af2115ca4b4c3597b1fbeb836a45f0489070f330f9c2dff870da8d",
+      "author": "Black Foundry"
+    },
+    {
+      "path": "fonts/Gayathri-Bold.ttf",
+      "kind": "font",
+      "title": "Gayathri Bold",
+      "tags": [
+        "sans",
+        "modern",
+        "malayalam"
+      ],
+      "scripts": [
+        "latin",
+        "malayalam"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/gayathri/Gayathri-Bold.ttf",
+      "sha256": "ad62d4ab2990d5bba9203c205513a8e162a44a03c58269f9a8b138cad9c0d5e3",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/gayathri/OFL.txt",
+      "licence_sha256": "b2cc52a7162f0c8f71924211d040de37b19894f563a0190a75c017e2dc28d08a",
+      "author": "SMC, Binoy Dominic"
+    },
+    {
+      "path": "fonts/Hind-Bold.ttf",
+      "kind": "font",
+      "title": "Hind Bold",
+      "tags": [
+        "sans",
+        "clean",
+        "devanagari"
+      ],
+      "scripts": [
+        "latin",
+        "devanagari"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hind/Hind-Bold.ttf",
+      "sha256": "330c54396bc27628c32e69b88654e41065722182c6f33b936a2a46d72c9d6774",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hind/OFL.txt",
+      "licence_sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f",
+      "author": "Indian Type Foundry"
+    },
+    {
+      "path": "fonts/HindGuntur-Bold.ttf",
+      "kind": "font",
+      "title": "Hind Guntur Bold",
+      "tags": [
+        "sans",
+        "clean",
+        "telugu"
+      ],
+      "scripts": [
+        "latin",
+        "telugu"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindguntur/HindGuntur-Bold.ttf",
+      "sha256": "e3e88e87a47094b34d1b0bc4a88f700cb1d1d35dd6286bd224bc35cc1712b167",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindguntur/OFL.txt",
+      "licence_sha256": "4b255eb44f613a8e426e195f0d0b7e10fcba1af7eb6047d9a7f4f3c449940e19",
+      "author": "Indian Type Foundry"
+    },
+    {
+      "path": "fonts/HindMadurai-Bold.ttf",
+      "kind": "font",
+      "title": "Hind Madurai Bold",
+      "tags": [
+        "sans",
+        "clean",
+        "tamil"
+      ],
+      "scripts": [
+        "latin",
+        "tamil"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindmadurai/HindMadurai-Bold.ttf",
+      "sha256": "842086c4312100a032494dcb43fa7afc69ad5772fe004865e0761f92165910a1",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindmadurai/OFL.txt",
+      "licence_sha256": "4b255eb44f613a8e426e195f0d0b7e10fcba1af7eb6047d9a7f4f3c449940e19",
+      "author": "Indian Type Foundry"
+    },
+    {
+      "path": "fonts/HindSiliguri-Bold.ttf",
+      "kind": "font",
+      "title": "Hind Siliguri Bold",
+      "tags": [
+        "sans",
+        "clean",
+        "bengali"
+      ],
+      "scripts": [
+        "latin",
+        "bengali"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindsiliguri/HindSiliguri-Bold.ttf",
+      "sha256": "d135765781d1a4aebc7dd4a2af221427ec8689060121d8a48b19bca3eeb3977e",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindsiliguri/OFL.txt",
+      "licence_sha256": "4b255eb44f613a8e426e195f0d0b7e10fcba1af7eb6047d9a7f4f3c449940e19",
+      "author": "Indian Type Foundry"
+    },
+    {
+      "path": "fonts/HindVadodara-Bold.ttf",
+      "kind": "font",
+      "title": "Hind Vadodara Bold",
+      "tags": [
+        "sans",
+        "clean",
+        "gujarati"
+      ],
+      "scripts": [
+        "latin",
+        "gujarati"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindvadodara/HindVadodara-Bold.ttf",
+      "sha256": "756fbdd4d4cbed464b148eda63b7008e4f2e06d8aa140d2b594402ee70aeba8c",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindvadodara/OFL.txt",
+      "licence_sha256": "4b255eb44f613a8e426e195f0d0b7e10fcba1af7eb6047d9a7f4f3c449940e19",
+      "author": "Indian Type Foundry"
+    },
+    {
+      "path": "fonts/Kalam-Bold.ttf",
+      "kind": "font",
+      "title": "Kalam Bold",
+      "tags": [
+        "handwritten",
+        "casual",
+        "devanagari"
+      ],
+      "scripts": [
+        "latin",
+        "devanagari"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/kalam/Kalam-Bold.ttf",
+      "sha256": "2f6576601db015d4f6c08678120277fc8510b98c06e932ce7a6a9cbff4cbdded",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/kalam/OFL.txt",
+      "licence_sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f",
+      "author": "Indian Type Foundry"
+    },
+    {
+      "path": "fonts/Khand-Bold.ttf",
+      "kind": "font",
+      "title": "Khand Bold",
+      "tags": [
+        "condensed",
+        "display",
+        "devanagari"
+      ],
+      "scripts": [
+        "latin",
+        "devanagari"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/khand/Khand-Bold.ttf",
+      "sha256": "1e166cadaf044765dc41f99386756376d8b648c71e198133653c142a4e9a086e",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/khand/OFL.txt",
+      "licence_sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f",
+      "author": "Indian Type Foundry"
+    },
+    {
+      "path": "fonts/Langar-Regular.ttf",
+      "kind": "font",
+      "title": "Langar",
+      "tags": [
+        "display",
+        "playful",
+        "gurmukhi"
+      ],
+      "scripts": [
+        "latin",
+        "gurmukhi"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/langar/Langar-Regular.ttf",
+      "sha256": "b3c5559480f2c8587bdc24816f92ed3ad906d1d2ccc2294d2e051dc4ea0fe806",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/langar/OFL.txt",
+      "licence_sha256": "ade15f17ac8ff3a726d08ef8708242c78312d946dcb834a8811706d281e45cad",
+      "author": "Typeland, Alessia Mazzarella"
+    },
+    {
+      "path": "fonts/Manjari-Bold.ttf",
+      "kind": "font",
+      "title": "Manjari Bold",
+      "tags": [
+        "sans",
+        "rounded",
+        "malayalam"
+      ],
+      "scripts": [
+        "latin",
+        "malayalam"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/manjari/Manjari-Bold.ttf",
+      "sha256": "f19fef695b28e5448ae87451dfbab426676cadf4b59340558a157c0071b69d26",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/manjari/OFL.txt",
+      "licence_sha256": "2e144823e28b854ff5e1d41db9a2180fdb1d8e44a71c2ae4fca5c4b2a5adde4c",
+      "author": "Santhosh Thottingal"
+    },
+    {
+      "path": "fonts/MuktaMahee-ExtraBold.ttf",
+      "kind": "font",
+      "title": "Mukta Mahee ExtraBold",
+      "tags": [
+        "sans",
+        "bold",
+        "gurmukhi"
+      ],
+      "scripts": [
+        "latin",
+        "gurmukhi"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/muktamahee/MuktaMahee-ExtraBold.ttf",
+      "sha256": "a818bc5d365109c983088dcda549f75d0633477a105520a0cc4ea411b96c816c",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/muktamahee/OFL.txt",
+      "licence_sha256": "46751a31966477e3f038d1e5ff1146a33234a3a523a0e6a21be3221cba082a34",
+      "author": "Ek Type"
+    },
+    {
+      "path": "fonts/MuktaMalar-ExtraBold.ttf",
+      "kind": "font",
+      "title": "Mukta Malar ExtraBold",
+      "tags": [
+        "sans",
+        "bold",
+        "tamil"
+      ],
+      "scripts": [
+        "latin",
+        "tamil"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/muktamalar/MuktaMalar-ExtraBold.ttf",
+      "sha256": "111b0e1ec07834b6e3a4589e811affcf521740589bd40bd2c279ae111a071aca",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/muktamalar/OFL.txt",
+      "licence_sha256": "d24ff874133ecd133e55d7c4070d2edab14d3933477c2bccb3a0d8d1cc9c33bf",
+      "author": "Ek Type"
+    },
+    {
+      "path": "fonts/MuktaVaani-ExtraBold.ttf",
+      "kind": "font",
+      "title": "Mukta Vaani ExtraBold",
+      "tags": [
+        "sans",
+        "bold",
+        "gujarati"
+      ],
+      "scripts": [
+        "latin",
+        "gujarati"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/muktavaani/MuktaVaani-ExtraBold.ttf",
+      "sha256": "427f6ca0b008914d4e0ca277fab7fd63d3c439863661f08e39f4fccc7e1a488d",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/muktavaani/OFL.txt",
+      "licence_sha256": "d24ff874133ecd133e55d7c4070d2edab14d3933477c2bccb3a0d8d1cc9c33bf",
+      "author": "Ek Type"
+    },
+    {
+      "path": "fonts/Ramabhadra-Regular.ttf",
+      "kind": "font",
+      "title": "Ramabhadra",
+      "tags": [
+        "display",
+        "bold",
+        "telugu"
+      ],
+      "scripts": [
+        "latin",
+        "telugu"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/ramabhadra/Ramabhadra-Regular.ttf",
+      "sha256": "68c57789cdf358d70fa7f1fba7f9b93a09541018278dc2fdd98ab82d14a8ffad",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/ramabhadra/OFL.txt",
+      "licence_sha256": "0c922e2d65050677c26ae8dc501bc9ad3e0059c4b10df2fc9717d7bdacdfeb6d",
+      "author": "Purushoth Kumar Guttula"
+    },
+    {
+      "path": "fonts/RozhaOne-Regular.ttf",
+      "kind": "font",
+      "title": "Rozha One",
+      "tags": [
+        "display",
+        "serif",
+        "devanagari"
+      ],
+      "scripts": [
+        "latin",
+        "devanagari"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/rozhaone/RozhaOne-Regular.ttf",
+      "sha256": "8491b838c31f30272aa6da67e4749afabab8297db82a055fd2d0aa689f500ee3",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/rozhaone/OFL.txt",
+      "licence_sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f",
+      "author": "Indian Type Foundry"
+    },
+    {
+      "path": "fonts/TiroKannada-Regular.ttf",
+      "kind": "font",
+      "title": "Tiro Kannada",
+      "tags": [
+        "serif",
+        "readable",
+        "kannada"
+      ],
+      "scripts": [
+        "latin",
+        "kannada"
+      ],
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/tirokannada/TiroKannada-Regular.ttf",
+      "sha256": "5543779e9eaecf5fcafc2275b37cddd70eddb7352af35da028ab8228b4593050",
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/tirokannada/OFL.txt",
+      "licence_sha256": "2ed6051706542c5d6d96480318152b17900bb6d4dbadb11d7d5d6464d8b3e0dd",
+      "author": "Tiro Typeworks, John Hudson, Fiona Ross, Kaja Słojewska"
+    }
+  ]
+}
