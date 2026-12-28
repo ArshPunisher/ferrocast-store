@@ -10,8 +10,19 @@ Every external source considered for Ferrocast Reels resource packs had its lice
   - **Reason:** Uses `CC-BY-SA-4.0` (ShareAlike), which is disallowed under REELS.md D8 and the pack licence rules.
 - **Pixabay, Mixkit, Sonniss, Uppbeat, Freesound non-CC0, popular songs**
   - **Reason:** Excluded per REELS.md D8 and project rules (custom platform licences, non-redistributable bundles, or non-CC0/copyrighted recordings).
+- **`code4fukui/sound-cc0`** (pinned `@0bdbbe370c42897e12b7c5b0b26d96228e0d2931`)
+  - **Reason:** Despite the repository name, the embedded `LICENSE` file in the repository is **The Unlicense**, not `CC0-1.0` or one of the permitted licences (`CC0-1.0`, `MIT`, `Apache-2.0`, `OFL-1.1`, `BSD`).
 
-## Unclear Embedded Licence or Non-Pinned URLs
+## Unclear Embedded Licence, Missing Origin, or Non-Pinned URLs
+
+- **`github.com/gm3/cc0-beats`**
+  - **Reason:** Repository returns HTTP 404 Not Found; cannot inspect an embedded licence or pin a commit SHA.
+- **`oscarinusz/streamcraft-studio`**
+  - **Reason:** Inspected repository contents; automated SEO/HTML hub repository without clean self-contained asset origin and embedded per-asset licensing.
+- **`SoundSafari/CC0-1.0-Music` subdirectories `pixbay.com/`, `freesound.org/`, `chosic.com/`, `freemusicarchive.org/`** (pinned `@655388f987eacf6d08d73080fcc3e727f267bfde`)
+  - **Reason:** Although the top-level repo carries `CC0-1.0`, `pixbay.com/` originates from Pixabay (which uses the Pixabay Content License, incompatible with CC0-1.0 redistribution), and `freesound.org/` / `chosic.com/` / `freemusicarchive.org/` lack per-file proof of CC0 dedication inside the archive. Rejected in full; only selected tracks from `freepd.com/` whose embedded MP3 ID3 tags explicitly confirm composer credit and Public Domain / FreePD dedication (and not converted via `online-audio-converter` with stripped provenance) are admitted.
+- **`ichbinsoftware/everythingisfree`** (pinned `@e1d0d5c0422d2626c211d5d877e6f69c37ce8712`)
+  - **Reason:** Repository carries `CC0-1.0`, but `MANIFESTO.md` notes hardware samplers and stem metadata references third-party vocal/instrument sample snippets (`"ick ick" sample`) without upstream sample provenance. Excluded in favour of unambiguous DSP compositions and verified `freepd.com` recordings.
 
 - **OpenGameArt `rpg_sound_pack.zip`** (`https://opengameart.org/sites/default/files/rpg_sound_pack.zip`)
   - **Reason:** Inspected archive contents (249 entries); contains no `LICENSE` or `License.txt` file inside the zip verifying terms/authorship alongside the audio files, plus `__MACOSX` resource fork clutter.

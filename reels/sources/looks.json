@@ -1,8 +1,8 @@
 {
   "pack": "looks",
   "name": "Colour Looks",
-  "version": "1.0.0",
-  "about": "24 gentle 33-point .cube colour looks for consistent WebGL2 preview and ffmpeg export.",
+  "version": "1.1.0",
+  "about": "80 distinct 33-point .cube colour looks across cinema, warm, cool, noir, vintage, pastel, neon, game, and skin-safe portrait groups.",
   "assets": [
     {
       "path": "luts/ember.cube",
@@ -11,7 +11,9 @@
       "tags": [
         "warm",
         "cinema",
-        "amber"
+        "amber",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -34,16 +36,20 @@
       "sha256": "de9409f73961361784ae8781c7b788a5a3afda5e1b83cf8bd860793bea3006b2",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "warm"
     },
     {
       "path": "luts/warm_sunlight.cube",
       "kind": "look",
       "title": "Warm Sunlight",
       "tags": [
+        "pastel",
         "warm",
         "golden",
-        "soft"
+        "soft",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -61,16 +67,20 @@
       "sha256": "4bbe81fcd64d59fd67035458fcad113eaf77c13dacd3acdf44aac75af3ebbe0d",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "pastel"
     },
     {
       "path": "luts/teal_orange.cube",
       "kind": "look",
       "title": "Teal & Orange",
       "tags": [
+        "cool",
         "teal-orange",
         "cinema",
-        "blockbuster"
+        "blockbuster",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -92,16 +102,20 @@
       "sha256": "33b1bafcf79b1e2d965a1353b6e79039abd55b48eb52a585e854e4c7360be1d7",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "cool"
     },
     {
       "path": "luts/night_neon.cube",
       "kind": "look",
       "title": "Night Neon",
       "tags": [
+        "neon",
         "night",
         "cool",
-        "gaming"
+        "gaming",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -124,7 +138,8 @@
       "sha256": "cb220f37c7d4bbf90ef31766caf36dc796bec72764a727b9c2c753dd6410d26d",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "neon"
     },
     {
       "path": "luts/noir_bw.cube",
@@ -133,7 +148,9 @@
       "tags": [
         "noir",
         "bw",
-        "monochrome"
+        "monochrome",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -147,7 +164,8 @@
       "sha256": "9e5b408bc29512eefb3e2d73f399a4b50d6f1873c1a49ddf8a2198ce366a8146",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "noir"
     },
     {
       "path": "luts/noir_silver.cube",
@@ -156,7 +174,9 @@
       "tags": [
         "noir",
         "bw",
-        "high-contrast"
+        "high-contrast",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -174,7 +194,8 @@
       "sha256": "bfce13e2e226c201c022270f158af05f7cfb15e8a58a00690ea162ba1dd850ed",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "noir"
     },
     {
       "path": "luts/vintage_70s.cube",
@@ -183,7 +204,9 @@
       "tags": [
         "vintage",
         "retro",
-        "faded"
+        "faded",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -207,7 +230,8 @@
       "sha256": "76697dee1d73a282186243d31e3397b869cb904cf69e77b6ee4cf919aaf515fc",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "vintage"
     },
     {
       "path": "luts/vintage_kodak.cube",
@@ -216,7 +240,9 @@
       "tags": [
         "vintage",
         "warm",
-        "film"
+        "film",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -235,16 +261,20 @@
       "sha256": "5ab26462eee7bfda26a5d391eb80b81da5f220e9c4f06c60f00ba88eae8535d6",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "vintage"
     },
     {
       "path": "luts/punchy_vivid.cube",
       "kind": "look",
       "title": "Punchy Vivid",
       "tags": [
+        "cinema",
         "punchy",
         "vibrant",
-        "pop"
+        "pop",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -257,16 +287,20 @@
       "sha256": "4beba3fb3592ee7d2f407708bf32a4194f32c970b2fa81bed5333de25169b543",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "cinema"
     },
     {
       "path": "luts/punchy_clean.cube",
       "kind": "look",
       "title": "Punchy Clean",
       "tags": [
+        "cinema",
         "punchy",
         "crisp",
-        "modern"
+        "modern",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -279,16 +313,19 @@
       "sha256": "6ff62bb6c7ed53283524d1be86c077d95ecd7168f84460ac9c439ee3f10a28c9",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "cinema"
     },
     {
       "path": "luts/soft_pastel.cube",
       "kind": "look",
       "title": "Soft Pastel",
       "tags": [
-        "soft",
         "pastel",
-        "lifted"
+        "soft",
+        "lifted",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -307,39 +344,20 @@
       "sha256": "9f37176684324f11e698f66b0a5724fa43ffe95235f835032dc687f65bb76563",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
-    },
-    {
-      "path": "luts/soft_airy.cube",
-      "kind": "look",
-      "title": "Soft Airy",
-      "tags": [
-        "soft",
-        "bright",
-        "airy"
-      ],
-      "source_type": "generated",
-      "url": "self://build.py#cube_lut",
-      "generator": "cube_lut",
-      "params": {
-        "contrast": -0.04,
-        "saturation": 0.94,
-        "lift": 0.04,
-        "gamma": 0.92
-      },
-      "sha256": "c6e0cf17ff0950ae54eced8a2a84576f65d84ec47f84249a1acd22bb92390355",
-      "licence": "CC0-1.0",
-      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "pastel"
     },
     {
       "path": "luts/cool_slate.cube",
       "kind": "look",
       "title": "Cool Slate",
       "tags": [
+        "noir",
         "cool",
         "slate",
-        "tech"
+        "tech",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -357,16 +375,19 @@
       "sha256": "b7202af52d05b21de5b69b9357b4c7c4c75df1dcac3210a909f8177cd30314f6",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "noir"
     },
     {
       "path": "luts/cyber_magenta.cube",
       "kind": "look",
       "title": "Cyber Magenta",
       "tags": [
-        "cyber",
         "neon",
-        "magenta"
+        "cyber",
+        "magenta",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -388,16 +409,20 @@
       "sha256": "fe13f3239f23e54f5abc66f97f187137a0947a857fc708688e39a9dd5e153ebe",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "neon"
     },
     {
       "path": "luts/emerald_film.cube",
       "kind": "look",
       "title": "Emerald Film",
       "tags": [
+        "vintage",
         "emerald",
         "moody",
-        "film"
+        "film",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -419,16 +444,20 @@
       "sha256": "d2bbd9bbdf9acd077a382758bf5ca6be2d93c93d64c1b5e1767a1d8eaf361d3f",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "vintage"
     },
     {
       "path": "luts/sunset_peach.cube",
       "kind": "look",
       "title": "Sunset Peach",
       "tags": [
+        "pastel",
         "sunset",
         "warm",
-        "peach"
+        "peach",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -451,43 +480,20 @@
       "sha256": "5cc1c648f3976713b821c16892cc6bcbc050c8c4f32ddcafb2785ff6fcef3ffd",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
-    },
-    {
-      "path": "luts/sepia_soft.cube",
-      "kind": "look",
-      "title": "Sepia Soft",
-      "tags": [
-        "sepia",
-        "vintage",
-        "warm"
-      ],
-      "source_type": "generated",
-      "url": "self://build.py#cube_lut",
-      "generator": "cube_lut",
-      "params": {
-        "bw": true,
-        "contrast": 0.08,
-        "lift": 0.03,
-        "mid_tint": [
-          0.06,
-          0.02,
-          -0.05
-        ]
-      },
-      "sha256": "e0bf2725ed42fa3295be5b52aca0ba49271d360b0edd62a32f0e89f53c1df1c9",
-      "licence": "CC0-1.0",
-      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "pastel"
     },
     {
       "path": "luts/matte_fade.cube",
       "kind": "look",
       "title": "Matte Fade",
       "tags": [
+        "vintage",
         "matte",
         "soft",
-        "lifted"
+        "lifted",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -501,16 +507,20 @@
       "sha256": "28dea7350159d2d7b450bb9aa62061c8f5bc72505cc63bd5ca457ef63fd70937",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "vintage"
     },
     {
       "path": "luts/forest_mood.cube",
       "kind": "look",
       "title": "Forest Mood",
       "tags": [
+        "cinema",
         "moody",
         "dark",
-        "nature"
+        "nature",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -528,35 +538,8 @@
       "sha256": "9d3127d5f7c1efb7fb2f42e044d23389279ff9070714418099a56415df4bb745",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
-    },
-    {
-      "path": "luts/arctic_crisp.cube",
-      "kind": "look",
-      "title": "Arctic Crisp",
-      "tags": [
-        "cool",
-        "bright",
-        "crisp"
-      ],
-      "source_type": "generated",
-      "url": "self://build.py#cube_lut",
-      "generator": "cube_lut",
-      "params": {
-        "contrast": 0.1,
-        "saturation": 0.96,
-        "warmth": -0.05,
-        "gamma": 0.95,
-        "highlight_tint": [
-          -0.01,
-          0.01,
-          0.03
-        ]
-      },
-      "sha256": "a327c6705c5f217ae5af40426dcb0d951403317f4b72d336d1f657d738948e0d",
-      "licence": "CC0-1.0",
-      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "cinema"
     },
     {
       "path": "luts/golden_pop.cube",
@@ -565,7 +548,9 @@
       "tags": [
         "warm",
         "punchy",
-        "gold"
+        "gold",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -583,38 +568,20 @@
       "sha256": "57f23e6b9099b81b2360ec539f0208e30fc63e40f2b3dd417f549146efcafe20",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
-    },
-    {
-      "path": "luts/bleach_mild.cube",
-      "kind": "look",
-      "title": "Bleach Mild",
-      "tags": [
-        "cinema",
-        "desaturated",
-        "gritty"
-      ],
-      "source_type": "generated",
-      "url": "self://build.py#cube_lut",
-      "generator": "cube_lut",
-      "params": {
-        "contrast": 0.22,
-        "saturation": 0.7,
-        "gamma": 0.98
-      },
-      "sha256": "72e3575e8b1815887fae772aa288c258aa783e8badb8e823515cbe38dfa1f8a0",
-      "licence": "CC0-1.0",
-      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "warm"
     },
     {
       "path": "luts/velvet_night.cube",
       "kind": "look",
       "title": "Velvet Night",
       "tags": [
+        "neon",
         "night",
         "indigo",
-        "moody"
+        "moody",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -637,16 +604,20 @@
       "sha256": "f1252e68f63b0499741b2c13477a3bf366a349b4a144c8491b09395a66cc0361",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "neon"
     },
     {
       "path": "luts/studio_natural.cube",
       "kind": "look",
       "title": "Studio Natural",
       "tags": [
+        "portrait",
         "clean",
         "natural",
-        "balanced"
+        "balanced",
+        "lut",
+        "color"
       ],
       "source_type": "generated",
       "url": "self://build.py#cube_lut",
@@ -658,6 +629,2062 @@
         "gamma": 0.98
       },
       "sha256": "e6807d94ecd9de455dc5f7c4443d1a8a05eb5b312653cd11c3670e9d20cc1a1b",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast",
+      "group": "portrait"
+    },
+    {
+      "path": "luts/cinema_anamorphic.cube",
+      "kind": "look",
+      "group": "cinema",
+      "title": "Anamorphic Blue Flare",
+      "tags": [
+        "cinema",
+        "anamorphic",
+        "flare",
+        "blockbuster",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.2,
+        "shoulder": 0.22,
+        "gamma": 1.08,
+        "saturation": 0.9,
+        "shadow_tint": [
+          -0.04,
+          0.02,
+          0.09
+        ],
+        "highlight_tint": [
+          -0.01,
+          0.04,
+          0.1
+        ],
+        "hue_rot": -10.0
+      },
+      "sha256": "1715704c81056ee265c91fd7993b61082067ece32d1b5d3e81ba6930f7d942ec",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/cinema_cobalt_gold.cube",
+      "kind": "look",
+      "group": "cinema",
+      "title": "Cobalt & Gold",
+      "tags": [
+        "cinema",
+        "cobalt",
+        "gold",
+        "drama",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.22,
+        "shoulder": 0.16,
+        "warmth": 0.06,
+        "shadow_tint": [
+          -0.08,
+          0.01,
+          0.11
+        ],
+        "highlight_tint": [
+          0.1,
+          0.05,
+          -0.06
+        ]
+      },
+      "sha256": "033623ea7335f1e11fe5d701118713ff46530cb2af546dc0225cf0fda7a911b2",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/cinema_emerald_shadow.cube",
+      "kind": "look",
+      "group": "cinema",
+      "title": "Emerald Thriller",
+      "tags": [
+        "cinema",
+        "thriller",
+        "emerald",
+        "moody",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.2,
+        "gamma": 1.12,
+        "saturation": 0.86,
+        "shadow_tint": [
+          -0.06,
+          0.08,
+          0.03
+        ],
+        "highlight_tint": [
+          0.05,
+          0.03,
+          -0.03
+        ],
+        "toe": 0.04
+      },
+      "sha256": "4a85c55e6888bb4ff9b2913a0ffff7545e818e47edaf9d9bd32fb97e08375f95",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/cinema_desert_epic.cube",
+      "kind": "look",
+      "group": "cinema",
+      "title": "Desert Ochre",
+      "tags": [
+        "cinema",
+        "ochre",
+        "desert",
+        "epic",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.16,
+        "shoulder": 0.26,
+        "warmth": 0.12,
+        "saturation": 0.8,
+        "mid_tint": [
+          0.06,
+          0.02,
+          -0.06
+        ]
+      },
+      "sha256": "589af09fa1b2b002074339cd3e39e935561974439907411357529444919bbd1a",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/cinema_slate_drama.cube",
+      "kind": "look",
+      "group": "cinema",
+      "title": "Slate Steel",
+      "tags": [
+        "cinema",
+        "slate",
+        "steel",
+        "drama",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.24,
+        "saturation": 0.62,
+        "gamma": 1.1,
+        "shadow_tint": [
+          -0.03,
+          0.01,
+          0.07
+        ],
+        "highlight_tint": [
+          -0.02,
+          0.01,
+          0.05
+        ]
+      },
+      "sha256": "c1d938327a2d301784637f45ace70979afce1ac263ea111594bbbc6b89254944",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/cinema_velvet_red.cube",
+      "kind": "look",
+      "group": "cinema",
+      "title": "Velvet Crimson",
+      "tags": [
+        "cinema",
+        "crimson",
+        "velvet",
+        "rich",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.18,
+        "gamma": 1.1,
+        "saturation": 1.1,
+        "shadow_tint": [
+          0.07,
+          -0.03,
+          0.02
+        ],
+        "highlight_tint": [
+          0.07,
+          0.01,
+          -0.02
+        ]
+      },
+      "sha256": "4fe8b4f6c03b484f3a8d9d4110b1dd78f6aee86ca14e05b21346e26ed00360c2",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/cinema_copper_dusk.cube",
+      "kind": "look",
+      "group": "cinema",
+      "title": "Copper Film Dusk",
+      "tags": [
+        "cinema",
+        "copper",
+        "dusk",
+        "anamorphic",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.21,
+        "shoulder": 0.24,
+        "warmth": 0.07,
+        "hue_rot": -12.0,
+        "shadow_tint": [
+          -0.04,
+          0.03,
+          0.05
+        ],
+        "highlight_tint": [
+          0.09,
+          0.02,
+          -0.05
+        ]
+      },
+      "sha256": "4b749a955df1fc44676e26c440c7116e0986f93390e8a21c380aa497d7f31db6",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/warm_terracotta.cube",
+      "kind": "look",
+      "group": "warm",
+      "title": "Terracotta Heat",
+      "tags": [
+        "warm",
+        "terracotta",
+        "heat",
+        "earthy",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.12,
+        "gamma": 1.07,
+        "warmth": 0.13,
+        "saturation": 1.16,
+        "shadow_tint": [
+          0.07,
+          -0.01,
+          -0.05
+        ],
+        "highlight_tint": [
+          0.08,
+          0.03,
+          -0.04
+        ]
+      },
+      "sha256": "57a4d577458b8b7387926e5d02e9cfb7e069076b9c9af99080dcdfbe1d6305bd",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/warm_honey_flare.cube",
+      "kind": "look",
+      "group": "warm",
+      "title": "Honey Gold",
+      "tags": [
+        "warm",
+        "honey",
+        "golden",
+        "glow",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "gamma": 0.85,
+        "warmth": 0.12,
+        "vibrance": 0.16,
+        "highlight_tint": [
+          0.12,
+          0.07,
+          -0.06
+        ],
+        "mid_tint": [
+          0.04,
+          0.02,
+          -0.02
+        ],
+        "lift": 0.04
+      },
+      "sha256": "ab2e5d30235d37a7dbee6c09aa84a2104d8b836be4c61661c983d553a66a5a92",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/warm_autumn_maple.cube",
+      "kind": "look",
+      "group": "warm",
+      "title": "Autumn Maple",
+      "tags": [
+        "warm",
+        "autumn",
+        "maple",
+        "amber",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.16,
+        "hue_rot": -16.0,
+        "warmth": 0.09,
+        "saturation": 1.24,
+        "shadow_tint": [
+          0.05,
+          -0.02,
+          -0.05
+        ]
+      },
+      "sha256": "77f3d00928cf73b89a2a9359e75426928723cc12f8d7d8596672c3c22fcd694a",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/warm_espresso.cube",
+      "kind": "look",
+      "group": "warm",
+      "title": "Espresso Roast",
+      "tags": [
+        "warm",
+        "espresso",
+        "coffee",
+        "rich",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.22,
+        "gamma": 1.15,
+        "warmth": 0.08,
+        "lift": 0.03,
+        "gain": 0.94,
+        "shadow_tint": [
+          0.06,
+          0.02,
+          -0.03
+        ],
+        "saturation": 0.78
+      },
+      "sha256": "b0a3eee06208d88fababd55e769c3dc80daa761117b6456bf07fd0230197ffd3",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/warm_sahara_gold.cube",
+      "kind": "look",
+      "group": "warm",
+      "title": "Sahara Dusk",
+      "tags": [
+        "warm",
+        "sahara",
+        "dusk",
+        "sunset",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.1,
+        "warmth": 0.15,
+        "shoulder": 0.22,
+        "mid_tint": [
+          0.07,
+          0.03,
+          -0.07
+        ],
+        "gamma": 1.04
+      },
+      "sha256": "374024477bd14e4a35c0efc8e4692293bb219cd5f32b1f14a9b95d78958857e4",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/warm_candle_amber.cube",
+      "kind": "look",
+      "group": "warm",
+      "title": "Candlelight Amber",
+      "tags": [
+        "warm",
+        "candle",
+        "amber",
+        "evening",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "gamma": 1.14,
+        "contrast": 0.18,
+        "warmth": 0.14,
+        "saturation": 1.06,
+        "shadow_tint": [
+          0.05,
+          0.01,
+          -0.04
+        ],
+        "highlight_tint": [
+          0.1,
+          0.05,
+          -0.06
+        ]
+      },
+      "sha256": "b3c39246173e0cbe41edcadfe5d1ff1803f1d963e749bbb8ad8febb036f0d44d",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/cool_glacier.cube",
+      "kind": "look",
+      "group": "cool",
+      "title": "Glacier Blue",
+      "tags": [
+        "cool",
+        "glacier",
+        "blue",
+        "crisp",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.14,
+        "warmth": -0.13,
+        "saturation": 0.96,
+        "gamma": 0.92,
+        "highlight_tint": [
+          -0.03,
+          0.04,
+          0.1
+        ]
+      },
+      "sha256": "3dd2b03a416394d6472c8cdb43df9d9681aefacf60ae38c8e851c54d1c933724",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/cool_twilight.cube",
+      "kind": "look",
+      "group": "cool",
+      "title": "Nordic Twilight",
+      "tags": [
+        "cool",
+        "twilight",
+        "nordic",
+        "indigo",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "gamma": 1.13,
+        "warmth": -0.1,
+        "shadow_tint": [
+          -0.03,
+          0.01,
+          0.09
+        ],
+        "mid_tint": [
+          -0.03,
+          0.0,
+          0.06
+        ],
+        "contrast": 0.12
+      },
+      "sha256": "b22edc85cff25ae82631c285d86031084d4a9c53890684d3358d3849b0f44e30",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/cool_mint_clean.cube",
+      "kind": "look",
+      "group": "cool",
+      "title": "Studio Mint Clean",
+      "tags": [
+        "cool",
+        "mint",
+        "clean",
+        "fresh",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.1,
+        "gamma": 0.91,
+        "channel_gain": [
+          0.91,
+          1.05,
+          1.03
+        ],
+        "hue_rot": 14.0,
+        "vibrance": 0.18
+      },
+      "sha256": "fc2fc4aa94550defb689caeee15faa08216868afa571315d8a73bfb00130fa88",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/cool_storm_sea.cube",
+      "kind": "look",
+      "group": "cool",
+      "title": "Stormy Ocean",
+      "tags": [
+        "cool",
+        "ocean",
+        "storm",
+        "teal",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.23,
+        "gamma": 1.12,
+        "saturation": 0.74,
+        "warmth": -0.11,
+        "shadow_tint": [
+          -0.05,
+          0.04,
+          0.07
+        ]
+      },
+      "sha256": "8ef24338fd0e1cca7897770a150c8cac450b336b67f99725b32c5ab07742ffe4",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/cool_winter_frost.cube",
+      "kind": "look",
+      "group": "cool",
+      "title": "Winter Frost",
+      "tags": [
+        "cool",
+        "frost",
+        "winter",
+        "airy",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "lift": 0.05,
+        "gain": 0.96,
+        "contrast": 0.04,
+        "warmth": -0.14,
+        "saturation": 0.68,
+        "highlight_tint": [
+          -0.01,
+          0.04,
+          0.09
+        ]
+      },
+      "sha256": "89b9dfeaccaacb44809dfcc163e35f476931f49fc7c38c641c7f255653f6073f",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/cool_alpine_air.cube",
+      "kind": "look",
+      "group": "cool",
+      "title": "Alpine Air",
+      "tags": [
+        "cool",
+        "alpine",
+        "crisp",
+        "sky",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.18,
+        "vibrance": 0.28,
+        "warmth": -0.07,
+        "gamma": 0.9,
+        "shadow_tint": [
+          -0.03,
+          0.03,
+          0.06
+        ]
+      },
+      "sha256": "260f64cc8a4ea4f84a52c7d9ef03e79f88f3a1b96ba8da5fbfdf26fed7c1df61",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/cool_moonlight_ink.cube",
+      "kind": "look",
+      "group": "cool",
+      "title": "Moonlight Ink",
+      "tags": [
+        "cool",
+        "moonlight",
+        "night",
+        "indigo",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.22,
+        "gamma": 1.18,
+        "warmth": -0.12,
+        "saturation": 0.58,
+        "shadow_tint": [
+          -0.04,
+          0.02,
+          0.1
+        ]
+      },
+      "sha256": "188cf0c93dc17c959393e125de7d65dd8529b0d3ebffc11c7745fa684a670558",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/cool_polar_cyan.cube",
+      "kind": "look",
+      "group": "cool",
+      "title": "Polar Aqua",
+      "tags": [
+        "cool",
+        "polar",
+        "aqua",
+        "ice",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.14,
+        "channel_gain": [
+          0.88,
+          1.04,
+          1.08
+        ],
+        "hue_rot": -10.0,
+        "vibrance": 0.2,
+        "gamma": 0.94
+      },
+      "sha256": "e12733e590fed96f1d71223dce91b80279108e69a0811e6305e53854f404aa98",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/noir_silver_gelatin.cube",
+      "kind": "look",
+      "group": "noir",
+      "title": "Silver Gelatin Print",
+      "tags": [
+        "noir",
+        "silver",
+        "bw",
+        "fine-art",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "bw": true,
+        "contrast": 0.28,
+        "shoulder": 0.26,
+        "gamma": 1.22,
+        "mono_weights": [
+          0.18,
+          0.68,
+          0.14
+        ],
+        "toe": 0.06
+      },
+      "sha256": "e68b695c315bec8a8590dca85b6ba79f52df1fcf696d5cf2b5e59621ef51ce42",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/noir_red_filter.cube",
+      "kind": "look",
+      "group": "noir",
+      "title": "Noir Red Filter",
+      "tags": [
+        "noir",
+        "red-filter",
+        "dramatic",
+        "bw",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "bw": true,
+        "contrast": 0.22,
+        "shoulder": 0.16,
+        "mono_weights": [
+          0.58,
+          0.32,
+          0.1
+        ],
+        "gamma": 1.04
+      },
+      "sha256": "c3bca79d8dec6b66ffded93aa5f6f90a97eb0165e81b825b4ce578147c674afa",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/noir_sepia_archive.cube",
+      "kind": "look",
+      "group": "noir",
+      "title": "Sepia Archive BW",
+      "tags": [
+        "noir",
+        "sepia",
+        "archive",
+        "warm-bw",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "bw": true,
+        "contrast": 0.15,
+        "mono_tint": [
+          0.22,
+          0.05,
+          -0.18
+        ],
+        "lift": 0.04,
+        "gamma": 0.96
+      },
+      "sha256": "7383c7383fafa5eec8487701f98bceeb7709744a9907e92a777129d4a6772440",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/noir_cyanotype.cube",
+      "kind": "look",
+      "group": "noir",
+      "title": "Cyanotype Print",
+      "tags": [
+        "noir",
+        "cyanotype",
+        "blue",
+        "monochrome",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "bw": true,
+        "contrast": 0.18,
+        "mono_tint": [
+          -0.18,
+          0.06,
+          0.28
+        ],
+        "lift": 0.03
+      },
+      "sha256": "4132f06c2d16e2c60dee3242db285d0452f6596e49915af5090621ff917dba17",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/noir_lowkey_fade.cube",
+      "kind": "look",
+      "group": "noir",
+      "title": "Matte Noir Fade",
+      "tags": [
+        "noir",
+        "matte",
+        "fade",
+        "bw",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "bw": true,
+        "contrast": 0.16,
+        "lift": 0.08,
+        "gain": 0.9,
+        "mono_weights": [
+          0.28,
+          0.58,
+          0.14
+        ],
+        "gamma": 1.1
+      },
+      "sha256": "09d093fb66e2178a2b7cb102559cf2290f591a753521e5102b329df27b40e6d8",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/vintage_kodachrome.cube",
+      "kind": "look",
+      "group": "vintage",
+      "title": "Kodak Classic 64",
+      "tags": [
+        "vintage",
+        "kodak",
+        "slide",
+        "punchy",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.2,
+        "shoulder": 0.14,
+        "saturation": 1.22,
+        "hue_rot": -13.0,
+        "shadow_tint": [
+          0.03,
+          0.01,
+          -0.04
+        ],
+        "highlight_tint": [
+          0.07,
+          0.03,
+          -0.03
+        ]
+      },
+      "sha256": "61c1a306bf6a8554359a69687e5deea0c6a7afd002cb13484c3c34085ff98143",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/vintage_cross_process.cube",
+      "kind": "look",
+      "group": "vintage",
+      "title": "Cross Process E6",
+      "tags": [
+        "vintage",
+        "cross-process",
+        "retro",
+        "quirky",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.22,
+        "shadow_tint": [
+          -0.07,
+          0.09,
+          0.03
+        ],
+        "highlight_tint": [
+          0.08,
+          0.05,
+          -0.08
+        ],
+        "hue_rot": 20.0
+      },
+      "sha256": "45469ed0627a16b7a4f991112a184a88cbaaa027404779d2b6c28be851e98f2f",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/vintage_washed_70s.cube",
+      "kind": "look",
+      "group": "vintage",
+      "title": "70s Faded Print",
+      "tags": [
+        "vintage",
+        "70s",
+        "faded",
+        "retro",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "lift": 0.07,
+        "gain": 0.92,
+        "warmth": 0.11,
+        "saturation": 0.72,
+        "mid_tint": [
+          0.06,
+          0.03,
+          -0.05
+        ],
+        "gamma": 0.93
+      },
+      "sha256": "fc8ea4c1549e355e3dd20f8c65c1fc958e76751f910dd21ca7948b3a28cc60b1",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/vintage_super8_warm.cube",
+      "kind": "look",
+      "group": "vintage",
+      "title": "Super 8mm Archive",
+      "tags": [
+        "vintage",
+        "super8",
+        "archive",
+        "warm",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.14,
+        "lift": 0.04,
+        "warmth": 0.13,
+        "gamma": 1.07,
+        "shadow_tint": [
+          0.05,
+          0.03,
+          -0.04
+        ],
+        "highlight_tint": [
+          0.07,
+          0.05,
+          -0.06
+        ]
+      },
+      "sha256": "6c23153199cdf7488281f996efde3f455eb6dcb2ff274294ffebe52207fa7547",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/vintage_muted_olive.cube",
+      "kind": "look",
+      "group": "vintage",
+      "title": "Olive Film Matte",
+      "tags": [
+        "vintage",
+        "olive",
+        "matte",
+        "film",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "lift": 0.05,
+        "gain": 0.93,
+        "contrast": 0.12,
+        "saturation": 0.64,
+        "shadow_tint": [
+          -0.02,
+          0.05,
+          -0.04
+        ],
+        "mid_tint": [
+          0.03,
+          0.04,
+          -0.05
+        ]
+      },
+      "sha256": "2bfb1b7da1f4f9b59b43b75204907fd4d770a3ab1ec9e6d62558f316ccb736e6",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/pastel_sakura.cube",
+      "kind": "look",
+      "group": "pastel",
+      "title": "Sakura Blossom",
+      "tags": [
+        "pastel",
+        "sakura",
+        "pink",
+        "spring",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "lift": 0.06,
+        "gamma": 0.9,
+        "saturation": 0.84,
+        "highlight_tint": [
+          0.09,
+          0.01,
+          0.06
+        ],
+        "mid_tint": [
+          0.06,
+          0.01,
+          0.05
+        ]
+      },
+      "sha256": "f3421dc94ef794fe8339c31fe393c9e31726f2735445bf4f0f1406e9915884fc",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/pastel_matcha_cream.cube",
+      "kind": "look",
+      "group": "pastel",
+      "title": "Matcha Cream",
+      "tags": [
+        "pastel",
+        "matcha",
+        "soft-green",
+        "cafe",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "lift": 0.06,
+        "gamma": 0.93,
+        "saturation": 0.8,
+        "mid_tint": [
+          -0.04,
+          0.08,
+          0.01
+        ],
+        "highlight_tint": [
+          0.03,
+          0.05,
+          -0.02
+        ]
+      },
+      "sha256": "9bdfb069a4b8e695e6abd7a71c42366432749ac1c602f8c225aab98e8bd51a3d",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/pastel_lavender_mist.cube",
+      "kind": "look",
+      "group": "pastel",
+      "title": "Lavender Mist",
+      "tags": [
+        "pastel",
+        "lavender",
+        "dreamy",
+        "lilac",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "lift": 0.07,
+        "gamma": 0.92,
+        "saturation": 0.78,
+        "shadow_tint": [
+          0.04,
+          -0.02,
+          0.09
+        ],
+        "highlight_tint": [
+          0.06,
+          0.02,
+          0.09
+        ]
+      },
+      "sha256": "5a8cf1a3f2ea1eb40d719c95aceac7edd188132086102a52823d75ff7eb01824",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/pastel_sky_sherbet.cube",
+      "kind": "look",
+      "group": "pastel",
+      "title": "Sky Sherbet",
+      "tags": [
+        "pastel",
+        "sky",
+        "airy",
+        "bright",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "lift": 0.06,
+        "warmth": -0.07,
+        "saturation": 0.86,
+        "highlight_tint": [
+          -0.01,
+          0.06,
+          0.09
+        ],
+        "gamma": 0.89
+      },
+      "sha256": "9c00ed4185c2d489f48feb7edfe39636c95751667833cc1c31bec2e3578fd666",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/pastel_apricot_soft.cube",
+      "kind": "look",
+      "group": "pastel",
+      "title": "Apricot Soft Glow",
+      "tags": [
+        "pastel",
+        "apricot",
+        "peach",
+        "soft",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "lift": 0.05,
+        "gamma": 0.88,
+        "warmth": 0.08,
+        "saturation": 0.9,
+        "highlight_tint": [
+          0.09,
+          0.05,
+          -0.01
+        ]
+      },
+      "sha256": "32772046b47e8ab9645041dd9c77ece44df9409661abd1e4e29d6784366ccc2f",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/pastel_milk_tea.cube",
+      "kind": "look",
+      "group": "pastel",
+      "title": "Warm Milk Tea",
+      "tags": [
+        "pastel",
+        "milk-tea",
+        "aesthetic",
+        "vlog",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "lift": 0.07,
+        "gain": 0.94,
+        "warmth": 0.09,
+        "saturation": 0.62,
+        "mid_tint": [
+          0.06,
+          0.04,
+          -0.01
+        ]
+      },
+      "sha256": "af7fecd8facb70ab6c8aaf6adcdf3b41d8eb7b996c01990a9c5e685dba724f6c",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/neon_synthwave.cube",
+      "kind": "look",
+      "group": "neon",
+      "title": "Synthwave Magenta",
+      "tags": [
+        "neon",
+        "synthwave",
+        "magenta",
+        "80s",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.24,
+        "saturation": 1.28,
+        "hue_rot": -22.0,
+        "shadow_tint": [
+          0.05,
+          -0.05,
+          0.12
+        ],
+        "highlight_tint": [
+          0.1,
+          -0.02,
+          0.09
+        ]
+      },
+      "sha256": "752b0b4ee257e2ee9d56d9f1001715bb943193d3aa85d27f5cb5d6cc3ecea224",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/neon_tokyo_rain.cube",
+      "kind": "look",
+      "group": "neon",
+      "title": "Tokyo Night Rain",
+      "tags": [
+        "neon",
+        "tokyo",
+        "rain",
+        "night",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.22,
+        "gamma": 1.09,
+        "saturation": 1.2,
+        "shadow_tint": [
+          -0.06,
+          0.03,
+          0.11
+        ],
+        "highlight_tint": [
+          0.02,
+          0.08,
+          0.08
+        ],
+        "warmth": -0.06
+      },
+      "sha256": "8dfb583a2f737a26412bfcbf97aff3438e74e61d2e55b34afdee09f383131d23",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/neon_acid_lime.cube",
+      "kind": "look",
+      "group": "neon",
+      "title": "Acid Arcade",
+      "tags": [
+        "neon",
+        "acid",
+        "cyber",
+        "bright",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.26,
+        "saturation": 1.3,
+        "hue_rot": 24.0,
+        "shadow_tint": [
+          -0.06,
+          0.06,
+          0.06
+        ],
+        "highlight_tint": [
+          0.03,
+          0.09,
+          -0.03
+        ]
+      },
+      "sha256": "e8d9f580162446c16e7159d972fdfb5d7e2535440959f68474d975c32492a5bb",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/neon_ultraviolet.cube",
+      "kind": "look",
+      "group": "neon",
+      "title": "Ultraviolet Club",
+      "tags": [
+        "neon",
+        "ultraviolet",
+        "club",
+        "purple",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.22,
+        "saturation": 1.24,
+        "shadow_tint": [
+          0.04,
+          -0.06,
+          0.13
+        ],
+        "highlight_tint": [
+          0.08,
+          0.01,
+          0.12
+        ],
+        "gamma": 1.12
+      },
+      "sha256": "36f757d02fc00c06fbce8f95febe9cb385a26bb9af11f6da10225dea1ad67f85",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/neon_crimson_night.cube",
+      "kind": "look",
+      "group": "neon",
+      "title": "Crimson Street",
+      "tags": [
+        "neon",
+        "crimson",
+        "street",
+        "night",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.25,
+        "saturation": 1.2,
+        "gamma": 1.08,
+        "shadow_tint": [
+          -0.03,
+          0.01,
+          0.08
+        ],
+        "highlight_tint": [
+          0.13,
+          -0.03,
+          0.02
+        ]
+      },
+      "sha256": "dca054cb1f88cb1c3c9712cf12d785f6f06c16898564bb5dd282e454c41b70f3",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/neon_vapor_cyan.cube",
+      "kind": "look",
+      "group": "neon",
+      "title": "Vapor Cyan",
+      "tags": [
+        "neon",
+        "vaporwave",
+        "cyan",
+        "pink",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "lift": 0.04,
+        "contrast": 0.14,
+        "saturation": 1.24,
+        "gamma": 0.91,
+        "shadow_tint": [
+          0.07,
+          -0.04,
+          0.1
+        ],
+        "highlight_tint": [
+          -0.06,
+          0.1,
+          0.1
+        ]
+      },
+      "sha256": "e9392ab47b3ea1a153a5e92c4e75c1e220082cef818140b6a6827463c42a293d",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/game_shooter_crisp.cube",
+      "kind": "look",
+      "group": "game",
+      "title": "Shooter Crisp Pop",
+      "tags": [
+        "game",
+        "shooter",
+        "crisp",
+        "esports",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.27,
+        "vibrance": 0.3,
+        "shoulder": 0.16,
+        "gamma": 0.92,
+        "shadow_tint": [
+          -0.04,
+          0.02,
+          0.04
+        ],
+        "warmth": -0.04
+      },
+      "sha256": "c053b9da817006fe7330b5f3bf3a4d2e46a18b94ce9163d8745f1c9842a82168",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/game_horror_dread.cube",
+      "kind": "look",
+      "group": "game",
+      "title": "Horror Desat Dread",
+      "tags": [
+        "game",
+        "horror",
+        "dark",
+        "scary",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.28,
+        "gamma": 1.18,
+        "saturation": 0.48,
+        "shadow_tint": [
+          -0.05,
+          0.06,
+          0.01
+        ],
+        "highlight_tint": [
+          0.01,
+          0.04,
+          -0.03
+        ],
+        "toe": 0.05
+      },
+      "sha256": "8ae4ae7a17bc27a12efec260962d201a308bde12eeb89bf080750378bac9ec00",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/game_cosy_indie.cube",
+      "kind": "look",
+      "group": "game",
+      "title": "Cosy Farm Sunlight",
+      "tags": [
+        "game",
+        "cosy",
+        "warm",
+        "indie",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "gamma": 0.89,
+        "contrast": 0.14,
+        "hue_rot": 12.0,
+        "warmth": 0.08,
+        "vibrance": 0.34,
+        "lift": 0.02,
+        "mid_tint": [
+          0.03,
+          0.03,
+          -0.02
+        ]
+      },
+      "sha256": "c8b1c6661e0cfd7da5d8761d24add1c2eea81867ed8e49c7fcff90d18e171d13",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/game_sunny_openworld.cube",
+      "kind": "look",
+      "group": "game",
+      "title": "Sunny Open World",
+      "tags": [
+        "game",
+        "sunny",
+        "vibrant",
+        "adventure",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.18,
+        "vibrance": 0.38,
+        "saturation": 1.18,
+        "gamma": 0.89,
+        "warmth": 0.04,
+        "highlight_tint": [
+          0.05,
+          0.04,
+          -0.03
+        ]
+      },
+      "sha256": "6804ac7fa4b1679bfd9d089e72ef29d7cffc538029ec0a351fff87297c4a124e",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/game_tactical_night.cube",
+      "kind": "look",
+      "group": "game",
+      "title": "Tactical Night Ops",
+      "tags": [
+        "game",
+        "tactical",
+        "night-vision",
+        "fps",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.22,
+        "saturation": 0.68,
+        "gamma": 1.07,
+        "channel_gain": [
+          0.84,
+          1.08,
+          1.02
+        ],
+        "shadow_tint": [
+          -0.04,
+          0.07,
+          0.03
+        ]
+      },
+      "sha256": "e7c532cb4041e610e21b4a8a455cb041608cc26b4c6e3e889b2a615affa635f1",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/game_arcade_candy.cube",
+      "kind": "look",
+      "group": "game",
+      "title": "Arcade Candy Pop",
+      "tags": [
+        "game",
+        "arcade",
+        "saturated",
+        "bright",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.22,
+        "saturation": 1.35,
+        "vibrance": 0.22,
+        "gamma": 0.9,
+        "hue_rot": 10.0
+      },
+      "sha256": "cfdba140c97db809f7763b6e37d91f9f45099bb44f0417b7cdc0ad0c0c229d73",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/game_rpg_fantasy.cube",
+      "kind": "look",
+      "group": "game",
+      "title": "Fantasy Golden Realm",
+      "tags": [
+        "game",
+        "rpg",
+        "fantasy",
+        "gold",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.18,
+        "shoulder": 0.1,
+        "gamma": 1.02,
+        "warmth": 0.06,
+        "hue_rot": 10.0,
+        "shadow_tint": [
+          -0.04,
+          0.05,
+          0.06
+        ],
+        "highlight_tint": [
+          0.06,
+          0.04,
+          -0.03
+        ],
+        "gain": 0.96
+      },
+      "sha256": "f018eb677a4f1d5f5d69d77a65d32dce4a61b4e46d68c4850243512357f8cc52",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/game_racing_turbo.cube",
+      "kind": "look",
+      "group": "game",
+      "title": "Racing Turbo Asphalt",
+      "tags": [
+        "game",
+        "racing",
+        "asphalt",
+        "speed",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.28,
+        "saturation": 1.12,
+        "gamma": 1.1,
+        "warmth": -0.05,
+        "shadow_tint": [
+          -0.04,
+          0.0,
+          0.07
+        ],
+        "highlight_tint": [
+          0.07,
+          0.03,
+          -0.03
+        ]
+      },
+      "sha256": "e643d48fd57f1c1144896cb91f2bd1908c765557e6b17df4c3d98075e2187b68",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/game_stealth_amber.cube",
+      "kind": "look",
+      "group": "game",
+      "title": "Stealth Cyber Amber",
+      "tags": [
+        "game",
+        "stealth",
+        "amber",
+        "deus",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "contrast": 0.26,
+        "saturation": 0.78,
+        "gamma": 1.16,
+        "shadow_tint": [
+          -0.02,
+          0.06,
+          0.04
+        ],
+        "highlight_tint": [
+          0.13,
+          0.06,
+          -0.09
+        ]
+      },
+      "sha256": "89edf826f9d189b05248c35e1cf98a16c878097d4c6c088ee3a5e928d19da4a8",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/portrait_natural_glow.cube",
+      "kind": "look",
+      "group": "portrait",
+      "title": "Portrait Natural Glow",
+      "tags": [
+        "portrait",
+        "skin-safe",
+        "natural",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "skin_protect": 0.92,
+        "gamma": 0.86,
+        "shoulder": 0.24,
+        "vibrance": 0.22,
+        "lift": 0.03
+      },
+      "sha256": "8d83ca58d3a99e43382e25c8948fb2ef8044084da01f434d1ff9a6c29a9d7f80",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/portrait_golden_skin.cube",
+      "kind": "look",
+      "group": "portrait",
+      "title": "Portrait Golden Hour",
+      "tags": [
+        "portrait",
+        "skin-safe",
+        "golden",
+        "vlog",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "skin_protect": 0.86,
+        "gamma": 0.95,
+        "warmth": 0.09,
+        "contrast": 0.14,
+        "shoulder": 0.16,
+        "vibrance": 0.2,
+        "highlight_tint": [
+          0.08,
+          0.04,
+          -0.05
+        ]
+      },
+      "sha256": "88ac743e3bd53b2b51ec310068ca894365982c02eecd9e49abdb4a536eb61ff6",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/portrait_studio_clean.cube",
+      "kind": "look",
+      "group": "portrait",
+      "title": "Portrait Studio Clean",
+      "tags": [
+        "portrait",
+        "skin-safe",
+        "studio",
+        "talking-head",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "skin_protect": 0.96,
+        "contrast": 0.15,
+        "shoulder": 0.28,
+        "vibrance": 0.14,
+        "gain": 1.04,
+        "toe": -0.06
+      },
+      "sha256": "23492f78b598405c9312daf4276ac71af26114439d31d9bdd23af2c3d2d3715c",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/portrait_film_true.cube",
+      "kind": "look",
+      "group": "portrait",
+      "title": "Portrait Film TrueTone",
+      "tags": [
+        "portrait",
+        "skin-safe",
+        "film",
+        "editorial",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "skin_protect": 0.88,
+        "contrast": 0.16,
+        "lift": 0.06,
+        "gain": 0.92,
+        "gamma": 1.08,
+        "shoulder": 0.22,
+        "shadow_tint": [
+          -0.04,
+          0.02,
+          0.06
+        ]
+      },
+      "sha256": "49365a69b0f301c322e0081d325a559528474a25a6598a763880bbf14c65f27e",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/portrait_cool_daylight.cube",
+      "kind": "look",
+      "group": "portrait",
+      "title": "Portrait Cool Daylight",
+      "tags": [
+        "portrait",
+        "skin-safe",
+        "daylight",
+        "clean",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "skin_protect": 0.94,
+        "gamma": 0.95,
+        "warmth": -0.1,
+        "vibrance": 0.18,
+        "contrast": 0.08,
+        "shoulder": 0.2,
+        "channel_gain": [
+          0.96,
+          1.0,
+          1.05
+        ]
+      },
+      "sha256": "533166b102c80f31549f3567146341d092348775710a35f4623d0720d7dbc1a6",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/portrait_peach_bloom.cube",
+      "kind": "look",
+      "group": "portrait",
+      "title": "Portrait Peach Bloom",
+      "tags": [
+        "portrait",
+        "skin-safe",
+        "peach",
+        "beauty",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "skin_protect": 0.84,
+        "lift": 0.05,
+        "gamma": 0.88,
+        "highlight_tint": [
+          0.08,
+          0.03,
+          0.04
+        ],
+        "mid_tint": [
+          0.03,
+          0.01,
+          0.02
+        ],
+        "vibrance": 0.16
+      },
+      "sha256": "b5f6ac73688f9b064601b5f4176a2f072c8817fbc61e71b1951296bd16551ad9",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/portrait_rich_contrast.cube",
+      "kind": "look",
+      "group": "portrait",
+      "title": "Portrait Rich Cinema",
+      "tags": [
+        "portrait",
+        "skin-safe",
+        "cinema",
+        "rich",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "skin_protect": 0.88,
+        "contrast": 0.26,
+        "gamma": 1.18,
+        "shoulder": 0.16,
+        "vibrance": 0.28,
+        "shadow_tint": [
+          -0.04,
+          0.01,
+          0.07
+        ]
+      },
+      "sha256": "56f7a5bf7523108ba9cdddca733a8ab7afae1e8cf00b98cfa5362c63328876f4",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast"
+    },
+    {
+      "path": "luts/portrait_outdoor_pop.cube",
+      "kind": "look",
+      "group": "portrait",
+      "title": "Portrait Outdoor Pop",
+      "tags": [
+        "portrait",
+        "skin-safe",
+        "outdoor",
+        "vibrant",
+        "lut",
+        "color-grade"
+      ],
+      "source_type": "generated",
+      "url": "self://build.py#cube_lut",
+      "generator": "cube_lut",
+      "params": {
+        "skin_protect": 0.92,
+        "contrast": 0.16,
+        "vibrance": 0.42,
+        "saturation": 1.12,
+        "gamma": 0.94,
+        "shoulder": 0.15,
+        "hue_rot": 8.0
+      },
+      "sha256": "09f0c783dc2aad54982d66b8b1bfe4b1f1cad7c81a690cf50bb20b267a9f2f5a",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "author": "Ferrocast"

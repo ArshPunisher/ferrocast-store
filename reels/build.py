@@ -11,6 +11,7 @@ and `out/catalog.json`.
 from __future__ import annotations
 
 import argparse
+import array
 import collections
 import hashlib
 import heapq
@@ -51,8 +52,11 @@ PACK_ORDER = [
     "fonts-latin",
     "fonts-india",
     "sounds",
+    "music",
     "stickers",
+    "stickers-animated",
     "overlays",
+    "overlays-2",
     "looks",
 ]
 
@@ -60,6 +64,9 @@ MAX_OVERLAY_BYTES = 3 * 1024 * 1024
 MAX_OVERLAY_SIDE = 8192
 MAX_OVERLAY_PIXELS = 40_000_000
 MAX_PACK_BYTES = 200 * 1024 * 1024
+MAX_ARCHIVE_BYTES = 40 * 1024 * 1024
+MAX_INDEX_BYTES = 4 * 1024 * 1024
+MAX_ASSETS_PER_PACK = 2000
 MAX_ESSENTIALS_BYTES = 12 * 1024 * 1024
 MAX_DOWNLOAD_BYTES = 100 * 1024 * 1024
 MAX_NAME_CHARS = 128
@@ -73,10 +80,24 @@ AUDIO_SAMPLE_RATE = 44100
 MAX_PEAK_DBFS = -1.0
 TARGET_PEAK_DBFS = -1.5
 TARGET_PEAK_INT = int(32767 * (10.0 ** (TARGET_PEAK_DBFS / 20.0)))  # 27570
+MUSIC_TARGET_PEAK_DBFS = -3.5
+MUSIC_TARGET_PEAK_INT = int(32767 * (10.0 ** (MUSIC_TARGET_PEAK_DBFS / 20.0)))
 
+CANONICAL_GROUPS: dict[str, frozenset[str]] = {
+    "font": frozenset({"display", "sans", "serif", "handwritten", "mono", "gaming", "indian"}),
+    "sound": frozenset({"whoosh", "impact", "ui", "glitch", "foley", "jingle", "ambience", "music"}),
+    "sticker": frozenset({"faces", "hands", "hearts", "food", "animals", "sports", "objects", "symbols", "shapes"}),
+    "overlay": frozenset({"film", "weather", "particles", "game", "frames", "energy", "endscreen"}),
+    "look": frozenset({"cinema", "warm", "cool", "noir", "vintage", "pastel", "neon", "game", "portrait"}),
+}
+
+TAG_RE = re.compile(r"^[a-z0-9-]+$")
 PLAIN_PATH_RE = re.compile(r"^[A-Za-z0-9 _.-]+(?:/[A-Za-z0-9 _.-]+){0,3}$")
 PINNED_GITHUB_RAW_RE = re.compile(
     r"^https://raw\.githubusercontent\.com/[^/]+/[^/]+/[0-9a-f]{40}/.+"
+)
+PINNED_GITHUB_MEDIA_RE = re.compile(
+    r"^https://media\.githubusercontent\.com/media/[^/]+/[^/]+/[0-9a-f]{40}/.+"
 )
 
 FIXED_ZIP_TIME = (2026, 1, 1, 0, 0, 0)
@@ -116,6 +137,13 @@ def find_ffmpeg() -> str:
     path = shutil.which("ffmpeg")
     if not path:
         raise BuildError("ffmpeg was not found on PATH")
+    return path
+
+
+def find_ffprobe() -> str:
+    path = shutil.which("ffprobe")
+    if not path:
+        raise BuildError("ffprobe was not found on PATH")
     return path
 
 
@@ -161,6 +189,19 @@ def validate_pack_asset_contract(entry: dict[str, Any], file_bytes: bytes | None
     path = entry["path"]
     validate_asset_path(path)
     kind = entry["kind"]
+    title = entry.get("title")
+    if not isinstance(title, str) or not (1 <= len(title.strip()) <= MAX_NAME_CHARS):
+        raise BuildError(f"{path}: invalid title {title!r}")
+    tags = entry.get("tags")
+    if not isinstance(tags, list) or not (3 <= len(tags) <= 8):
+        raise BuildError(f"{path}: expected 3 to 8 tags, got {tags!r}")
+    if any(not isinstance(t, str) or not TAG_RE.fullmatch(t) for t in tags):
+        raise BuildError(f"{path}: tags must be lowercase ASCII [a-z0-9-]+, got {tags!r}")
+    if len(set(tags)) != len(tags):
+        raise BuildError(f"{path}: duplicate tags in {tags!r}")
+    groups = CANONICAL_GROUPS.get(kind)
+    if not groups or tags[0] not in groups:
+        raise BuildError(f"{path}: tags[0] ({tags[0]!r}) must be a canonical {kind} group")
     ext = path.rsplit(".", 1)[-1].lower() if "." in path else ""
     if kind == "font":
         if ext not in ALLOWED_FONT_EXTS:
@@ -222,6 +263,8 @@ def validate_pinned_url(url: str) -> None:
         raise BuildError(f"URL is not pinned to a commit or fixed version: {url}")
     if url.startswith("https://raw.githubusercontent.com/") and not PINNED_GITHUB_RAW_RE.match(url):
         raise BuildError(f"GitHub raw URL must pin a 40-char commit SHA: {url}")
+    if url.startswith("https://media.githubusercontent.com/") and not PINNED_GITHUB_MEDIA_RE.match(url):
+        raise BuildError(f"GitHub media URL must pin a 40-char commit SHA: {url}")
 
 
 def _run_ffmpeg(cmd: list[str], input_bytes: bytes, label: str, cwd: str | None = None) -> bytes:
@@ -919,8 +962,8 @@ def normalize_pcm_samples(floats: list[float], target_int: int = TARGET_PEAK_INT
     return out
 
 
-def ogg_bytes_to_normalized_wav(ogg_bytes: bytes, ffmpeg_bin: str) -> bytes:
-    """Decode an OGG Vorbis file with ffmpeg and enforce peak <= -1.5 dBFS WAV."""
+def audio_bytes_to_normalized_wav(raw_bytes: bytes, ffmpeg_bin: str) -> bytes:
+    """Decode an audio file (OGG/WAV/MP3) with ffmpeg and enforce peak <= -1.5 dBFS WAV."""
     cmd = [
         ffmpeg_bin,
         "-v", "error",
@@ -930,7 +973,7 @@ def ogg_bytes_to_normalized_wav(ogg_bytes: bytes, ffmpeg_bin: str) -> bytes:
         "-ar", str(AUDIO_SAMPLE_RATE),
         "pipe:1",
     ]
-    proc = subprocess.run(cmd, input=ogg_bytes, capture_output=True, check=False)
+    proc = subprocess.run(cmd, input=raw_bytes, capture_output=True, check=False)
     if proc.returncode != 0 or not proc.stdout:
         raise BuildError(f"ffmpeg failed decoding sound: {proc.stderr.decode(errors='replace')[:200]}")
     n = len(proc.stdout) // 2
@@ -948,6 +991,10 @@ def ogg_bytes_to_normalized_wav(ogg_bytes: bytes, ffmpeg_bin: str) -> bytes:
     return pcm_to_wav(samples)
 
 
+def ogg_bytes_to_normalized_wav(ogg_bytes: bytes, ffmpeg_bin: str) -> bytes:
+    return audio_bytes_to_normalized_wav(ogg_bytes, ffmpeg_bin)
+
+
 def wav_duration_ms(wav_bytes: bytes) -> int:
     if len(wav_bytes) < 44 or wav_bytes[:4] != b"RIFF" or wav_bytes[8:12] != b"WAVE":
         raise BuildError("invalid WAV header")
@@ -959,8 +1006,174 @@ def wav_duration_ms(wav_bytes: bytes) -> int:
     return max(1, int(round(n_frames * 1000 / max(1, sr))))
 
 
+def media_duration_ms(audio_bytes: bytes, ffmpeg_bin: str) -> int:
+    if len(audio_bytes) >= 44 and audio_bytes[:4] == b"RIFF" and audio_bytes[8:12] == b"WAVE":
+        return wav_duration_ms(audio_bytes)
+    with tempfile.TemporaryDirectory() as td:
+        p = pathlib.Path(td) / "a.m4a"
+        p.write_bytes(audio_bytes)
+        ffprobe_bin = find_ffprobe()
+        proc = subprocess.run(
+            [ffprobe_bin, "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(p)],
+            capture_output=True,
+            check=False,
+        )
+        if proc.returncode != 0 or not proc.stdout.strip():
+            raise BuildError(f"ffprobe duration failed: {proc.stderr.decode(errors='replace')[:200]}")
+        return max(1, int(round(float(proc.stdout.strip()) * 1000.0)))
+
+
+def encode_stereo_pcm_to_m4a(
+    left: list[float],
+    right: list[float],
+    ffmpeg_bin: str,
+    bitrate: str = "160k",
+) -> bytes:
+    """Normalize stereo floats <= -3.5 dBFS (and verify decoded AAC <= -1.2 dBFS) into deterministic faststart M4A."""
+    n = min(len(left), len(right))
+    if n <= 0:
+        raise BuildError("empty stereo audio buffer")
+    peak = max(max((abs(v) for v in left[:n]), default=0.0), max((abs(v) for v in right[:n]), default=0.0))
+    scale = (MUSIC_TARGET_PEAK_INT / peak) if peak > 1e-9 else 0.0
+    max_allowed = int(32767 * (10.0 ** (-1.2 / 20.0)))  # -1.2 dBFS strict ceiling after AAC decode
+    safe_target = int(32767 * (10.0 ** (-1.8 / 20.0)))
+
+    with tempfile.TemporaryDirectory() as td:
+        out_m4a = pathlib.Path(td) / "out.m4a"
+        for _attempt in range(3):
+            pcm = array.array("h")
+            for i in range(n):
+                pcm.append(max(-32767, min(32767, int(round(left[i] * scale)))))
+                pcm.append(max(-32767, min(32767, int(round(right[i] * scale)))))
+            cmd = [
+                ffmpeg_bin,
+                "-v", "error",
+                "-y",
+                "-threads", "1",
+                "-f", "s16le",
+                "-ar", str(AUDIO_SAMPLE_RATE),
+                "-ac", "2",
+                "-i", "pipe:0",
+                "-c:a", "aac",
+                "-b:a", bitrate,
+                "-movflags", "+faststart",
+                "-map_metadata", "-1",
+                "-flags", "+bitexact",
+                "-fflags", "+bitexact",
+                "-f", "ipod",
+                str(out_m4a),
+            ]
+            proc = subprocess.run(cmd, input=pcm.tobytes(), capture_output=True, check=False)
+            if proc.returncode != 0 or not out_m4a.exists():
+                raise BuildError(f"ffmpeg m4a encode failed: {proc.stderr.decode(errors='replace')[:200]}")
+            m4a_bytes = out_m4a.read_bytes()
+            dec = subprocess.run(
+                [ffmpeg_bin, "-v", "error", "-threads", "1", "-i", str(out_m4a), "-f", "s16le", "-ac", "2", "-ar", str(AUDIO_SAMPLE_RATE), "pipe:1"],
+                capture_output=True,
+                check=False,
+            )
+            if dec.returncode != 0 or not dec.stdout:
+                raise BuildError(f"ffmpeg m4a verify decode failed: {dec.stderr.decode(errors='replace')[:200]}")
+            dec_samples = array.array("h")
+            dec_samples.frombytes(dec.stdout[: (len(dec.stdout) // 2) * 2])
+            dec_peak = max(abs(max(dec_samples, default=0)), abs(min(dec_samples, default=0)))
+            if dec_peak <= max_allowed:
+                return m4a_bytes
+            # Dense/square waveforms can overshoot in AAC MDCT filterbank; back off deterministically
+            scale *= (safe_target / max(1, dec_peak)) * 0.92
+        return m4a_bytes
+
+
+def music_bytes_to_loop_m4a(
+    raw_bytes: bytes,
+    start_s: float,
+    dur_s: float,
+    fade_s: float,
+    ffmpeg_bin: str,
+) -> bytes:
+    """Trim a CC0 music track into a seamless crossfade loop and encode deterministic M4A."""
+    sr = AUDIO_SAMPLE_RATE
+    fade_s = max(0.25, min(fade_s, dur_s * 0.2))
+    pre_start = max(0.0, start_s - fade_s)
+    lead_in = start_s - pre_start
+    total_dec_s = lead_in + dur_s
+    with tempfile.TemporaryDirectory() as td:
+        src_p = pathlib.Path(td) / "src.audio"
+        src_p.write_bytes(raw_bytes)
+        cmd = [
+            ffmpeg_bin,
+            "-v", "error",
+            "-threads", "1",
+            "-i", str(src_p),
+            "-ss", f"{pre_start:.3f}",
+            "-t", f"{total_dec_s:.3f}",
+            "-f", "s16le",
+            "-ac", "2",
+            "-ar", str(sr),
+            "pipe:1",
+        ]
+        proc = subprocess.run(cmd, capture_output=True, check=False)
+    if proc.returncode != 0 or not proc.stdout:
+        raise BuildError(f"ffmpeg music decode failed: {proc.stderr.decode(errors='replace')[:200]}")
+    n_frames = len(proc.stdout) // 4
+    raw_s = struct.unpack(f"<{n_frames * 2}h", proc.stdout[: n_frames * 4])
+    lead_n = int(round(lead_in * sr))
+    loop_n = min(int(round(dur_s * sr)), n_frames - lead_n)
+    if loop_n < sr * 8:
+        raise BuildError(f"trimmed music loop too short: {loop_n / sr:.2f}s")
+
+    left = [raw_s[(lead_n + i) * 2] / 32768.0 for i in range(loop_n)]
+    right = [raw_s[(lead_n + i) * 2 + 1] / 32768.0 for i in range(loop_n)]
+    # Equal-power crossfade the tail fade_n samples with pre-start or start fade for seamless loop wrap
+    fade_n = min(int(round(fade_s * sr)), loop_n // 5, lead_n if lead_n > 0 else int(round(fade_s * sr)))
+    if fade_n > 100 and lead_n >= fade_n:
+        for i in range(fade_n):
+            u = i / max(1, fade_n - 1)
+            w_out = math.cos(u * math.pi * 0.5)
+            w_in = math.sin(u * math.pi * 0.5)
+            pre_idx = (lead_n - fade_n + i) * 2
+            tail_idx = loop_n - fade_n + i
+            left[tail_idx] = left[tail_idx] * w_out + (raw_s[pre_idx] / 32768.0) * w_in
+            right[tail_idx] = right[tail_idx] * w_out + (raw_s[pre_idx + 1] / 32768.0) * w_in
+    else:
+        edge = min(loop_n // 10, int(round(0.05 * sr)))
+        for i in range(edge):
+            w = 0.5 * (1.0 - math.cos(math.pi * i / max(1, edge)))
+            left[i] *= w
+            right[i] *= w
+            left[loop_n - 1 - i] *= w
+            right[loop_n - 1 - i] *= w
+    return encode_stereo_pcm_to_m4a(left, right, ffmpeg_bin)
+
+
+# What each sound generator reads besides `seed` and `dur_s`. A recipe naming anything else is refused:
+# a misspelt setting would silently give the default sound.
+SOUND_PARAMS: dict[str, frozenset[str]] = {
+    "whoosh": frozenset({"f_start", "f_peak", "f_end", "q"}),
+    "swoosh": frozenset({"f_start", "f_peak", "f_end", "q"}),
+    "pop": frozenset({"f0", "f1"}),
+    "click": frozenset({"freq"}),
+    "boom": frozenset({"f_start", "f_end"}),
+    "riser": frozenset({"f_start", "f_end"}),
+    "ding": frozenset({"freqs", "partials"}),
+    "glitch": frozenset({"step_s", "bits"}),
+    "scratch": frozenset({"base_f"}),
+    "record_stop": frozenset({"f0"}),
+    "bleep": frozenset({"freq"}),
+    "chirp": frozenset({"f0", "f1"}),
+    "sub_drop": frozenset({"f_start", "f_end", "curve"}),
+    "typing": frozenset({"count", "style", "freq", "bell"}),
+    "cash": frozenset({"style", "coins", "freq", "freqs"}),
+    "notification": frozenset({"freqs", "step_s", "decay"}),
+    "ambience": frozenset({"style"}),
+}
+
+
 def synthesize_sound(generator: str, params: dict[str, Any]) -> bytes:
     """Deterministic Python DSP sound effect generator (44.1 kHz mono WAV <= -1.5 dBFS)."""
+    unknown = set(params) - SOUND_PARAMS.get(generator, frozenset()) - {"seed", "dur_s"}
+    if unknown:
+        raise BuildError(f"sound generator {generator!r} does not know: {', '.join(sorted(unknown))}")
     sr = AUDIO_SAMPLE_RATE
     seed = int(params.get("seed", 1))
     rng = random.Random(seed)
@@ -1157,6 +1370,162 @@ def synthesize_sound(generator: str, params: dict[str, Any]) -> bytes:
                 env = math.sin(math.pi * u) ** 0.7
                 floats[i] += math.sin(phase) * env
 
+    elif generator == "sub_drop":
+        f_start = float(params.get("f_start", 115.0))
+        f_end = float(params.get("f_end", 30.0))
+        curve = float(params.get("curve", 3.5))
+        phase = 0.0
+        st = [0.0, 0.0]
+        for i in range(n):
+            t = i / sr
+            u = i / max(1, n - 1)
+            freq = f_end + (f_start - f_end) * math.exp(-t * curve)
+            phase += 2.0 * math.pi * freq / sr
+            attack = min(1.0, t / 0.008)
+            env = attack * ((1.0 - u) ** 1.35) * math.exp(-t * 1.1)
+            sub = math.tanh(1.8 * math.sin(phase) + 0.35 * math.sin(2.0 * phase))
+            punch = svf_bandpass(rng.uniform(-1.0, 1.0), st, 190.0, 1.4) * math.exp(-t * 45.0) * 0.55
+            floats[i] = sub * env + punch
+
+    elif generator == "typing":
+        count = int(params.get("count", 8))
+        style = params.get("style", "mech")
+        base_f = float(params.get("freq", 2200.0))
+        step_s = (dur_s - 0.08) / max(1, count)
+        for k in range(count):
+            jitter = rng.uniform(-0.012, 0.012) if count > 1 else 0.0
+            start_i = max(0, int((0.02 + k * step_s + jitter) * sr))
+            f_click = base_f * rng.uniform(0.86, 1.18)
+            f_thock = 290.0 * rng.uniform(0.9, 1.12)
+            dur_k = min(n - start_i, int(sr * 0.042))
+            for i in range(dur_k):
+                t = i / sr
+                click_e = math.exp(-t * 210.0)
+                thock_e = math.exp(-t * 95.0)
+                noise_b = rng.uniform(-1.0, 1.0) * math.exp(-t * 290.0)
+                if style == "typewriter":
+                    val = (noise_b * 0.9 + math.sin(2.0 * math.pi * f_click * t) * 0.7) * click_e
+                else:
+                    val = (
+                        math.sin(2.0 * math.pi * f_thock * t) * 0.65 * thock_e
+                        + (math.sin(2.0 * math.pi * f_click * t) * 0.45 + noise_b * 0.65) * click_e
+                    )
+                floats[start_i + i] += val
+        if params.get("bell", False):
+            bell_i = max(0, n - int(sr * 0.35))
+            for i in range(bell_i, n):
+                t = (i - bell_i) / sr
+                floats[i] += 0.55 * math.sin(2.0 * math.pi * 2637.0 * t) * math.exp(-t * 9.0) * min(1.0, t / 0.003)
+
+    elif generator == "cash":
+        style = params.get("style", "register")
+        if style == "register":
+            # Mechanical drawer snap + crisp dual high bell ding
+            for i in range(min(n, int(sr * 0.09))):
+                t = i / sr
+                floats[i] += (rng.uniform(-1.0, 1.0) * 0.65 + math.sin(2.0 * math.pi * 520.0 * t) * 0.5) * math.exp(-t * 70.0)
+            b0 = int(sr * 0.085)
+            for idx_n, f_bell in enumerate(params.get("freqs", (2093.0, 2637.0))):
+                st_i = b0 + idx_n * int(sr * 0.055)
+                for i in range(st_i, n):
+                    t = (i - st_i) / sr
+                    att = min(1.0, t / 0.003)
+                    sig = (
+                        math.sin(2.0 * math.pi * f_bell * t) * math.exp(-t * 5.2)
+                        + 0.45 * math.sin(2.0 * math.pi * f_bell * 2.756 * t) * math.exp(-t * 11.0)
+                    )
+                    floats[i] += sig * att * 0.7
+        else:
+            # Coin shower / clink
+            coins = int(params.get("coins", 4))
+            for c in range(coins):
+                st_i = int((c * (dur_s * 0.6 / max(1, coins))) * sr)
+                fc = float(params.get("freq", 3100.0)) * (1.0 + 0.09 * c)
+                for i in range(st_i, n):
+                    t = (i - st_i) / sr
+                    sig = (
+                        math.sin(2.0 * math.pi * fc * t) * math.exp(-t * 11.0)
+                        + 0.55 * math.sin(2.0 * math.pi * fc * 1.49 * t) * math.exp(-t * 16.0)
+                    )
+                    floats[i] += sig * min(1.0, t / 0.002) * 0.5
+
+    elif generator == "notification":
+        freqs = params.get("freqs", [784.0, 1046.5, 1318.5])
+        step_s = float(params.get("step_s", 0.09))
+        decay = float(params.get("decay", 7.5))
+        for idx_f, f0 in enumerate(freqs):
+            st_i = int(round(idx_f * step_s * sr))
+            for i in range(st_i, n):
+                t = (i - st_i) / sr
+                att = min(1.0, t / 0.005)
+                body = (
+                    math.sin(2.0 * math.pi * f0 * t) * math.exp(-t * decay)
+                    + 0.32 * math.sin(2.0 * math.pi * f0 * 2.0 * t) * math.exp(-t * decay * 1.8)
+                    + 0.14 * math.sin(2.0 * math.pi * f0 * 3.0 * t) * math.exp(-t * decay * 2.8)
+                )
+                floats[i] += body * att
+
+    elif generator == "ambience":
+        style = params.get("style", "rain_soft")
+        noise = pink_noise_stream(n)
+        st1 = [0.0, 0.0]
+        st2 = [0.0, 0.0]
+        if style == "rain_soft":
+            for i in range(n):
+                u = i / max(1, n - 1)
+                sway = 0.88 + 0.12 * math.sin(2.0 * math.pi * u * 2.0)
+                drop = 0.0
+                if rng.random() < 0.003:
+                    drop = rng.uniform(-0.35, 0.35)
+                floats[i] = (svf_bandpass(noise[i], st1, 1400.0, 0.7) + 0.45 * svf_bandpass(noise[i], st2, 4200.0, 0.9) + drop) * sway
+        elif style == "fire_crackle":
+            pop_env = 0.0
+            for i in range(n):
+                if rng.random() < 0.0022:
+                    pop_env = rng.uniform(0.5, 1.0)
+                pop_env *= 0.972
+                rumble = svf_bandpass(noise[i], st1, 190.0, 0.8) * 1.4
+                crackle = svf_bandpass(rng.uniform(-1.0, 1.0) * pop_env, st2, 3200.0, 1.6) * 0.85
+                floats[i] = rumble + crackle
+        elif style == "wind_breeze":
+            for i in range(n):
+                u = i / max(1, n - 1)
+                fc = 260.0 + 180.0 * math.sin(2.0 * math.pi * u * 1.0) + 70.0 * math.sin(2.0 * math.pi * u * 3.0)
+                floats[i] = svf_bandpass(noise[i], st1, fc, 2.2) * (0.75 + 0.25 * math.sin(2.0 * math.pi * u * 2.0))
+        elif style == "night_crickets":
+            # Subtle night air bed + gentle distant rhythmic cricket chirps (crowd-free)
+            chirp_rate = 1.6
+            for i in range(n):
+                t = i / sr
+                air = svf_bandpass(noise[i], st1, 320.0, 0.8) * 0.35
+                cyc = (t * chirp_rate) % 1.0
+                pulse_e = max(0.0, math.sin(math.pi * min(1.0, cyc / 0.22))) if cyc < 0.22 else 0.0
+                pulse_e *= 0.5 + 0.5 * math.sin(2.0 * math.pi * 24.0 * t)
+                tone = (math.sin(2.0 * math.pi * 4120.0 * t) + 0.5 * math.sin(2.0 * math.pi * 4280.0 * t)) * pulse_e * 0.22
+                floats[i] = air + tone
+        elif style == "vinyl_crackle":
+            dust_e = 0.0
+            for i in range(n):
+                if rng.random() < 0.0018:
+                    dust_e = rng.uniform(0.4, 1.0)
+                dust_e *= 0.94
+                hiss = svf_bandpass(noise[i], st1, 1800.0, 0.7) * 0.25
+                tick = svf_bandpass(rng.uniform(-1.0, 1.0) * dust_e, st2, 4600.0, 1.4) * 0.9
+                hum = 0.04 * math.sin(2.0 * math.pi * 110.0 * (i / sr))
+                floats[i] = hiss + tick + hum
+        else:  # studio_hum / room_tone
+            for i in range(n):
+                t = i / sr
+                bed = svf_bandpass(noise[i], st1, 220.0, 0.6) * 0.75
+                pad = 0.14 * math.sin(2.0 * math.pi * 130.81 * t) + 0.09 * math.sin(2.0 * math.pi * 196.0 * t)
+                floats[i] = bed + pad
+        # Longer smooth fade on ambience beds
+        amb_fade = min(n // 6, int(sr * 0.18))
+        for i in range(amb_fade):
+            w = 0.5 * (1.0 - math.cos(math.pi * i / max(1, amb_fade)))
+            floats[i] *= w
+            floats[n - 1 - i] *= w
+
     else:
         raise BuildError(f"unknown sound generator: {generator!r}")
 
@@ -1167,6 +1536,365 @@ def synthesize_sound(generator: str, params: dict[str, Any]) -> bytes:
         floats[i] *= w
         floats[n - 1 - i] *= w
     return pcm_to_wav(normalize_pcm_samples(floats))
+
+
+def compose_music_loop(params: dict[str, Any], ffmpeg_bin: str) -> bytes:
+    """Compose a deterministic stereo seamless musical loop (M4A) in Python DSP.
+
+    Supports styles: `lofi`, `synth`, `chiptune`, `tense`, `upbeat`.
+    Each loop runs an integer number of bars at exact BPM with modulo-wrapped release/delay
+    tails so end -> start playback wraps seamlessly without clicks or gaps.
+    """
+    sr = AUDIO_SAMPLE_RATE
+    style = str(params.get("style", "lofi"))
+    bpm = float(params.get("bpm", 84.0))
+    bars = int(params.get("bars", 8))
+    seed = int(params.get("seed", 1))
+    root_midi = int(params.get("root_midi", 60))
+    rng = random.Random(seed)
+
+    beat_s = 60.0 / bpm
+    step_s = beat_s / 4.0  # 16th note
+    total_steps = bars * 16
+    total_n = int(round(bars * 4.0 * beat_s * sr))
+    left = [0.0] * total_n
+    right = [0.0] * total_n
+
+    def midi_hz(m: float) -> float:
+        return 440.0 * (2.0 ** ((m - 69.0) / 12.0))
+
+    def step_sample(step_idx: int, swing: float = 0.0) -> int:
+        sw = swing * step_s if (step_idx % 2 == 1) else 0.0
+        return int(round((step_idx * step_s + sw) * sr)) % total_n
+
+    def add_stereo(idx_start: int, l_buf: list[float], r_buf: list[float]) -> None:
+        m = len(l_buf)
+        for i in range(m):
+            pos = (idx_start + i) % total_n
+            left[pos] += l_buf[i]
+            right[pos] += r_buf[i]
+
+    def add_drum(kind: str, start_i: int, vel: float) -> None:
+        if kind == "kick":
+            dur = int(sr * 0.24)
+            ph = 0.0
+            f0 = 135.0 if style != "chiptune" else 160.0
+            f1 = 44.0 if style != "chiptune" else 48.0
+            lb, rb = [0.0] * dur, [0.0] * dur
+            for i in range(dur):
+                t = i / sr
+                freq = f1 + (f0 - f1) * math.exp(-t * 36.0)
+                ph += 2.0 * math.pi * freq / sr
+                env = math.exp(-t * 14.0) * min(1.0, t / 0.002)
+                click = math.sin(2.0 * math.pi * 1900.0 * t) * math.exp(-t * 180.0) * 0.22
+                v = (math.tanh(1.5 * math.sin(ph)) * env + click) * vel * 0.65
+                lb[i] = rb[i] = v
+            add_stereo(start_i, lb, rb)
+        elif kind == "snare":
+            dur = int(sr * 0.19)
+            lb, rb = [0.0] * dur, [0.0] * dur
+            lp = 0.0
+            for i in range(dur):
+                t = i / sr
+                att = min(1.0, t / 0.0015)
+                body = math.sin(2.0 * math.pi * (188.0 + 45.0 * math.exp(-t * 50.0)) * t) * math.exp(-t * 24.0)
+                nz = rng.uniform(-1.0, 1.0)
+                lp = 0.62 * lp + 0.38 * nz
+                snap = (nz - lp) * math.exp(-t * 19.0) * 0.9
+                if style == "chiptune":
+                    snap = (1.0 if rng.random() > 0.5 else -1.0) * math.exp(-t * 24.0) * 0.55
+                v = (body * 0.55 + snap) * att * vel * 0.42
+                lb[i] = v * 0.95
+                rb[i] = v * 1.05
+            add_stereo(start_i, lb, rb)
+        elif kind == "clap":
+            dur = int(sr * 0.21)
+            lb, rb = [0.0] * dur, [0.0] * dur
+            prev = 0.0
+            for i in range(dur):
+                t = i / sr
+                burst = sum(math.exp(-max(0.0, t - d) * 140.0) for d in (0.0, 0.011, 0.022) if t >= d)
+                tail = math.exp(-max(0.0, t - 0.024) * 18.0) * 0.55 if t >= 0.024 else 0.0
+                nz = rng.uniform(-1.0, 1.0)
+                hp = nz - prev
+                prev = 0.5 * prev + 0.5 * nz
+                v = hp * (burst * 0.45 + tail) * vel * 0.34
+                lb[i] = v * 1.08
+                rb[i] = v * 0.92
+            add_stereo(start_i, lb, rb)
+        elif kind in ("hat", "hat_open"):
+            dur = int(sr * (0.065 if kind == "hat" else 0.22))
+            decay = 58.0 if kind == "hat" else 13.0
+            lb, rb = [0.0] * dur, [0.0] * dur
+            prev = 0.0
+            for i in range(dur):
+                t = i / sr
+                nz = rng.uniform(-1.0, 1.0)
+                hp = nz - prev
+                prev = nz * 0.72 + prev * 0.28
+                metal = math.sin(2.0 * math.pi * 6310.0 * t) * 0.22 + math.sin(2.0 * math.pi * 8740.0 * t) * 0.16
+                v = (hp * 0.75 + metal) * math.exp(-t * decay) * min(1.0, t / 0.001) * vel * 0.20
+                lb[i] = v * 0.85
+                rb[i] = v * 1.15
+            add_stereo(start_i, lb, rb)
+
+    def add_tone(inst: str, freq: float, start_i: int, dur_s: float, vel: float, pan: float = 0.0) -> None:
+        dur = max(64, int(round(dur_s * sr)))
+        lb, rb = [0.0] * dur, [0.0] * dur
+        pan_l = math.cos((pan + 1.0) * math.pi * 0.25)
+        pan_r = math.sin((pan + 1.0) * math.pi * 0.25)
+        tau = 2.0 * math.pi
+        if inst == "rhodes":
+            lp = 0.0
+            for i in range(dur):
+                t = i / sr
+                u = i / max(1, dur - 1)
+                att = min(1.0, t / 0.006)
+                rel = 1.0 if u < 0.82 else (1.0 - u) / 0.18
+                tine = math.sin(tau * freq * 3.0 * t) * math.exp(-t * 14.0) * 0.32
+                body = math.sin(tau * freq * t) + 0.28 * math.sin(tau * freq * 2.0 * t) + tine
+                lp = 0.82 * lp + 0.18 * body
+                v = lp * att * rel * vel * 0.30
+                lb[i], rb[i] = v * pan_l, v * pan_r
+        elif inst == "supersaw":
+            lp_l = lp_r = 0.0
+            f1, f2, f3 = freq * 0.994, freq, freq * 1.006
+            p1 = p2 = p3 = 0.0
+            d1, d2, d3 = f1 / sr, f2 / sr, f3 / sr
+            for i in range(dur):
+                t = i / sr
+                u = i / max(1, dur - 1)
+                att = min(1.0, t / 0.03)
+                rel = 1.0 if u < 0.86 else (1.0 - u) / 0.14
+                p1 = (p1 + d1) % 1.0
+                p2 = (p2 + d2) % 1.0
+                p3 = (p3 + d3) % 1.0
+                s_l = (2.0 * p1 - 1.0) * 0.45 + (2.0 * p2 - 1.0) * 0.55
+                s_r = (2.0 * p3 - 1.0) * 0.45 + (2.0 * p2 - 1.0) * 0.55
+                cutoff = 0.16 + 0.18 * math.exp(-t * 3.0)
+                lp_l += cutoff * (s_l - lp_l)
+                lp_r += cutoff * (s_r - lp_r)
+                env = att * rel * vel * 0.26
+                lb[i], rb[i] = lp_l * env * pan_l, lp_r * env * pan_r
+        elif inst == "pulse":
+            duty = float(params.get("duty", 0.28))
+            ph = 0.0
+            dp = freq / sr
+            for i in range(dur):
+                t = i / sr
+                u = i / max(1, dur - 1)
+                att = min(1.0, t / 0.004)
+                rel = 1.0 if u < 0.80 else (1.0 - u) / 0.20
+                ph = (ph + dp) % 1.0
+                sq = 1.0 if ph < duty else -1.0
+                v = sq * att * rel * math.exp(-t * 2.2) * vel * 0.22
+                lb[i], rb[i] = v * pan_l, v * pan_r
+        elif inst == "tri_bass":
+            ph = 0.0
+            dp = freq / sr
+            for i in range(dur):
+                t = i / sr
+                u = i / max(1, dur - 1)
+                att = min(1.0, t / 0.004)
+                rel = 1.0 if u < 0.85 else (1.0 - u) / 0.15
+                ph = (ph + dp) % 1.0
+                tri = 4.0 * abs(ph - 0.5) - 1.0
+                v = (tri * 0.7 + math.sin(tau * freq * t) * 0.5) * att * rel * vel * 0.42
+                lb[i], rb[i] = v, v
+        elif inst == "bass_warm":
+            lp = 0.0
+            ph = 0.0
+            dp = freq / sr
+            for i in range(dur):
+                t = i / sr
+                u = i / max(1, dur - 1)
+                att = min(1.0, t / 0.006)
+                rel = 1.0 if u < 0.85 else (1.0 - u) / 0.15
+                ph = (ph + dp) % 1.0
+                saw = 2.0 * ph - 1.0
+                cutoff = 0.06 + 0.14 * math.exp(-t * 8.0)
+                lp += cutoff * (saw - lp)
+                sub = math.sin(tau * freq * t) * 0.75
+                v = math.tanh(1.3 * (sub + lp * 0.6)) * att * rel * vel * 0.42
+                lb[i], rb[i] = v, v
+        elif inst == "pluck":
+            lp = 0.0
+            ph = 0.0
+            dp = freq / sr
+            for i in range(dur):
+                t = i / sr
+                att = min(1.0, t / 0.003)
+                decay = math.exp(-t * 6.5)
+                ph = (ph + dp) % 1.0
+                saw = (2.0 * ph - 1.0) * 0.6 + math.sin(tau * freq * 2.0 * t) * 0.4
+                cutoff = 0.08 + 0.35 * math.exp(-t * 14.0)
+                lp += cutoff * (saw - lp)
+                v = lp * att * decay * vel * 0.34
+                lb[i], rb[i] = v * pan_l, v * pan_r
+        else:  # lead_sine / bell
+            for i in range(dur):
+                t = i / sr
+                u = i / max(1, dur - 1)
+                att = min(1.0, t / 0.012)
+                rel = 1.0 if u < 0.82 else (1.0 - u) / 0.18
+                vib = 1.0 + 0.004 * math.sin(2.0 * math.pi * 5.2 * t) if t > 0.12 else 1.0
+                sig = math.sin(tau * freq * vib * t) * 0.75 + math.sin(tau * freq * 2.0 * t) * 0.22
+                v = sig * att * rel * math.exp(-t * 2.0) * vel * 0.28
+                lb[i], rb[i] = v * pan_l, v * pan_r
+        add_stereo(start_i, lb, rb)
+
+    # Chord & scale definitions per style
+    default_chords = {
+        "lofi": [[2, 5, 9, 12], [7, 11, 14, 17], [0, 4, 7, 11], [9, 12, 16, 19]],        # ii7 - V7 - Imaj7 - vi7
+        "synth": [[0, 3, 7, 12], [-4, 0, 3, 7], [-2, 2, 5, 10], [-5, -1, 2, 7]],         # i - VI - VII - v
+        "chiptune": [[0, 4, 7, 12], [5, 9, 12, 17], [7, 11, 14, 19], [0, 4, 7, 12]],     # I - IV - V - I
+        "tense": [[0, 3, 7, 11], [1, 5, 8, 12], [0, 3, 7, 10], [-2, 1, 5, 8]],           # i(maj7) - bII - i7 - bVII
+        "upbeat": [[0, 4, 7, 11], [7, 11, 14, 19], [9, 12, 16, 19], [5, 9, 12, 16]],     # I - V - vi - IV
+    }
+    chords = params.get("chords") or default_chords.get(style, default_chords["lofi"])
+    scale = params.get("scale") or (
+        [0, 2, 3, 5, 7, 8, 10] if style in ("synth", "tense") else [0, 2, 4, 5, 7, 9, 11]
+    )
+    swing = float(params.get("swing", 0.18 if style == "lofi" else 0.0))
+
+    # 1) Schedule Drums (16th-note grid across all bars)
+    for bar in range(bars):
+        b0 = bar * 16
+        for s in range(16):
+            st_i = step_sample(b0 + s, swing)
+            if style == "lofi":
+                if s in (0, 10) or (s == 7 and rng.random() < 0.45):
+                    add_drum("kick", st_i, 0.92 if s == 0 else 0.72)
+                if s in (4, 12):
+                    add_drum("snare", st_i, 0.85)
+                if s % 2 == 0:
+                    add_drum("hat", st_i, 0.65 if s % 4 == 0 else 0.42)
+            elif style == "synth":
+                if s in (0, 4, 8, 12):
+                    add_drum("kick", st_i, 0.95)
+                if s in (4, 12):
+                    add_drum("snare", st_i, 0.90)
+                if s % 2 == 1:
+                    add_drum("hat_open" if s == 14 else "hat", st_i, 0.65)
+            elif style == "chiptune":
+                if s in (0, 6, 8, 14):
+                    add_drum("kick", st_i, 0.90)
+                if s in (4, 12):
+                    add_drum("snare", st_i, 0.85)
+                if s % 2 == 0:
+                    add_drum("hat", st_i, 0.55)
+            elif style == "tense":
+                if s in (0, 3, 8, 10):
+                    add_drum("kick", st_i, 0.95 if s == 0 else 0.70)
+                if s == 12 or (bar % 2 == 1 and s == 14):
+                    add_drum("clap", st_i, 0.78)
+                if s % 2 == 0:
+                    add_drum("hat", st_i, 0.45 + 0.15 * (s % 4 == 0))
+            else:  # upbeat
+                if s in (0, 4, 8, 12) or (s == 14 and bar % 2 == 1):
+                    add_drum("kick", st_i, 0.95)
+                if s in (4, 12):
+                    add_drum("clap", st_i, 0.85)
+                if s % 2 == 1:
+                    add_drum("hat_open" if s == 10 else "hat", st_i, 0.65)
+
+    # 2) Schedule Chords & Bass (one chord per bar or half-bar)
+    chord_inst = {
+        "lofi": "rhodes",
+        "synth": "supersaw",
+        "chiptune": "pulse",
+        "tense": "supersaw",
+        "upbeat": "pluck",
+    }.get(style, "rhodes")
+    bass_inst = "tri_bass" if style == "chiptune" else "bass_warm"
+
+    for bar in range(bars):
+        ch = chords[bar % len(chords)]
+        bar_start_s = bar * 16
+        # Chords
+        if style == "chiptune":
+            # Fast 16th-note chiptune arpeggio over chord tones
+            for s in range(16):
+                note = root_midi + ch[s % len(ch)]
+                add_tone("pulse", midi_hz(note), step_sample(bar_start_s + s), step_s * 0.85, 0.65, pan=-0.25 if s % 2 == 0 else 0.25)
+        elif style == "upbeat":
+            for s in (0, 3, 6, 10, 12):
+                for j, semi in enumerate(ch):
+                    add_tone("pluck", midi_hz(root_midi + semi), step_sample(bar_start_s + s), step_s * 2.2, 0.62, pan=(-0.3 + 0.2 * j))
+        elif style == "tense":
+            for s in (0, 4, 8, 12):
+                for j, semi in enumerate(ch[:3]):
+                    add_tone("supersaw", midi_hz(root_midi + semi - 12), step_sample(bar_start_s + s), step_s * 3.2, 0.55, pan=(-0.25 + 0.25 * j))
+        else:
+            # Sustained chord pad / EP chord
+            for j, semi in enumerate(ch):
+                add_tone(chord_inst, midi_hz(root_midi + semi), step_sample(bar_start_s, swing), beat_s * 3.85, 0.65, pan=(-0.35 + 0.23 * j))
+                if style == "lofi" and bar % 2 == 1:
+                    add_tone("rhodes", midi_hz(root_midi + semi), step_sample(bar_start_s + 10, swing), beat_s * 1.4, 0.42, pan=(0.35 - 0.23 * j))
+
+        # Bassline
+        bass_root = root_midi - 24 + ch[0]
+        if style in ("synth", "tense"):
+            # Driving 8th-note bass pulse
+            for s in range(0, 16, 2):
+                oct_up = 12 if (s % 4 == 2) else 0
+                add_tone(bass_inst, midi_hz(bass_root + oct_up), step_sample(bar_start_s + s), step_s * 1.75, 0.80)
+        elif style == "upbeat":
+            for s, oct_up in ((0, 0), (3, 0), (6, 12), (8, 0), (11, 7), (14, 12)):
+                add_tone(bass_inst, midi_hz(bass_root + oct_up), step_sample(bar_start_s + s), step_s * 2.1, 0.82)
+        elif style == "chiptune":
+            for s in (0, 4, 6, 8, 12, 14):
+                add_tone("tri_bass", midi_hz(bass_root + (12 if s in (6, 14) else 0)), step_sample(bar_start_s + s), step_s * 1.6, 0.85)
+        else:  # lofi
+            for s, off in ((0, 0), (6, 7), (10, 0), (14, 5)):
+                add_tone("bass_warm", midi_hz(bass_root + off), step_sample(bar_start_s + s, swing), step_s * 3.0, 0.80)
+
+    # 3) Compose an expressive 2-bar motif (repeated with subtle B-bar variation)
+    motif_steps = [0, 2, 4, 7, 8, 10, 12, 14, 16, 18, 20, 23, 24, 27, 28, 30]
+    motif_a = [rng.choice(scale) + (12 if rng.random() < 0.35 else 0) for _ in range(len(motif_steps))]
+    mel_inst = {"lofi": "lead_sine", "synth": "pluck", "chiptune": "pulse", "tense": "pluck", "upbeat": "lead_sine"}.get(style, "lead_sine")
+    for rep in range(max(1, bars // 2)):
+        for idx_m, st_off in enumerate(motif_steps):
+            if rng.random() < 0.22:
+                continue
+            step_pos = rep * 32 + st_off
+            if step_pos >= total_steps:
+                continue
+            deg = motif_a[idx_m]
+            if rep % 2 == 1 and idx_m >= len(motif_steps) - 3:
+                base_deg = deg % 12
+                idx_sc = scale.index(base_deg) if base_deg in scale else 0
+                deg = scale[(idx_sc + 2) % len(scale)] + 12
+            note_hz = midi_hz(root_midi + 12 + deg)
+            dur_m = step_s * rng.choice([1.6, 2.2, 3.0])
+            pan_m = 0.22 * math.sin(idx_m * 0.9)
+            add_tone(mel_inst, note_hz, step_sample(step_pos, swing), dur_m, 0.72, pan=pan_m)
+
+    # 4) Subtle stereo wrap-around 3/8-beat delay + optional lofi tape noise
+    delay_n = int(round(beat_s * 0.75 * sr)) % total_n
+    if delay_n > 0:
+        dry_l = list(left)
+        dry_r = list(right)
+        for i in range(total_n):
+            src = (i - delay_n) % total_n
+            left[i] += dry_r[src] * 0.16
+            right[i] += dry_l[src] * 0.16
+
+    if style == "lofi":
+        lp_n = 0.0
+        for i in range(total_n):
+            nz = rng.uniform(-1.0, 1.0)
+            lp_n = 0.85 * lp_n + 0.15 * nz
+            crackle = 0.035 if rng.random() < 0.0009 else 0.0
+            left[i] += lp_n * 0.012 + crackle
+            right[i] += lp_n * 0.012 - crackle * 0.6
+
+    # Soft bus saturation for glue
+    for i in range(total_n):
+        left[i] = math.tanh(left[i] * 0.9)
+        right[i] = math.tanh(right[i] * 0.9)
+
+    return encode_stereo_pcm_to_m4a(left, right, ffmpeg_bin)
 
 
 # ---------------------------------------------------------------------------
@@ -1357,6 +2085,138 @@ def render_shape_sticker(generator: str, params: dict[str, Any]) -> bytes:
             return r - wave
         paint_sdf(sdf_star)
 
+    elif generator == "double_arrow":
+        vertical = bool(params.get("vertical", False))
+        def sdf_da(px: float, py: float) -> float:
+            ux, uy = (py, px) if vertical else (px, py)
+            shaft = _dist_round_rect(ux, uy, 256.0, 256.0, 128.0, 28.0, 12.0)
+            left_h = _dist_triangle(ux, uy, (46.0, 256.0), (160.0, 160.0), (160.0, 352.0))
+            right_h = _dist_triangle(ux, uy, (466.0, 256.0), (352.0, 160.0), (352.0, 352.0))
+            return min(shaft, left_h, right_h)
+        paint_sdf(sdf_da)
+
+    elif generator == "dashed_circle":
+        rad = float(params.get("radius", 188.0))
+        thick = float(params.get("thick", 22.0))
+        dashes = int(params.get("dashes", 14))
+        def sdf_dc(px: float, py: float) -> float:
+            dx, dy = px - 256.0, py - 256.0
+            r = math.hypot(dx, dy)
+            ang = math.atan2(dy, dx)
+            ring = abs(r - rad) - thick * 0.5
+            gap = math.cos(dashes * ang)
+            if gap < -0.15:
+                return ring + (-0.15 - gap) * 28.0
+            return ring
+        paint_sdf(sdf_dc)
+
+    elif generator == "bracket_callout":
+        arm = float(params.get("arm", 96.0))
+        thick = float(params.get("thick", 22.0))
+        m = 74.0
+        segs = [
+            (m, m, m + arm, m), (m, m, m, m + arm),
+            (512.0 - m - arm, m, 512.0 - m, m), (512.0 - m, m, 512.0 - m, m + arm),
+            (m, 512.0 - m, m + arm, 512.0 - m), (m, 512.0 - m - arm, m, 512.0 - m),
+            (512.0 - m - arm, 512.0 - m, 512.0 - m, 512.0 - m), (512.0 - m, 512.0 - m - arm, 512.0 - m, 512.0 - m),
+        ]
+        def sdf_br(px: float, py: float) -> float:
+            return min(_dist_seg(px, py, ax, ay, bx, by) for ax, ay, bx, by in segs) - thick * 0.5
+        paint_sdf(sdf_br)
+
+    elif generator == "shout_bubble":
+        spikes = int(params.get("spikes", 14))
+        def sdf_sh(px: float, py: float) -> float:
+            dx, dy = (px - 256.0) / 1.15, (py - 236.0) / 0.90
+            r = math.hypot(dx, dy)
+            ang = math.atan2(dy, dx)
+            wave = 148.0 + 38.0 * abs(math.sin(spikes * 0.5 * ang))
+            body = (r - wave) * 0.92
+            tail = _dist_triangle(px, py, (148.0, 342.0), (222.0, 342.0), (108.0, 456.0))
+            return min(body, tail)
+        paint_sdf(sdf_sh)
+
+    elif generator == "ribbon_banner":
+        def sdf_rb(px: float, py: float) -> float:
+            center = _dist_round_rect(px, py, 256.0, 240.0, 178.0, 58.0, 16.0)
+            left_tail = _dist_round_rect(px, py, 78.0, 272.0, 48.0, 44.0, 8.0)
+            right_tail = _dist_round_rect(px, py, 434.0, 272.0, 48.0, 44.0, 8.0)
+            notch_l = _dist_triangle(px, py, (28.0, 272.0), (58.0, 232.0), (58.0, 312.0))
+            notch_r = _dist_triangle(px, py, (484.0, 272.0), (454.0, 232.0), (454.0, 312.0))
+            tails = max(min(left_tail, right_tail), -min(notch_l, notch_r))
+            return min(center, tails)
+        paint_sdf(sdf_rb)
+
+    elif generator == "shield_badge":
+        def sdf_sd(px: float, py: float) -> float:
+            top = _dist_round_rect(px, py, 256.0, 194.0, 152.0, 114.0, 28.0)
+            bot = _dist_triangle(px, py, (104.0, 260.0), (408.0, 260.0), (256.0, 456.0))
+            return min(top, bot)
+        paint_sdf(sdf_sd)
+
+    elif generator == "pill_badge":
+        hw = float(params.get("hw", 198.0))
+        hh = float(params.get("hh", 76.0))
+        def sdf_pb(px: float, py: float) -> float:
+            return _dist_round_rect(px, py, 256.0, 256.0, hw, hh, hh)
+        paint_sdf(sdf_pb)
+
+    elif generator == "crown_shape":
+        def sdf_cr(px: float, py: float) -> float:
+            base = _dist_round_rect(px, py, 256.0, 356.0, 166.0, 36.0, 14.0)
+            p_l = _dist_triangle(px, py, (92.0, 344.0), (88.0, 156.0), (206.0, 304.0))
+            p_m = _dist_triangle(px, py, (176.0, 336.0), (256.0, 122.0), (336.0, 336.0))
+            p_r = _dist_triangle(px, py, (306.0, 304.0), (424.0, 156.0), (420.0, 344.0))
+            return min(base, p_l, p_m, p_r)
+        paint_sdf(sdf_cr)
+
+    elif generator == "sparkle_cluster":
+        stars = [(228.0, 244.0, 142.0), (382.0, 146.0, 68.0), (366.0, 368.0, 56.0)]
+        def sdf_sc(px: float, py: float) -> float:
+            best = 1e9
+            for cx, cy, rad in stars:
+                ax, ay = abs(px - cx), abs(py - cy)
+                d = (ax ** 0.55 + ay ** 0.55) ** (1.0 / 0.55) - rad * 0.55
+                best = min(best, d)
+            return best
+        paint_sdf(sdf_sc)
+
+    elif generator == "verified_badge":
+        spikes = int(params.get("spikes", 10))
+        check_col = tuple(params.get("check", [255, 255, 255]))
+        def sdf_vb(px: float, py: float) -> float:
+            dx, dy = px - 256.0, py - 256.0
+            r = math.hypot(dx, dy)
+            ang = math.atan2(dy, dx)
+            wave = 186.0 + 18.0 * math.cos(spikes * ang)
+            return r - wave
+        paint_sdf(sdf_vb)
+        # Crisp white checkmark inside badge
+        for y in range(160, 355):
+            row = y * w * 4
+            for x in range(155, 360):
+                d1 = _dist_seg(x + 0.5, y + 0.5, 184.0, 258.0, 236.0, 312.0) - 20.0
+                d2 = _dist_seg(x + 0.5, y + 0.5, 236.0, 312.0, 332.0, 198.0) - 20.0
+                d = min(d1, d2)
+                if d < 1.5:
+                    _blend_px(buf, row + x * 4, check_col[0], check_col[1], check_col[2], aa(d))
+
+    elif generator == "arrow_hand":
+        flip = bool(params.get("flip", False))
+        pts = [
+            (72.0, 356.0), (124.0, 276.0), (206.0, 214.0), (304.0, 188.0), (392.0, 196.0)
+        ]
+        if flip:
+            pts = [(512.0 - x, y) for x, y in pts]
+        tip = (446.0 if not flip else 66.0, 206.0)
+        w1 = (352.0 if not flip else 160.0, 134.0)
+        w2 = (368.0 if not flip else 144.0, 278.0)
+        def sdf_ah(px: float, py: float) -> float:
+            d = min(_dist_seg(px, py, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]) for i in range(len(pts) - 1)) - 22.0
+            head = _dist_triangle(px, py, tip, w1, w2)
+            return min(d, head)
+        paint_sdf(sdf_ah)
+
     else:
         raise BuildError(f"unknown sticker generator: {generator!r}")
 
@@ -1409,6 +2269,109 @@ def _encode_via_ffmpeg(
     if proc.returncode != 0 or not proc.stdout:
         raise BuildError(f"ffmpeg overlay encode failed: {proc.stderr.decode(errors='replace')[:200]}")
     return proc.stdout
+
+
+def apng_to_sprite_sheet(
+    apng_bytes: bytes,
+    target_w: int,
+    target_h: int,
+    target_frames: int,
+    cols: int,
+    ffmpeg_bin: str,
+) -> tuple[bytes, dict[str, Any]]:
+    """Decode an APNG via ffmpeg, evenly sample `target_frames`, and tile into a sprite sheet PNG."""
+    with tempfile.TemporaryDirectory() as td:
+        ap = pathlib.Path(td) / "anim.png"
+        ap.write_bytes(apng_bytes)
+        ffprobe_bin = find_ffprobe()
+        probe = subprocess.run(
+            [
+                ffprobe_bin, "-v", "error", "-select_streams", "v:0",
+                "-show_entries", "stream=width,height,avg_frame_rate,r_frame_rate",
+                "-of", "json", str(ap),
+            ],
+            capture_output=True,
+            check=False,
+        )
+        if probe.returncode != 0:
+            raise BuildError(f"ffprobe apng failed: {probe.stderr.decode(errors='replace')[:200]}")
+        st = (json.loads(probe.stdout or b"{}").get("streams") or [{}])[0]
+        sw, sh = int(st.get("width") or 256), int(st.get("height") or 256)
+        rates = (st.get("avg_frame_rate"), st.get("r_frame_rate"), "24/1")
+        fr_str = next(r for r in rates if r and not r.startswith("0/") and r != "0")
+        if "/" in fr_str:
+            num, den = fr_str.split("/", 1)
+            src_fps = float(num) / max(1.0, float(den))
+        else:
+            src_fps = float(fr_str)
+
+        dec = subprocess.run(
+            [
+                ffmpeg_bin, "-v", "error", "-f", "apng", "-i", str(ap),
+                "-vf", f"scale={target_w}:{target_h}:flags=lanczos,format=rgba",
+                "-f", "rawvideo", "-pix_fmt", "rgba", "pipe:1",
+            ],
+            capture_output=True,
+            check=False,
+        )
+        if dec.returncode != 0 or not dec.stdout:
+            raise BuildError(f"ffmpeg apng decode failed: {dec.stderr.decode(errors='replace')[:200]}")
+        frame_sz = target_w * target_h * 4
+        n_src = len(dec.stdout) // frame_sz
+        if n_src < 2:
+            raise BuildError(f"apng has too few frames: {n_src}")
+        step = max(1, target_frames)
+        picked = bytearray()
+        for i in range(step):
+            src_idx = min(n_src - 1, (i * n_src) // step)
+            picked.extend(dec.stdout[src_idx * frame_sz : (src_idx + 1) * frame_sz])
+        orig_dur = n_src / max(1.0, src_fps)
+        fps = round(max(6.0, min(16.0, step / max(0.5, orig_dur))), 2)
+        sheet_png = _encode_via_ffmpeg(bytes(picked), target_w, target_h, target_w, target_h, step, cols, ffmpeg_bin)
+        return sheet_png, {"frames": step, "cols": cols, "fps": fps}
+
+
+def _blit_stamp(
+    dst: bytearray,
+    dw: int,
+    dh: int,
+    stamp: bytes,
+    sw: int,
+    sh: int,
+    cx: float,
+    cy: float,
+    alpha_mul: float = 1.0,
+) -> None:
+    """Fast premultiply-free RGBA stamp blit centered at (cx, cy)."""
+    ox = int(round(cx - sw * 0.5))
+    oy = int(round(cy - sh * 0.5))
+    x0 = max(0, ox)
+    y0 = max(0, oy)
+    x1 = min(dw, ox + sw)
+    y1 = min(dh, oy + sh)
+    if x0 >= x1 or y0 >= y1:
+        return
+    for ty in range(y0, y1):
+        sy = ty - oy
+        d_row = ty * dw * 4
+        s_row = sy * sw * 4
+        for tx in range(x0, x1):
+            si = s_row + (tx - ox) * 4
+            sa_raw = stamp[si + 3]
+            if sa_raw == 0:
+                continue
+            a = (sa_raw / 255.0) * alpha_mul
+            di = d_row + tx * 4
+            da = dst[di + 3] / 255.0
+            out_a = a + da * (1.0 - a)
+            if out_a <= 1e-5:
+                continue
+            inv = 1.0 / out_a
+            omb = da * (1.0 - a)
+            dst[di] = min(255, int((stamp[si] * a + dst[di] * omb) * inv))
+            dst[di + 1] = min(255, int((stamp[si + 1] * a + dst[di + 1] * omb) * inv))
+            dst[di + 2] = min(255, int((stamp[si + 2] * a + dst[di + 2] * omb) * inv))
+            dst[di + 3] = min(255, int(out_a * 255.0))
 
 
 def _draw_thick_seg(
@@ -1599,6 +2562,7 @@ def render_overlay(
         gw, gh, dw, dh = 540, 960, 1080, 1920
         buf = bytearray(gw * gh * 4)
         hw, hh = gw * 0.5 - 24.0, gh * 0.5 - 26.0
+        palette = params.get("palette", "default")
         for y in range(gh):
             py = y + 0.5
             v = py / gh
@@ -1609,11 +2573,20 @@ def render_overlay(
                 d = abs(_dist_round_rect(px, py, gw * 0.5, gh * 0.5, hw, hh, 28.0))
                 if d > 24.0:
                     continue
-                # Cyan -> violet -> hot magenta gradient around perimeter
                 t = 0.5 * (u + v)
-                nr = int(round(36 + 219 * t))
-                ng = int(round(238 * (1.0 - 0.72 * t) + 64 * t))
-                nb = int(round(255 - 65 * t))
+                if palette == "gold":
+                    nr = int(round(255 - 10 * t))
+                    ng = int(round(218 - 88 * t))
+                    nb = int(round(72 - 42 * t))
+                elif palette == "emerald":
+                    nr = int(round(40 + 18 * t))
+                    ng = int(round(255 - 35 * t))
+                    nb = int(round(160 + 85 * t))
+                else:
+                    # Cyan -> violet -> hot magenta gradient around perimeter
+                    nr = int(round(36 + 219 * t))
+                    ng = int(round(238 * (1.0 - 0.72 * t) + 64 * t))
+                    nb = int(round(255 - 65 * t))
                 idx = row + x * 4
                 if d < 18.0:
                     _blend_px(buf, idx, 10, 12, 24, max(0.0, 1.0 - d / 18.0) * 0.78)
@@ -1647,39 +2620,52 @@ def render_overlay(
     # --- Moving Overlays: 18 Seamless Looping Sprite Sheets ---
 
     if generator == "film_grain":
-        w, h, n_frames, cols, fps = 360, 640, 16, 4, 16.0
+        w, h, n_frames, cols, fps = 360, 640, int(params.get("frames", 16)), int(params.get("cols", 4)), float(params.get("fps", 16.0))
         frames = bytearray()
-        n_specks = 7200
+        n_specks = int(params.get("specks", 7200))
+        alpha_hi = int(params.get("alpha_hi", 74))
+        alpha_lo = int(params.get("alpha_lo", 44))
+        warm_tint = bool(params.get("warm", False))
         for _ in range(n_frames):
             fbuf = bytearray(w * h * 4)
             for _ in range(n_specks):
                 x = rng.randrange(w)
                 y = rng.randrange(h)
                 bright = rng.random() > 0.48
-                lum = 246 if bright else 18
-                alpha = 74 if rng.random() > 0.4 else 44
+                if warm_tint:
+                    r_c, g_c, b_c = (250, 232, 198) if bright else (26, 20, 16)
+                else:
+                    lum = 246 if bright else 18
+                    r_c = g_c = b_c = lum
+                alpha = alpha_hi if rng.random() > 0.4 else alpha_lo
                 idx = (y * w + x) * 4
-                fbuf[idx : idx + 4] = bytes([lum, lum, lum, alpha])
+                fbuf[idx : idx + 4] = bytes([r_c, g_c, b_c, alpha])
                 if x + 1 < w and rng.random() < 0.35:
-                    fbuf[idx + 4 : idx + 8] = bytes([lum, lum, lum, alpha // 2])
+                    fbuf[idx + 4 : idx + 8] = bytes([r_c, g_c, b_c, alpha // 2])
             frames.extend(fbuf)
         png = _encode_via_ffmpeg(bytes(frames), w, h, w, h, n_frames, cols, ffmpeg_bin)
         return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
 
     if generator == "dust_scratches":
-        w, h, n_frames, cols, fps = 450, 800, 16, 4, 12.0
+        w, h = 450, 800
+        n_frames = int(params.get("frames", 16))
+        cols = int(params.get("cols", 4))
+        fps = float(params.get("fps", 12.0))
+        n_scr = int(params.get("scratches", 14))
+        n_mot = int(params.get("motes", 44))
+        n_fib = int(params.get("fibers", 18))
         # Organic broken emulsion nicks, soft gate dust, and wispy curved lint
         scratches = [
             (rng.uniform(28, w - 28), rng.uniform(0, h), rng.uniform(24, 72), rng.choice([1, 2]) * (h / n_frames), rng.choice([True, False]))
-            for _ in range(14)
+            for _ in range(n_scr)
         ]
         motes = [
             (rng.uniform(18, w - 18), rng.uniform(18, h - 18), rng.uniform(2.8, 7.0), rng.uniform(0, 2 * math.pi), rng.random() > 0.45)
-            for _ in range(44)
+            for _ in range(n_mot)
         ]
         fibers = [
             (rng.uniform(30, w - 30), rng.uniform(30, h - 30), rng.uniform(0, 2 * math.pi), rng.uniform(10.0, 24.0), rng.uniform(0, 2 * math.pi), rng.random() > 0.45)
-            for _ in range(18)
+            for _ in range(n_fib)
         ]
         frames = bytearray()
         for f in range(n_frames):
@@ -1691,7 +2677,6 @@ def render_overlay(
                 sy_top = (sy0 + svy * f) % h
                 col = (242, 236, 224) if bright else (20, 18, 22)
                 rim = (20, 18, 22) if bright else (238, 234, 224)
-                # Subtle wavy broken film nick
                 segs = 3
                 px_p, py_p = sx, sy_top
                 for s in range(1, segs + 1):
@@ -1725,14 +2710,22 @@ def render_overlay(
         return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
 
     if generator == "light_leak":
-        gw, gh, dw, dh, n_frames, cols, fps = 120, 214, 360, 640, 16, 4, 12.0
+        gw, gh, dw, dh = 120, 214, 360, 640
+        n_frames = int(params.get("frames", 16))
+        cols = int(params.get("cols", 4))
+        fps = float(params.get("fps", 12.0))
         palette = params.get("palette", "warm")
-        if palette == "warm":
-            c1, c2, c3 = (255, 212, 96), (255, 108, 28), (228, 36, 72)
-        elif palette == "cool":
-            c1, c2, c3 = (132, 248, 255), (34, 186, 255), (108, 56, 255)
-        else:  # rose
-            c1, c2, c3 = (255, 180, 152), (255, 56, 138), (186, 38, 224)
+        pal_map = {
+            "warm": ((255, 212, 96), (255, 108, 28), (228, 36, 72)),
+            "cool": ((132, 248, 255), (34, 186, 255), (108, 56, 255)),
+            "rose": ((255, 180, 152), (255, 56, 138), (186, 38, 224)),
+            "emerald": ((148, 255, 196), (34, 218, 146), (20, 136, 255)),
+            "violet": ((255, 206, 128), (192, 82, 255), (96, 48, 232)),
+            "sunset": ((255, 224, 128), (255, 118, 86), (255, 62, 136)),
+            "amber": ((255, 236, 148), (255, 162, 42), (218, 82, 18)),
+            "teal": ((156, 255, 214), (16, 232, 178), (24, 148, 232)),
+        }
+        c1, c2, c3 = pal_map.get(palette, pal_map["rose"])
         frames = bytearray()
         u_coords = [x / gw for x in range(gw)]
         v_coords = [y / gh for y in range(gh)]
@@ -1769,8 +2762,19 @@ def render_overlay(
         return png, dw, dh, {"frames": n_frames, "cols": cols, "fps": fps}
 
     if generator == "confetti":
-        w, h, n_frames, cols, fps = 450, 800, 16, 4, 12.0
-        colors = [(255, 64, 88), (255, 206, 42), (42, 214, 134), (48, 166, 255), (196, 86, 255), (255, 136, 40)]
+        w, h = int(params.get("w", 450)), int(params.get("h", 800))
+        n_frames = int(params.get("frames", 16))
+        cols = int(params.get("cols", 4))
+        fps = float(params.get("fps", 12.0))
+        pal_map = {
+            "default": [(255, 64, 88), (255, 206, 42), (42, 214, 134), (48, 166, 255), (196, 86, 255), (255, 136, 40)],
+            "gold": [(255, 228, 118), (255, 192, 48), (255, 246, 188), (235, 158, 36)],
+            "pastel": [(255, 166, 204), (166, 230, 255), (255, 232, 152), (176, 246, 198), (218, 178, 255)],
+            "neon": [(0, 248, 255), (255, 44, 186), (132, 255, 58), (255, 218, 38), (156, 82, 255)],
+            "crimson": [(255, 52, 78), (255, 128, 148), (255, 212, 82), (244, 244, 248)],
+        }
+        colors = pal_map.get(params.get("palette", "default"), pal_map["default"])
+        n_pieces = int(params.get("count", 58))
         pieces = [
             (
                 rng.uniform(16, w - 16),
@@ -1784,7 +2788,7 @@ def render_overlay(
                 rng.uniform(0, 2 * math.pi),
                 rng.choice(colors),
             )
-            for _ in range(58)
+            for _ in range(n_pieces)
         ]
         frames = bytearray()
         for f in range(n_frames):
@@ -1812,7 +2816,19 @@ def render_overlay(
         return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
 
     if generator == "sparks":
-        w, h, n_frames, cols, fps = 450, 800, 16, 4, 12.0
+        w, h = int(params.get("w", 450)), int(params.get("h", 800))
+        n_frames = int(params.get("frames", 16))
+        cols = int(params.get("cols", 4))
+        fps = float(params.get("fps", 12.0))
+        palette = params.get("palette", "fire")
+        pal_sp = {
+            "fire": ((235, 58, 10), lambda d: (255, int(64 + 190 * (1.0 - d)), int(14 + 205 * ((1.0 - d) ** 2.4)))),
+            "gold": ((210, 140, 18), lambda d: (255, int(196 + 58 * (1.0 - d)), int(62 + 185 * ((1.0 - d) ** 1.8)))),
+            "cyan": ((14, 148, 240), lambda d: (int(68 + 187 * ((1.0 - d) ** 1.8)), int(218 + 37 * (1.0 - d)), 255)),
+            "violet": ((142, 40, 236), lambda d: (int(196 + 59 * (1.0 - d)), int(96 + 150 * ((1.0 - d) ** 2.0)), 255)),
+            "emerald": ((18, 185, 96), lambda d: (int(78 + 170 * ((1.0 - d) ** 1.8)), 255, int(148 + 102 * ((1.0 - d) ** 1.6)))),
+        }
+        tail_col, glow_fn = pal_sp.get(palette, pal_sp["fire"])
         sparks = [
             (
                 rng.uniform(16, w - 16),
@@ -1822,7 +2838,7 @@ def render_overlay(
                 rng.uniform(8.0, 18.0),
                 rng.uniform(0, 2 * math.pi),
             )
-            for _ in range(44)
+            for _ in range(int(params.get("count", 44)))
         ]
         frames = bytearray()
         for f in range(n_frames):
@@ -1837,7 +2853,7 @@ def render_overlay(
                 tail_x = cx - (vx_inst / t_norm) * (rad * 1.9)
                 tail_y = cy - (vy_inst / t_norm) * (rad * 1.9)
                 if 0 <= tail_y < h:
-                    _draw_thick_seg(fbuf, w, h, cx, cy, tail_x, tail_y, rad * 0.22, (235, 58, 10), 0.65)
+                    _draw_thick_seg(fbuf, w, h, cx, cy, tail_x, tail_y, rad * 0.22, tail_col, 0.65)
                 ir = int(math.ceil(rad))
                 for y in range(max(0, int(cy) - ir), min(h, int(cy) + ir + 1)):
                     row = y * w * 4
@@ -1845,24 +2861,24 @@ def render_overlay(
                         d = math.hypot(x - cx, y - cy) / rad
                         if d < 1.0:
                             glow = (1.0 - d) ** 1.85
-                            _blend_px(
-                                fbuf,
-                                row + x * 4,
-                                255,
-                                int(64 + 190 * (1.0 - d)),
-                                int(14 + 205 * ((1.0 - d) ** 2.4)),
-                                glow * 0.96,
-                            )
+                            gr, gg, gb = glow_fn(d)
+                            _blend_px(fbuf, row + x * 4, gr, gg, gb, glow * 0.96)
             frames.extend(fbuf)
         png = _encode_via_ffmpeg(bytes(frames), w, h, w, h, n_frames, cols, ffmpeg_bin)
         return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
 
     if generator == "speed_lines":
-        w, h, n_frames, cols, fps = 450, 800, 16, 4, 16.0
+        w, h = int(params.get("w", 450)), int(params.get("h", 800))
+        n_frames = int(params.get("frames", 16))
+        cols = int(params.get("cols", 4))
+        fps = float(params.get("fps", 16.0))
+        line_col = tuple(int(c) for c in params.get("color", [255, 255, 255]))
+        rim_col = tuple(int(c) for c in params.get("rim_color", [16, 18, 28]))
         cx, cy = w * 0.5, h * 0.5
-        n_rays = 48
+        n_rays = int(params.get("rays", 48))
+        r_inner_min = float(params.get("inner_min", 0.32))
         rays = [
-            (2.0 * math.pi * i / n_rays + rng.uniform(-0.022, 0.022), rng.uniform(0.32, 0.46), rng.uniform(0.014, 0.032))
+            (2.0 * math.pi * i / n_rays + rng.uniform(-0.022, 0.022), rng.uniform(r_inner_min, r_inner_min + 0.14), rng.uniform(0.014, 0.032))
             for i in range(n_rays)
         ]
         frames = bytearray()
@@ -1894,28 +2910,35 @@ def render_overlay(
                                 fade = max(0.0, 1.0 - dist / (half_w + 0.5)) * tip_fade
                                 a_val = int(fade * 242)
                                 if a_val > fbuf[idx + 3]:
-                                    fbuf[idx], fbuf[idx + 1], fbuf[idx + 2], fbuf[idx + 3] = 255, 255, 255, a_val
+                                    fbuf[idx], fbuf[idx + 1], fbuf[idx + 2], fbuf[idx + 3] = line_col[0], line_col[1], line_col[2], a_val
                             elif fbuf[idx + 3] < 165:
                                 a_rim = int(tip_fade * 165)
                                 if fbuf[idx + 3] < a_rim:
-                                    fbuf[idx], fbuf[idx + 1], fbuf[idx + 2], fbuf[idx + 3] = 16, 18, 28, a_rim
+                                    fbuf[idx], fbuf[idx + 1], fbuf[idx + 2], fbuf[idx + 3] = rim_col[0], rim_col[1], rim_col[2], a_rim
             frames.extend(fbuf)
         png = _encode_via_ffmpeg(bytes(frames), w, h, w, h, n_frames, cols, ffmpeg_bin)
         return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
 
     if generator == "snow":
-        w, h, n_frames, cols, fps = 450, 800, 16, 4, 12.0
+        w, h = int(params.get("w", 450)), int(params.get("h", 800))
+        n_frames = int(params.get("frames", 16))
+        cols = int(params.get("cols", 4))
+        fps = float(params.get("fps", 12.0))
+        n_flakes = int(params.get("count", 56))
+        rad_min = float(params.get("rad_min", 4.5))
+        rad_max = float(params.get("rad_max", 11.5))
+        drift_mul = int(params.get("wind", 1))
         flakes = [
             (
                 rng.uniform(0, w),
                 rng.uniform(0, h),
-                rng.choice([-1, 0, 1]) * (w / n_frames),
+                rng.choice([-1, 0, 1]) * drift_mul * (w / n_frames),
                 rng.choice([1, 2]) * (h / n_frames),
                 rng.uniform(10.0, 22.0),
-                rng.uniform(4.5, 11.5),
+                rng.uniform(rad_min, rad_max),
                 rng.uniform(0, 2 * math.pi),
             )
-            for _ in range(56)
+            for _ in range(n_flakes)
         ]
         frames = bytearray()
         for f in range(n_frames):
@@ -1932,22 +2955,29 @@ def render_overlay(
         return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
 
     if generator == "rain":
-        w, h, n_frames, cols, fps = 450, 800, 16, 4, 16.0
-        # Diagonal velocity aligns drop angle (~-15.7 deg) and wraps modulo (w, h) cleanly
+        w, h = int(params.get("w", 450)), int(params.get("h", 800))
+        n_frames = int(params.get("frames", 16))
+        cols = int(params.get("cols", 4))
+        fps = float(params.get("fps", 16.0))
+        n_drops = int(params.get("count", 72))
+        vx_dir = int(params.get("vx_dir", -1))
+        len_lo = float(params.get("len_min", 34.0))
+        len_hi = float(params.get("len_max", 66.0))
+        # Diagonal velocity aligns drop angle and wraps modulo (w, h) cleanly
         drops = [
             (
                 rng.uniform(0, w),
                 rng.uniform(0, h),
-                rng.uniform(34.0, 66.0),
+                rng.uniform(len_lo, len_hi),
                 rng.choice([2, 3]),
             )
-            for _ in range(72)
+            for _ in range(n_drops)
         ]
         frames = bytearray()
         for f in range(n_frames):
             fbuf = bytearray(w * h * 4)
             for x0, y0, length, mult in drops:
-                vx = -mult * (w / n_frames)
+                vx = vx_dir * mult * (w / n_frames)
                 vy = 2 * mult * (h / n_frames)
                 cx = (x0 + vx * f) % w
                 cy = (y0 + vy * f) % h
@@ -1961,8 +2991,17 @@ def render_overlay(
         return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
 
     if generator == "bokeh":
-        gw, gh, w, h, n_frames, cols, fps = 180, 320, 360, 640, 16, 4, 12.0
-        palette = [(255, 204, 88), (255, 140, 62), (92, 218, 255), (255, 118, 178), (255, 236, 172)]
+        gw, gh, w, h = 180, 320, 360, 640
+        n_frames = int(params.get("frames", 16))
+        cols = int(params.get("cols", 4))
+        fps = float(params.get("fps", 12.0))
+        pal_b = {
+            "default": [(255, 204, 88), (255, 140, 62), (92, 218, 255), (255, 118, 178), (255, 236, 172)],
+            "warm": [(255, 214, 112), (255, 162, 64), (255, 242, 188), (255, 122, 82)],
+            "pastel": [(255, 176, 212), (168, 226, 255), (218, 192, 255), (255, 236, 186)],
+            "neon": [(0, 246, 255), (255, 48, 198), (112, 124, 255), (72, 255, 182)],
+        }
+        palette = pal_b.get(params.get("palette", "default"), pal_b["default"])
         discs = [
             (
                 rng.uniform(10, gw - 10),
@@ -1996,41 +3035,56 @@ def render_overlay(
         return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
 
     if generator == "vhs_lines":
-        w, h, n_frames, cols, fps = 360, 640, 16, 4, 15.0
+        w, h = 360, 640
+        n_frames = int(params.get("frames", 16))
+        cols = int(params.get("cols", 4))
+        fps = float(params.get("fps", 15.0))
+        heavy = bool(params.get("heavy", False))
+        scan_alpha = 96 if heavy else 72
+        band_w = 34 if heavy else 22
         frames = bytearray()
         for f in range(n_frames):
             fbuf = bytearray(w * h * 4)
             band_y = (f / n_frames) * h
-            jitter = int(round(6.0 * math.sin(2.0 * math.pi * f / n_frames)))
+            jitter = int(round((10.0 if heavy else 6.0) * math.sin(2.0 * math.pi * f / n_frames)))
             for y in range(h):
                 row = y * w * 4
                 dist_bar = min(abs(y - band_y), h - abs(y - band_y))
-                if dist_bar < 22:
-                    t = 1.0 - dist_bar / 22.0
+                if dist_bar < band_w:
+                    t = 1.0 - dist_bar / float(band_w)
                     # Chromatic split tracking bar + static snow speckles
                     col = (48, 232, 255) if y % 3 == 0 else ((255, 64, 192) if y % 3 == 1 else (238, 244, 255))
                     a_bar = int(round((0.30 + 0.35 * t) * 255.0))
                     fbuf[row : row + w * 4] = bytes([col[0], col[1], col[2], a_bar]) * w
-                    for _ in range(18):
+                    for _ in range(28 if heavy else 18):
                         sx = (rng.randrange(w) + jitter) % w
                         fbuf[row + sx * 4 : row + sx * 4 + 4] = b"\xff\xff\xff\xd8"
-                elif y >= h - 18:
+                elif y >= h - (26 if heavy else 18):
                     # Bottom VHS head-switching tear band
                     fbuf[row : row + w * 4] = bytes([28, 32, 42, 165]) * w
-                    for _ in range(28):
+                    for _ in range(40 if heavy else 28):
                         sx = rng.randrange(w)
                         fbuf[row + sx * 4 : row + sx * 4 + 4] = b"\xe8\xf6\xff\xd0"
                 elif y % 4 == 0:
-                    fbuf[row : row + w * 4] = bytes([8, 10, 14, 72]) * w
+                    fbuf[row : row + w * 4] = bytes([8, 10, 14, scan_alpha]) * w
             frames.extend(fbuf)
         png = _encode_via_ffmpeg(bytes(frames), w, h, w, h, n_frames, cols, ffmpeg_bin)
         return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
 
     if generator == "glitch_bars":
-        w, h, n_frames, cols, fps = 450, 800, 16, 4, 16.0
+        w, h = int(params.get("w", 450)), int(params.get("h", 800))
+        n_frames = int(params.get("frames", 16))
+        cols = int(params.get("cols", 4))
+        fps = float(params.get("fps", 16.0))
+        gpal = {
+            "default": [(0, 240, 255), (255, 40, 180), (74, 255, 146), (14, 16, 24), (255, 255, 255)],
+            "crimson": [(255, 42, 68), (255, 210, 62), (24, 16, 24), (255, 255, 255)],
+            "mono": [(250, 250, 252), (176, 184, 196), (24, 26, 32), (112, 120, 134)],
+        }
+        gcols = gpal.get(params.get("palette", "default"), gpal["default"])
         # Cyclic smooth bursts around frames 3 and 11, subtle baseline bars around loop wrap (0/15)
         frames = bytearray()
-        base_bars = [(180, 12, (0, 240, 255), 140), (540, 10, (255, 42, 185), 140)]
+        base_bars = [(180, 12, gcols[0], 140), (540, 10, gcols[1 % len(gcols)], 140)]
         for f in range(n_frames):
             cyc = 2.0 * math.pi * f / n_frames
             burst = 0.28 + 0.72 * max(0.0, math.sin(2.0 * cyc - 0.5)) ** 2
@@ -2045,7 +3099,6 @@ def render_overlay(
                         xx = (x0 + dx) % w
                         fbuf[row + xx * 4 : row + xx * 4 + 4] = bytes([bcol[0], bcol[1], bcol[2], ba])
             n_bars = int(round(4 + 14 * burst))
-            gcols = [(0, 240, 255), (255, 40, 180), (74, 255, 146), (14, 16, 24), (255, 255, 255)]
             for _ in range(n_bars):
                 y0 = rng.randrange(h - 28)
                 bh = rng.randint(4, 26)
@@ -2095,7 +3148,16 @@ def render_overlay(
         return png, dw, dh, {"frames": n_frames, "cols": cols, "fps": fps}
 
     if generator == "heart_burst":
-        w, h, n_frames, cols, fps = 450, 800, 16, 4, 12.0
+        w, h = int(params.get("w", 450)), int(params.get("h", 800))
+        n_frames = int(params.get("frames", 16))
+        cols = int(params.get("cols", 4))
+        fps = float(params.get("fps", 12.0))
+        hpal = {
+            "default": [(255, 56, 108), (255, 86, 146), (235, 38, 86)],
+            "neon": [(255, 46, 188), (186, 68, 255), (255, 102, 224)],
+            "gold": [(255, 208, 72), (255, 146, 86), (255, 232, 138)],
+        }
+        hcolors = hpal.get(params.get("palette", "default"), hpal["default"])
         hearts = [
             (
                 rng.uniform(44, w - 44),
@@ -2105,7 +3167,7 @@ def render_overlay(
                 rng.uniform(17.0, 31.0),
                 (i / 24.0 + rng.uniform(-0.02, 0.02)) % 1.0,
                 rng.uniform(-0.28, 0.28),
-                rng.choice([(255, 56, 108), (255, 86, 146), (235, 38, 86)]),
+                rng.choice(hcolors),
             )
             for i in range(24)
         ]
@@ -2154,7 +3216,13 @@ def render_overlay(
         return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
 
     if generator == "fire_edge":
-        gw, gh, dw, dh, n_frames, cols, fps = 150, 266, 450, 800, 16, 4, 14.0
+        gw, gh = 150, 266
+        dw = int(params.get("dw", 450))
+        dh = int(params.get("dh", 800))
+        n_frames = int(params.get("frames", 16))
+        cols = int(params.get("cols", 4))
+        fps = float(params.get("fps", 14.0))
+        palette = params.get("palette", "fire")
         frames = bytearray()
         u_vals = [x / (gw - 1) for x in range(gw)]
         v_vals = [y / (gh - 1) for y in range(gh)]
@@ -2185,9 +3253,18 @@ def render_overlay(
                         continue
                     curl = 0.72 + 0.28 * math.sin(u * 35.0 - v * 16.0 - 2.0 * cyc)
                     heat = max(0.0, min(1.0, (base ** 1.1) * curl * 1.15))
-                    r = min(255, int(204 + 51 * min(1.0, heat * 1.5)))
-                    g = min(255, int(28 + 215 * (heat ** 1.55)))
-                    b = min(255, int(10 + 160 * (heat ** 3.0)))
+                    if palette == "blue":
+                        r = min(255, int(18 + 185 * (heat ** 2.6)))
+                        g = min(255, int(86 + 158 * (heat ** 1.4)))
+                        b = min(255, int(205 + 50 * min(1.0, heat * 1.5)))
+                    elif palette == "emerald":
+                        r = min(255, int(24 + 170 * (heat ** 2.8)))
+                        g = min(255, int(196 + 59 * min(1.0, heat * 1.4)))
+                        b = min(255, int(68 + 155 * (heat ** 2.0)))
+                    else:
+                        r = min(255, int(204 + 51 * min(1.0, heat * 1.5)))
+                        g = min(255, int(28 + 215 * (heat ** 1.55)))
+                        b = min(255, int(10 + 160 * (heat ** 3.0)))
                     a = min(0.94, (heat ** 1.05) * 0.94)
                     fbuf[idx], fbuf[idx + 1], fbuf[idx + 2], fbuf[idx + 3] = r, g, b, int(a * 255.0)
                     idx += 4
@@ -2197,7 +3274,16 @@ def render_overlay(
 
     if generator == "smoke":
         # Smooth organic drifting dry-ice haze + overlapping billowing cloud puffs
-        gw, gh, dw, dh, n_frames, cols, fps = 135, 240, 360, 640, 16, 4, 10.0
+        gw, gh, dw, dh = 135, 240, 360, 640
+        n_frames = int(params.get("frames", 16))
+        cols = int(params.get("cols", 4))
+        fps = float(params.get("fps", 10.0))
+        sm_pal = {
+            "default": ((168, 178, 194), (224, 232, 242), (68, 78, 96)),
+            "purple": ((142, 112, 186), (218, 186, 255), (62, 36, 98)),
+            "crimson": ((168, 92, 108), (242, 186, 196), (78, 28, 38)),
+        }
+        base_col, light_col, dark_col = sm_pal.get(params.get("palette", "default"), sm_pal["default"])
         puffs = [
             (
                 rng.uniform(-16, gw + 16),
@@ -2230,15 +3316,829 @@ def render_overlay(
             for y in range(int(gh * 0.48), gh):
                 v = max(0.0, (y - gh * 0.48) / (gh * 0.52))
                 base_a = int(((v ** 1.7) * 0.34) * 255.0)
-                fbuf[y * gw * 4 : (y + 1) * gw * 4] = bytes([168, 178, 194, base_a]) * gw
+                fbuf[y * gw * 4 : (y + 1) * gw * 4] = bytes([base_col[0], base_col[1], base_col[2], base_a]) * gw
             for x0, y0, rad, sx_a, sy_a, ph, light in puffs:
                 cx = x0 + sx_a * math.sin(cyc + ph)
                 cy = y0 + sy_a * math.cos(cyc + ph * 1.3)
-                col = (224, 232, 242) if light else (68, 78, 96)
+                col = light_col if light else dark_col
                 _draw_soft_disc(fbuf, gw, gh, cx, cy, rad, col, 0.22, power=1.7)
             frames.extend(fbuf)
         png = _encode_via_ffmpeg(bytes(frames), gw, gh, dw, dh, n_frames, cols, ffmpeg_bin)
         return png, dw, dh, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    # --- Expanded Streamer Overlay Generators ---
+
+    if generator == "film_8mm":
+        gw, gh, dw, dh = 270, 480, 360, 640
+        n_frames = int(params.get("frames", 20))
+        cols = int(params.get("cols", 5))
+        fps = float(params.get("fps", 12.0))
+        warm_tint = bool(params.get("warm", True))
+        frames = bytearray()
+        rail = 22
+        for f in range(n_frames):
+            cyc = 2.0 * math.pi * f / n_frames
+            weave_x = 1.6 * math.sin(cyc * 2.0 + 0.4)
+            weave_y = 2.4 * math.cos(cyc * 3.0)
+            fbuf = bytearray(gw * gh * 4)
+            sp_off = ((f * gh) // n_frames) % 96
+            sprockets = [-48 + sp_off + k * 96 for k in range(7)]
+            for y in range(gh):
+                py = y + 0.5 - weave_y
+                row = y * gw * 4
+                near_sp = [sy for sy in sprockets if abs(sy - py) < 16.0]
+                in_mid_y = 18 <= y < gh - 18
+                xr_iter = (range(0, rail + 14), range(gw - rail - 14, gw)) if in_mid_y else (range(0, gw),)
+                for xr in xr_iter:
+                    for x in xr:
+                        px = x + 0.5 - weave_x
+                        d_gate = _dist_round_rect(px, py, gw * 0.5, gh * 0.5, gw * 0.5 - rail, gh * 0.5 - 16.0, 12.0)
+                        if d_gate <= -1.0:
+                            continue
+                        if d_gate <= 1.2:
+                            cov = max(0.0, min(1.0, 1.0 - abs(d_gate) / 1.2))
+                            _blend_px(fbuf, row + x * 4, 245, 198, 128 if warm_tint else 230, cov * 0.72)
+                            continue
+                        if x < rail + 4 and near_sp:
+                            d_sp = min(_dist_round_rect(px, py, 12.0, float(sy), 6.5, 11.0, 2.5) for sy in near_sp)
+                            if d_sp <= 0.0:
+                                _blend_px(fbuf, row + x * 4, 232, 224, 210, 0.20)
+                                continue
+                        _blend_px(fbuf, row + x * 4, 18, 15, 14, 0.90)
+            # Subtle film flicker + hair nicks
+            for _ in range(18):
+                hx, hy = rng.randrange(rail + 8, gw - rail - 8), rng.randrange(20, gh - 20)
+                _draw_soft_disc(fbuf, gw, gh, hx, hy, rng.uniform(1.0, 2.4), (242, 232, 210) if rng.random() > 0.4 else (24, 20, 18), 0.55)
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), gw, gh, dw, dh, n_frames, cols, ffmpeg_bin)
+        return png, dw, dh, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "film_burn":
+        gw, gh, dw, dh = 120, 214, 360, 640
+        n_frames = int(params.get("frames", 20))
+        cols = int(params.get("cols", 5))
+        fps = float(params.get("fps", 14.0))
+        palette = params.get("palette", "amber")
+        fb_pal = {
+            "amber": ((255, 242, 168), (255, 118, 22), (206, 24, 12)),
+            "rose": ((255, 226, 218), (255, 62, 128), (186, 18, 92)),
+            "cool": ((206, 252, 255), (42, 186, 255), (56, 48, 216)),
+        }
+        c_core, c_mid, c_edge = fb_pal.get(palette, fb_pal["amber"])
+        us = [x / (gw - 1) for x in range(gw)]
+        vs = [y / (gh - 1) for y in range(gh)]
+        frames = bytearray()
+        for f in range(n_frames):
+            cyc = 2.0 * math.pi * f / n_frames
+            env = 0.25 + 0.75 * (0.5 - 0.5 * math.cos(cyc)) ** 1.4
+            px1 = 0.10 + 0.22 * math.sin(cyc)
+            py1 = 0.22 + 0.42 * (0.5 + 0.5 * math.sin(cyc - 0.7))
+            px2 = 0.90 - 0.20 * math.cos(cyc)
+            py2 = 0.78 - 0.36 * (0.5 + 0.5 * math.cos(cyc + 0.5))
+            fbuf = bytearray(gw * gh * 4)
+            idx = 0
+            for v in vs:
+                for u in us:
+                    b1 = math.exp(-(((u - px1) ** 2) / 0.10 + ((v - py1) ** 2) / 0.14))
+                    b2 = math.exp(-(((u - px2) ** 2) / 0.09 + ((v - py2) ** 2) / 0.16)) * 0.85
+                    burn = min(1.0, max(0.0, (b1 + b2) * env * 1.25 - 0.08) / 0.92)
+                    if burn > 0.55:
+                        t = (burn - 0.55) / 0.45
+                        r = int(c_mid[0] + (c_core[0] - c_mid[0]) * t)
+                        g = int(c_mid[1] + (c_core[1] - c_mid[1]) * t)
+                        b = int(c_mid[2] + (c_core[2] - c_mid[2]) * t)
+                    else:
+                        t = burn / 0.55
+                        r = int(c_edge[0] + (c_mid[0] - c_edge[0]) * t)
+                        g = int(c_edge[1] + (c_mid[1] - c_edge[1]) * t)
+                        b = int(c_edge[2] + (c_mid[2] - c_edge[2]) * t)
+                    fbuf[idx], fbuf[idx + 1], fbuf[idx + 2], fbuf[idx + 3] = r, g, b, int(min(0.88, burn * 0.88) * 255.0)
+                    idx += 4
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), gw, gh, dw, dh, n_frames, cols, ffmpeg_bin)
+        return png, dw, dh, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "vhs_rec":
+        w, h = 360, 640
+        n_frames = int(params.get("frames", 20))
+        cols = int(params.get("cols", 5))
+        fps = float(params.get("fps", 10.0))
+        frames = bytearray()
+        for f in range(n_frames):
+            fbuf = bytearray(w * h * 4)
+            # Subtle interlaced scanlines + corner brackets
+            for y in range(0, h, 4):
+                fbuf[y * w * 4 : (y + 1) * w * 4] = b"\x0a\x0c\x12\x30" * w
+            for ax, ay, bx, by in ((26, 26, 62, 26), (26, 26, 26, 62), (w - 62, 26, w - 26, 26), (w - 26, 26, w - 26, 62), (26, h - 26, 62, h - 26), (26, h - 62, 26, h - 26), (w - 62, h - 26, w - 26, h - 26), (w - 26, h - 62, w - 26, h - 26)):
+                _draw_thick_seg(fbuf, w, h, ax, ay, bx, by, 1.8, (238, 244, 255), 0.86)
+            # Blinking red dot + PLAY arrow triangle
+            if (f % 10) < 6:
+                _draw_soft_disc(fbuf, w, h, 52, 54, 13.0, (255, 42, 48), 0.45, power=1.6)
+                _draw_soft_disc(fbuf, w, h, 52, 54, 7.5, (255, 58, 52), 0.96, power=0.35)
+            # Clean segment digits "REC" top-left & "PLAY >" top-right
+            for ax, ay, bx, by in ((72, 46, 72, 62), (72, 46, 82, 46), (82, 46, 82, 54), (72, 54, 82, 54), (75, 54, 83, 62), (90, 46, 90, 62), (90, 46, 99, 46), (90, 54, 97, 54), (90, 62, 99, 62), (107, 46, 117, 46), (107, 46, 107, 62), (107, 62, 117, 62)):
+                _draw_thick_seg(fbuf, w, h, ax, ay, bx, by, 1.4, (244, 248, 255), 0.94)
+            for ty in range(46, 63):
+                half = 8 - abs(ty - 54)
+                for tx in range(w - 56, w - 56 + max(1, half)):
+                    _blend_px(fbuf, (ty * w + tx) * 4, 244, 248, 255, 0.92)
+            # Drifting VHS tracking glitch line
+            bar_y = (f * h) // n_frames
+            for dy in range(-4, 5):
+                yy = (bar_y + dy) % h
+                row = yy * w * 4
+                fbuf[row : row + w * 4] = (b"\x40\xf0\xff\x66" if dy % 2 == 0 else b"\xff\x40\xc8\x58") * w
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), w, h, w, h, n_frames, cols, ffmpeg_bin)
+        return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "fog_drift":
+        gw, gh, dw, dh = 135, 240, 360, 640
+        n_frames = int(params.get("frames", 20))
+        cols = int(params.get("cols", 5))
+        fps = float(params.get("fps", 10.0))
+        mode = params.get("mode", "ground")
+        fcol = tuple(int(c) for c in params.get("color", [222, 232, 244]))
+        y_lo = gh * (0.48 if mode == "ground" else 0.34)
+        y_hi = gh * 0.96
+        rad_hi = 70.0 if mode == "ground" else 56.0
+        banks = [
+            (
+                rng.uniform(0, gw),
+                rng.uniform(y_lo, y_hi),
+                rng.choice([1, 2]) * (gw / n_frames),
+                rng.uniform(34.0, rad_hi),
+                rng.uniform(5.0, 10.0),
+                rng.uniform(0, 2 * math.pi),
+            )
+            for _ in range(26 if mode == "ground" else 22)
+        ]
+        frames = bytearray()
+        for f in range(n_frames):
+            cyc = 2.0 * math.pi * f / n_frames
+            fbuf = bytearray(gw * gh * 4)
+            if mode == "ground":
+                y0_fog = int(gh * 0.62)
+                for y in range(y0_fog, gh):
+                    v = (y - y0_fog) / max(1, gh - y0_fog)
+                    base_a = int(((v ** 1.8) * 0.24) * 255.0)
+                    fbuf[y * gw * 4 : (y + 1) * gw * 4] = bytes([fcol[0], fcol[1], fcol[2], base_a]) * gw
+            for x0, y0, vx, rad, sy_amp, ph in banks:
+                cx = (x0 + vx * f) % gw
+                cy = y0 + sy_amp * math.sin(cyc + ph)
+                for wrap_x in (cx - gw, cx, cx + gw):
+                    if -rad <= wrap_x <= gw + rad:
+                        _draw_soft_disc(fbuf, gw, gh, wrap_x, cy, rad, fcol, 0.22, power=1.8)
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), gw, gh, dw, dh, n_frames, cols, ffmpeg_bin)
+        return png, dw, dh, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "weather_sunbeams":
+        gw, gh, dw, dh = 120, 214, 360, 640
+        n_frames = int(params.get("frames", 20))
+        cols = int(params.get("cols", 5))
+        fps = float(params.get("fps", 10.0))
+        col = tuple(int(c) for c in params.get("color", [255, 224, 148]))
+        us = [x / gw for x in range(gw)]
+        vs = [y / gh for y in range(gh)]
+        frames = bytearray()
+        for f in range(n_frames):
+            cyc = 2.0 * math.pi * f / n_frames
+            fbuf = bytearray(gw * gh * 4)
+            idx = 0
+            for v in vs:
+                fade_y = max(0.0, 1.0 - v * 1.05) ** 1.15
+                for u in us:
+                    diag = u * 0.85 - v * 0.42
+                    beam = (
+                        0.45 * (0.5 + 0.5 * math.sin(diag * 19.0 + cyc)) ** 2.2
+                        + 0.35 * (0.5 + 0.5 * math.cos(diag * 31.0 - cyc)) ** 2.6
+                        + 0.20 * math.exp(-((u - 0.12) ** 2 + (v - 0.06) ** 2) / 0.12)
+                    )
+                    a = min(0.72, max(0.0, fade_y * beam * 0.78))
+                    fbuf[idx], fbuf[idx + 1], fbuf[idx + 2], fbuf[idx + 3] = col[0], col[1], col[2], int(a * 255.0)
+                    idx += 4
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), gw, gh, dw, dh, n_frames, cols, ffmpeg_bin)
+        return png, dw, dh, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "stars_twinkle":
+        w, h = 360, 640
+        n_frames = int(params.get("frames", 20))
+        cols = int(params.get("cols", 5))
+        fps = float(params.get("fps", 12.0))
+        spal = {
+            "gold": [(255, 224, 96), (255, 246, 198), (255, 188, 62)],
+            "pastel": [(255, 178, 218), (168, 228, 255), (255, 236, 168), (212, 186, 255)],
+            "neon": [(0, 248, 255), (255, 62, 206), (255, 238, 92)],
+            "white": [(255, 255, 255), (222, 238, 255)],
+        }
+        colors = spal.get(params.get("palette", "gold"), spal["gold"])
+        stamps: list[tuple[int, int, bytes]] = []
+        for col in colors:
+            for sz in (22, 30, 38):
+                sb = bytearray(sz * sz * 4)
+                half = sz * 0.5
+                for y in range(sz):
+                    dy = abs(y + 0.5 - half) / half
+                    for x in range(sz):
+                        dx = abs(x + 0.5 - half) / half
+                        d_glow = math.hypot(dx, dy)
+                        if d_glow < 1.0:
+                            arm = max(0.0, 1.0 - (min(dx, dy) * 3.8 + max(dx, dy) * 0.85))
+                            core = max(0.0, 1.0 - d_glow * 2.4) ** 1.5
+                            val = min(1.0, arm * 0.95 + core * 0.85)
+                            if val > 0.02:
+                                _blend_px(sb, (y * sz + x) * 4, col[0], col[1], col[2], val)
+                stamps.append((sz, sz, bytes(sb)))
+        stars = [
+            (rng.uniform(24, w - 24), rng.uniform(24, h - 24), rng.uniform(0, 2 * math.pi), rng.choice([1.0, 2.0]), rng.randrange(len(stamps)))
+            for _ in range(int(params.get("count", 38)))
+        ]
+        frames = bytearray()
+        for f in range(n_frames):
+            cyc = 2.0 * math.pi * f / n_frames
+            fbuf = bytearray(w * h * 4)
+            for cx, cy, ph, mult, sidx in stars:
+                tw = 0.25 + 0.75 * (0.5 + 0.5 * math.sin(mult * cyc + ph)) ** 2.0
+                sw, sh, st = stamps[sidx]
+                _blit_stamp(fbuf, w, h, st, sw, sh, cx, cy, tw)
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), w, h, w, h, n_frames, cols, ffmpeg_bin)
+        return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "money_rain":
+        w, h = 360, 640
+        n_frames = int(params.get("frames", 20))
+        cols = int(params.get("cols", 5))
+        fps = float(params.get("fps", 14.0))
+        mode = params.get("mode", "mix")
+        # Build crisp 38x24 green bill stamp and 24x24 gold coin stamp
+        bw, bh = 40, 24
+        bill = bytearray(bw * bh * 4)
+        for y in range(bh):
+            for x in range(bw):
+                d = _dist_round_rect(x + 0.5, y + 0.5, bw * 0.5, bh * 0.5, bw * 0.45, bh * 0.44, 3.0)
+                if d <= 0.0:
+                    border = d > -2.5
+                    center = math.hypot((x + 0.5 - bw * 0.5) / 6.5, (y + 0.5 - bh * 0.5) / 5.5) < 1.0
+                    c = (212, 248, 206) if border else ((232, 250, 214) if center else (62, 168, 78))
+                    _blend_px(bill, (y * bw + x) * 4, c[0], c[1], c[2], 0.96)
+                elif d <= 1.5:
+                    _blend_px(bill, (y * bw + x) * 4, 20, 62, 28, 0.78)
+        cw = 26
+        coin = bytearray(cw * cw * 4)
+        for y in range(cw):
+            for x in range(cw):
+                d = math.hypot(x + 0.5 - cw * 0.5, y + 0.5 - cw * 0.5) - cw * 0.42
+                if d <= 0.0:
+                    ring = abs(d + 3.0) < 1.2
+                    c = (255, 244, 178) if ring else (255, 198, 42)
+                    _blend_px(coin, (y * cw + x) * 4, c[0], c[1], c[2], 0.98)
+                elif d <= 1.6:
+                    _blend_px(coin, (y * cw + x) * 4, 128, 78, 8, 0.78)
+        bill_s, coin_s = bytes(bill), bytes(coin)
+        items = [
+            (
+                rng.uniform(20, w - 20),
+                rng.uniform(0, h),
+                rng.uniform(10.0, 22.0),
+                rng.choice([1, 2]) * (h / n_frames),
+                rng.uniform(0, 2 * math.pi),
+                (rng.random() > 0.45) if mode == "mix" else (mode == "coins"),
+            )
+            for _ in range(int(params.get("count", 30)))
+        ]
+        frames = bytearray()
+        for f in range(n_frames):
+            cyc = 2.0 * math.pi * f / n_frames
+            fbuf = bytearray(w * h * 4)
+            for x0, y0, sway, vy, ph, is_coin in items:
+                cx = (x0 + sway * math.sin(cyc + ph)) % w
+                cy = (y0 + vy * f) % h
+                if is_coin:
+                    _blit_stamp(fbuf, w, h, coin_s, cw, cw, cx, cy, 0.95)
+                else:
+                    _blit_stamp(fbuf, w, h, bill_s, bw, bh, cx, cy, 0.95)
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), w, h, w, h, n_frames, cols, ffmpeg_bin)
+        return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "bubbles_rise":
+        w, h = 360, 640
+        n_frames = int(params.get("frames", 20))
+        cols = int(params.get("cols", 5))
+        fps = float(params.get("fps", 12.0))
+        bubbles_stamps: list[tuple[int, bytes]] = []
+        for rad in (14, 20, 26, 32):
+            sz = rad * 2 + 4
+            sb = bytearray(sz * sz * 4)
+            mid = sz * 0.5
+            for y in range(sz):
+                dy = (y + 0.5 - mid) / rad
+                for x in range(sz):
+                    dx = (x + 0.5 - mid) / rad
+                    r_n = math.hypot(dx, dy)
+                    if r_n < 1.0:
+                        rim = max(0.0, (r_n ** 3.8) * 0.85)
+                        spec = math.exp(-((dx + 0.42) ** 2 + (dy + 0.42) ** 2) / 0.05) * 0.92
+                        irid_r = int(170 + 85 * (0.5 + 0.5 * math.sin(dx * 3.0 + dy * 2.0)))
+                        irid_g = int(218 + 37 * (0.5 + 0.5 * math.cos(dx * 2.0 - dy * 3.0)))
+                        irid_b = 255
+                        a = min(0.95, 0.14 + rim + spec)
+                        if spec > 0.25:
+                            rr, gg, bb = 255, 255, 255
+                        else:
+                            rr, gg, bb = irid_r, irid_g, irid_b
+                        _blend_px(sb, (y * sz + x) * 4, rr, gg, bb, a)
+            bubbles_stamps.append((sz, bytes(sb)))
+        parts = [
+            (rng.uniform(22, w - 22), rng.uniform(0, h), rng.uniform(8.0, 18.0), rng.choice([1, 2]) * (h / n_frames), rng.uniform(0, 2 * math.pi), rng.randrange(len(bubbles_stamps)))
+            for _ in range(int(params.get("count", 28)))
+        ]
+        frames = bytearray()
+        for f in range(n_frames):
+            cyc = 2.0 * math.pi * f / n_frames
+            fbuf = bytearray(w * h * 4)
+            for x0, y0, sway, vy, ph, bidx in parts:
+                cx = (x0 + sway * math.sin(cyc + ph)) % w
+                cy = (y0 - vy * f) % h
+                sz, st = bubbles_stamps[bidx]
+                _blit_stamp(fbuf, w, h, st, sz, sz, cx, cy, 0.92)
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), w, h, w, h, n_frames, cols, ffmpeg_bin)
+        return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "game_hitmarker":
+        w, h = 360, 640
+        n_frames = int(params.get("frames", 18))
+        cols = int(params.get("cols", 6))
+        fps = float(params.get("fps", 18.0))
+        hm_pal = {"white": (255, 255, 255), "crit": (255, 52, 62), "gold": (255, 212, 48), "cyan": (48, 242, 255)}
+        col = hm_pal.get(params.get("palette", "white"), hm_pal["white"])
+        cx, cy = w * 0.5, h * 0.5
+        frames = bytearray()
+        for f in range(n_frames):
+            t = f / max(1, n_frames - 1)
+            kick = math.sin(math.pi * min(1.0, t * 1.4))
+            alpha = max(0.22, 1.0 - 0.55 * (t ** 1.4))
+            r0 = 14.0 + 18.0 * kick
+            r1 = r0 + 28.0 + 10.0 * kick
+            fbuf = bytearray(w * h * 4)
+            for sx_dir, sy_dir in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+                s = 0.70710678
+                ax, ay = cx + sx_dir * r0 * s, cy + sy_dir * r0 * s
+                bx, by = cx + sx_dir * r1 * s, cy + sy_dir * r1 * s
+                _draw_thick_seg(fbuf, w, h, ax, ay, bx, by, 5.2, (12, 14, 20), alpha * 0.75)
+                _draw_thick_seg(fbuf, w, h, ax, ay, bx, by, 3.0, col, alpha)
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), w, h, w, h, n_frames, cols, ffmpeg_bin)
+        return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "game_scanlines":
+        w, h = 360, 640
+        n_frames = int(params.get("frames", 16))
+        cols = int(params.get("cols", 4))
+        fps = float(params.get("fps", 12.0))
+        spal = {"green": (72, 255, 138), "cyan": (48, 232, 255), "magenta": (255, 68, 212), "amber": (255, 186, 48)}
+        col = spal.get(params.get("palette", "cyan"), spal["cyan"])
+        frames = bytearray()
+        for f in range(n_frames):
+            fbuf = bytearray(w * h * 4)
+            sweep = (f / n_frames) * h
+            for y in range(0, h, 3):
+                dist = min(abs(y - sweep), h - abs(y - sweep))
+                boost = max(0.0, 1.0 - dist / 48.0)
+                row = y * w * 4
+                if boost > 0.05:
+                    a_b = int(round((0.18 + 0.36 * boost) * 255.0))
+                    fbuf[row : row + w * 4] = bytes([col[0], col[1], col[2], a_b]) * w
+                else:
+                    fbuf[row : row + w * 4] = b"\x08\x0a\x10\x46" * w
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), w, h, w, h, n_frames, cols, ffmpeg_bin)
+        return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "game_hud":
+        w, h = 360, 640
+        n_frames = int(params.get("frames", 20))
+        cols = int(params.get("cols", 5))
+        fps = float(params.get("fps", 12.0))
+        hpal = {"cyan": (48, 236, 255), "amber": (255, 186, 42), "emerald": (56, 244, 152), "crimson": (255, 58, 76)}
+        col = hpal.get(params.get("palette", "cyan"), hpal["cyan"])
+        frames = bytearray()
+        for f in range(n_frames):
+            cyc = 2.0 * math.pi * f / n_frames
+            pulse = 0.65 + 0.35 * math.sin(cyc)
+            fbuf = bytearray(w * h * 4)
+            # Corner brackets + HUD bars
+            m, arm = 24, 52
+            segs = [
+                (m, m, m + arm, m), (m, m, m, m + arm),
+                (w - m - arm, m, w - m, m), (w - m, m, w - m, m + arm),
+                (m, h - m, m + arm, h - m), (m, h - m - arm, m, h - m),
+                (w - m - arm, h - m, w - m, h - m), (w - m, h - m - arm, w - m, h - m),
+                # Side telemetry ticks
+                (14, h * 0.35, 24, h * 0.35), (14, h * 0.50, 28, h * 0.50), (14, h * 0.65, 24, h * 0.65),
+                (w - 24, h * 0.35, w - 14, h * 0.35), (w - 28, h * 0.50, w - 14, h * 0.50), (w - 24, h * 0.65, w - 14, h * 0.65),
+            ]
+            for ax, ay, bx, by in segs:
+                _draw_thick_seg(fbuf, w, h, ax, ay, bx, by, 3.2, (8, 12, 18), 0.7)
+                _draw_thick_seg(fbuf, w, h, ax, ay, bx, by, 1.8, col, 0.88 * pulse)
+            # Top health/shield bar outline + moving energy bar
+            bar_w = int(60 + 50 * (0.5 + 0.5 * math.sin(cyc)))
+            _draw_thick_seg(fbuf, w, h, 36, 40, 156, 40, 5.0, (12, 16, 24), 0.72)
+            _draw_thick_seg(fbuf, w, h, 38, 40, 38 + bar_w, 40, 3.0, col, 0.94)
+            # Sweeping target reticle ticks around center
+            ang = cyc
+            for k in range(4):
+                a = ang + k * (math.pi * 0.5)
+                r0, r1 = 36.0, 52.0
+                _draw_thick_seg(fbuf, w, h, w * 0.5 + math.cos(a) * r0, h * 0.5 + math.sin(a) * r0, w * 0.5 + math.cos(a) * r1, h * 0.5 + math.sin(a) * r1, 1.6, col, 0.65)
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), w, h, w, h, n_frames, cols, ffmpeg_bin)
+        return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "game_low_health":
+        gw, gh, dw, dh = 135, 240, 360, 640
+        n_frames = int(params.get("frames", 20))
+        cols = int(params.get("cols", 5))
+        fps = float(params.get("fps", 14.0))
+        col = tuple(int(c) for c in params.get("color", [236, 18, 32]))
+        us = [(x + 0.5) / gw * 2.0 - 1.0 for x in range(gw)]
+        vs = [(y + 0.5) / gh * 2.0 - 1.0 for y in range(gh)]
+        frames = bytearray()
+        for f in range(n_frames):
+            cyc = 2.0 * math.pi * f / n_frames
+            # Double-beat lub-dub pulse
+            hb = max(0.0, math.sin(cyc)) ** 2 * 0.65 + max(0.0, math.sin(cyc - 0.8)) ** 4 * 0.35
+            strength = 0.45 + 0.45 * hb
+            fbuf = bytearray(gw * gh * 4)
+            idx = 0
+            for ny in vs:
+                for nx in us:
+                    ang = math.atan2(ny, nx)
+                    ripple = 0.06 * math.sin(ang * 14.0 + cyc) + 0.04 * math.cos(ang * 23.0 - cyc)
+                    r = math.hypot(nx * 0.94, ny * 0.86) + ripple
+                    t = max(0.0, (r - 0.48) / 0.72)
+                    a = min(0.92, (min(1.2, t) ** 1.75) * strength)
+                    fbuf[idx], fbuf[idx + 1], fbuf[idx + 2], fbuf[idx + 3] = col[0], col[1], col[2], int(a * 255.0)
+                    idx += 4
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), gw, gh, dw, dh, n_frames, cols, ffmpeg_bin)
+        return png, dw, dh, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "game_victory_rays":
+        gw, gh, dw, dh = 135, 240, 360, 640
+        n_frames = int(params.get("frames", 24))
+        cols = int(params.get("cols", 6))
+        fps = float(params.get("fps", 14.0))
+        vpal = {"gold": (255, 214, 72), "cyan": (64, 236, 255), "rainbow": None, "crimson": (255, 68, 96)}
+        mode = params.get("palette", "gold")
+        base_col = vpal.get(mode, vpal["gold"])
+        cy_frac = float(params.get("cy", 0.36))
+        n_beams = 12
+        rb_cols = [(255, 76, 108), (255, 198, 56), (76, 242, 138), (56, 224, 255), (178, 92, 255), (255, 92, 204)]
+        frames = bytearray()
+        for f in range(n_frames):
+            rot = (2.0 * math.pi / n_beams) * (f / n_frames)
+            fbuf = bytearray(gw * gh * 4)
+            idx = 0
+            for y in range(gh):
+                dy = (y / gh) - cy_frac
+                for x in range(gw):
+                    dx = (x / gw) - 0.5
+                    dist = math.hypot(dx * 0.9, dy * 1.4)
+                    ang = math.atan2(dy, dx) + rot
+                    beam = max(0.0, math.sin(ang * n_beams)) ** 2.4
+                    halo = math.exp(-(dist * dist) / 0.16) * 0.55
+                    radial_fade = min(1.0, max(0.0, 1.0 - dist * 0.45)) * min(1.0, dist * 4.5)
+                    a = min(0.76, (beam * radial_fade * 0.62 + halo * 0.48))
+                    if mode == "rainbow":
+                        rr, gg, bb = rb_cols[int(math.floor(ang * n_beams / (2.0 * math.pi))) % 6]
+                    else:
+                        rr, gg, bb = base_col
+                    fbuf[idx], fbuf[idx + 1], fbuf[idx + 2], fbuf[idx + 3] = rr, gg, bb, int(a * 255.0)
+                    idx += 4
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), gw, gh, dw, dh, n_frames, cols, ffmpeg_bin)
+        return png, dw, dh, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "frame_themed":
+        gw, gh, dw, dh = 540, 960, 1080, 1920
+        style = params.get("style", "minimal")
+        col = tuple(int(c) for c in params.get("color", [246, 248, 252]))
+        buf = bytearray(gw * gh * 4)
+
+        if style == "phone":
+            hw, hh = gw * 0.5 - 16.0, gh * 0.5 - 18.0
+            for y in range(gh):
+                py = y + 0.5
+                row = y * gw * 4
+                for x in range(gw):
+                    px = x + 0.5
+                    d_out = _dist_round_rect(px, py, gw * 0.5, gh * 0.5, hw + 10.0, hh + 10.0, 48.0)
+                    d_in = _dist_round_rect(px, py, gw * 0.5, gh * 0.5, hw - 10.0, hh - 10.0, 38.0)
+                    if d_in < -1.0 and py > 72.0 and py < gh - 40.0:
+                        continue
+                    if d_in >= -1.0:
+                        # Metallic bezel rim
+                        edge_hi = 1.0 - min(1.0, abs(d_out + 2.0) / 3.0)
+                        c = (120, 130, 148) if edge_hi > 0.3 else (18, 20, 26)
+                        cov = max(0.0, min(1.0, 1.0 - d_out / 1.5)) if d_out > -1.0 else max(0.0, min(1.0, (d_in + 1.0) / 1.8))
+                        _blend_px(buf, row + x * 4, c[0], c[1], c[2], cov * 0.96)
+                    # Top speaker/camera pill cutout + speaker slit
+                    d_pill = _dist_round_rect(px, py, gw * 0.5, 48.0, 56.0, 13.0, 13.0)
+                    if d_pill <= 1.0:
+                        cov = max(0.0, min(1.0, 0.5 - d_pill / 1.2))
+                        _blend_px(buf, row + x * 4, 14, 16, 22, cov * 0.96)
+                    # Bottom home bar
+                    d_home = _dist_round_rect(px, py, gw * 0.5, gh - 24.0, 82.0, 3.0, 3.0)
+                    if d_home <= 1.0:
+                        cov = max(0.0, min(1.0, 0.5 - d_home / 1.2))
+                        _blend_px(buf, row + x * 4, 240, 244, 250, cov * 0.85)
+            return _encode_via_ffmpeg(bytes(buf), gw, gh, dw, dh, 1, 1, ffmpeg_bin), dw, dh, None
+
+        if style == "polaroid":
+            pad_x, pad_top, pad_bot = 36, 44, 178
+            paper = tuple(int(c) for c in params.get("paper", [246, 243, 236]))
+            for y in range(gh):
+                row = y * gw * 4
+                for x in range(gw):
+                    if pad_x <= x < gw - pad_x and pad_top <= y < gh - pad_bot:
+                        # Thin inner drop-shadow edge inside aperture
+                        if x < pad_x + 4 or x >= gw - pad_x - 4 or y < pad_top + 4 or y >= gh - pad_bot - 4:
+                            _blend_px(buf, row + x * 4, 28, 24, 20, 0.28)
+                        continue
+                    buf[row + x * 4 : row + x * 4 + 4] = bytes([paper[0], paper[1], paper[2], 248])
+            return _encode_via_ffmpeg(bytes(buf), gw, gh, dw, dh, 1, 1, ffmpeg_bin), dw, dh, None
+
+        if style == "torn_paper":
+            paper = tuple(int(c) for c in params.get("paper", [246, 242, 232]))
+            top_e = [34.0 + 12.0 * math.sin(x * 0.09) + 6.0 * math.cos(x * 0.23) + 3.0 * math.sin(x * 0.57) for x in range(gw)]
+            bot_e = [gh - 34.0 + 12.0 * math.cos(x * 0.08 + 1.0) + 6.0 * math.sin(x * 0.27) for x in range(gw)]
+            left_e = [28.0 + 10.0 * math.sin(y * 0.08) + 5.0 * math.cos(y * 0.25) for y in range(gh)]
+            right_e = [gw - 28.0 + 10.0 * math.cos(y * 0.09 + 0.7) + 5.0 * math.sin(y * 0.29) for y in range(gh)]
+            for y in range(gh):
+                row = y * gw * 4
+                lx, rx = left_e[y], right_e[y]
+                for x in range(gw):
+                    d = min(x - lx, rx - x, y - top_e[x], bot_e[x] - y)
+                    if d < 0.0:
+                        _blend_px(buf, row + x * 4, paper[0], paper[1], paper[2], 0.96)
+                    elif d < 5.0:
+                        # Deckled paper shadow edge
+                        _blend_px(buf, row + x * 4, 34, 28, 22, (1.0 - d / 5.0) * 0.42)
+            return _encode_via_ffmpeg(bytes(buf), gw, gh, dw, dh, 1, 1, ffmpeg_bin), dw, dh, None
+
+        if style == "comic":
+            # Bold comic panel outer black border + crisp inner keyline + corner halftone dots
+            bw = 26
+            for y in range(gh):
+                row = y * gw * 4
+                in_y = bw + 6 <= y < gh - bw - 6
+                for x in range(gw):
+                    in_x = bw + 6 <= x < gw - bw - 6
+                    if not (in_x and in_y):
+                        is_key = (bw - 4 <= x < bw and bw - 4 <= y < gh - bw + 4) or (gw - bw <= x < gw - bw + 4 and bw - 4 <= y < gh - bw + 4) or (bw - 4 <= y < bw and bw - 4 <= x < gw - bw + 4) or (gh - bw <= y < gh - bw + 4 and bw - 4 <= x < gw - bw + 4)
+                        buf[row + x * 4 : row + x * 4 + 4] = bytes([col[0], col[1], col[2], 250]) if is_key else b"\x0e\x10\x16\xf6"
+            # Subtle comic halftone dots in corners
+            for gy in range(bw + 14, bw + 96, 16):
+                for gx in range(bw + 14, bw + 96, 16):
+                    rad = max(1.0, 5.5 - ((gx - bw) + (gy - bw)) * 0.038)
+                    _draw_soft_disc(buf, gw, gh, gx, gy, rad, (14, 16, 22), 0.72, power=0.4)
+                    _draw_soft_disc(buf, gw, gh, gw - gx, gh - gy, rad, (14, 16, 22), 0.72, power=0.4)
+            return _encode_via_ffmpeg(bytes(buf), gw, gh, dw, dh, 1, 1, ffmpeg_bin), dw, dh, None
+
+        # Default "minimal": sleek ultra-clean thin perimeter border with subtle corner bevels
+        th = float(params.get("thickness", 6.0))
+        hw, hh = gw * 0.5 - 24.0, gh * 0.5 - 28.0
+        for y in range(gh):
+            py = y + 0.5
+            row = y * gw * 4
+            for x in range(gw):
+                px = x + 0.5
+                d = abs(_dist_round_rect(px, py, gw * 0.5, gh * 0.5, hw, hh, 24.0))
+                if d < th + 1.5:
+                    cov = max(0.0, min(1.0, 1.0 - max(0.0, d - th * 0.45) / (th * 0.55 + 1.0)))
+                    _blend_px(buf, row + x * 4, col[0], col[1], col[2], cov * 0.92)
+        return _encode_via_ffmpeg(bytes(buf), gw, gh, dw, dh, 1, 1, ffmpeg_bin), dw, dh, None
+
+    if generator == "lightning_arc":
+        w, h = 360, 640
+        n_frames = int(params.get("frames", 20))
+        cols = int(params.get("cols", 5))
+        fps = float(params.get("fps", 16.0))
+        lpal = {"electric": (128, 232, 255), "violet": (210, 138, 255), "gold": (255, 224, 96)}
+        col = lpal.get(params.get("palette", "electric"), lpal["electric"])
+        frames = bytearray()
+        for f in range(n_frames):
+            cyc = 2.0 * math.pi * f / n_frames
+            # Active bolt flashes periodically around 0.25 and 0.72 of loop
+            flash_pow = max(0.0, math.sin(2.0 * cyc - 0.6)) ** 1.8
+            fbuf = bytearray(w * h * 4)
+            n_bolts = 2 if flash_pow > 0.35 else 1
+            for b_i in range(n_bolts):
+                alpha = min(0.95, 0.28 + 0.70 * flash_pow)
+                left_side = (b_i % 2) == 0
+                x_cur = rng.uniform(14, 72) if left_side else rng.uniform(w - 72, w - 14)
+                y_cur = rng.uniform(18, 95)
+                steps = 11
+                for s in range(steps):
+                    nx = max(8.0, min(w - 8.0, x_cur + rng.uniform(-34, 42) * (1 if left_side else -1) + rng.uniform(-16, 16)))
+                    ny = min(h - 16.0, y_cur + (h * 0.75) / steps + rng.uniform(-10, 18))
+                    _draw_thick_seg(fbuf, w, h, x_cur, y_cur, nx, ny, 7.0, col, 0.36 * alpha)
+                    _draw_thick_seg(fbuf, w, h, x_cur, y_cur, nx, ny, 2.2, (248, 252, 255), 0.96 * alpha)
+                    if rng.random() < 0.45:
+                        bx = max(8.0, min(w - 8.0, nx + rng.uniform(18, 52) * (1 if left_side else -1)))
+                        by = min(h - 16.0, ny + rng.uniform(18, 56))
+                        _draw_thick_seg(fbuf, w, h, nx, ny, bx, by, 4.0, col, 0.26 * alpha)
+                        _draw_thick_seg(fbuf, w, h, nx, ny, bx, by, 1.3, (245, 250, 255), 0.85 * alpha)
+                    x_cur, y_cur = nx, ny
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), w, h, w, h, n_frames, cols, ffmpeg_bin)
+        return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "shockwave_ring":
+        gw, gh, dw, dh = 180, 320, 360, 640
+        n_frames = int(params.get("frames", 20))
+        cols = int(params.get("cols", 5))
+        fps = float(params.get("fps", 16.0))
+        spal = {"cyan": (64, 238, 255), "magenta": (255, 68, 212), "gold": (255, 214, 72)}
+        col = spal.get(params.get("palette", "cyan"), spal["cyan"])
+        cx, cy = gw * 0.5, gh * 0.5
+        frames = bytearray()
+        for f in range(n_frames):
+            fbuf = bytearray(gw * gh * 4)
+            t1 = f / n_frames
+            t2 = ((f + n_frames // 2) % n_frames) / n_frames
+            for t in (t1, t2):
+                rad = 12.0 + t * max(gw, gh) * 0.56
+                ring_w = 10.0 + t * 14.0
+                fade = math.sin(math.pi * t) ** 0.75
+                ir_lo, ir_hi = max(0.0, rad - ring_w), rad + ring_w
+                for y in range(gh):
+                    dy = y + 0.5 - cy
+                    row = y * gw * 4
+                    for x in range(gw):
+                        d = math.hypot(x + 0.5 - cx, dy)
+                        if ir_lo <= d <= ir_hi:
+                            g_ring = math.exp(-(((d - rad) / (ring_w * 0.36)) ** 2))
+                            a = g_ring * fade * 0.88
+                            if g_ring > 0.72:
+                                _blend_px(fbuf, row + x * 4, 250, 254, 255, a)
+                            else:
+                                _blend_px(fbuf, row + x * 4, col[0], col[1], col[2], a * 0.85)
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), gw, gh, dw, dh, n_frames, cols, ffmpeg_bin)
+        return png, dw, dh, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "glitch_blocks":
+        w, h = 360, 640
+        n_frames = int(params.get("frames", 16))
+        cols = int(params.get("cols", 4))
+        fps = float(params.get("fps", 14.0))
+        bpal = {
+            "cyber": [(0, 245, 255), (255, 44, 186), (146, 68, 255), (16, 18, 26), (242, 248, 255)],
+            "matrix": [(38, 255, 118), (12, 168, 72), (16, 26, 20), (220, 255, 232)],
+        }
+        gcols = bpal.get(params.get("palette", "cyber"), bpal["cyber"])
+        frames = bytearray()
+        for f in range(n_frames):
+            cyc = 2.0 * math.pi * f / n_frames
+            burst = 0.25 + 0.75 * max(0.0, math.sin(2.0 * cyc)) ** 2
+            fbuf = bytearray(w * h * 4)
+            n_blk = int(round(8 + 22 * burst))
+            for _ in range(n_blk):
+                bw = rng.choice([16, 24, 36, 48, 64])
+                bh = rng.choice([8, 12, 16, 24, 36])
+                x0 = rng.randrange(0, w - bw)
+                y0 = rng.randrange(0, h - bh)
+                col = rng.choice(gcols)
+                a = int((0.42 + 0.46 * burst) * 255.0)
+                seg = bytes([col[0], col[1], col[2], a]) * bw
+                for yy in range(y0, y0 + bh):
+                    idx = (yy * w + x0) * 4
+                    fbuf[idx : idx + bw * 4] = seg
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), w, h, w, h, n_frames, cols, ffmpeg_bin)
+        return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "energy_aura":
+        gw, gh, dw, dh = 135, 240, 360, 640
+        n_frames = int(params.get("frames", 20))
+        cols = int(params.get("cols", 5))
+        fps = float(params.get("fps", 14.0))
+        apal = {
+            "blue": ((196, 248, 255), (36, 178, 255)),
+            "gold": ((255, 248, 186), (255, 192, 24)),
+            "crimson": ((255, 212, 212), (242, 36, 62)),
+            "violet": ((240, 212, 255), (176, 52, 255)),
+        }
+        c_core, c_outer = apal.get(params.get("palette", "blue"), apal["blue"])
+        us = [x / (gw - 1) for x in range(gw)]
+        vs = [y / (gh - 1) for y in range(gh)]
+        frames = bytearray()
+        for f in range(n_frames):
+            cyc = 2.0 * math.pi * f / n_frames
+            fbuf = bytearray(gw * gh * 4)
+            idx = 0
+            for v in vs:
+                for u in us:
+                    edge_x = min(u, 1.0 - u)
+                    edge_y = min(v, 1.0 - v)
+                    edge_d = min(edge_x * 1.15, edge_y * 1.45)
+                    wisp = 0.65 + 0.35 * math.sin(v * 24.0 + cyc * 2.0 + math.sin(u * 14.0 - cyc))
+                    wisp2 = 0.70 + 0.30 * math.cos(u * 26.0 - v * 18.0 + cyc)
+                    reach = 0.16 * wisp * wisp2 + 0.04
+                    if edge_d >= reach:
+                        fbuf[idx + 3] = 0
+                        idx += 4
+                        continue
+                    t = (1.0 - edge_d / reach) ** 1.35
+                    r = int(c_outer[0] + (c_core[0] - c_outer[0]) * (t ** 1.8))
+                    g = int(c_outer[1] + (c_core[1] - c_outer[1]) * (t ** 1.8))
+                    b = int(c_outer[2] + (c_core[2] - c_outer[2]) * (t ** 1.8))
+                    fbuf[idx], fbuf[idx + 1], fbuf[idx + 2], fbuf[idx + 3] = r, g, b, int(min(0.92, t * 0.92) * 255.0)
+                    idx += 4
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), gw, gh, dw, dh, n_frames, cols, ffmpeg_bin)
+        return png, dw, dh, {"frames": n_frames, "cols": cols, "fps": fps}
+
+    if generator == "end_screen":
+        # Clean, geometric brand-free end-screen callouts (heart, bell, follow +, share arrow, next arrow, live pulse, progress ring)
+        w, h = 360, 640
+        n_frames = int(params.get("frames", 20))
+        cols = int(params.get("cols", 5))
+        fps = float(params.get("fps", 12.0))
+        style = params.get("style", "like")
+        accent = tuple(int(c) for c in params.get("color", [255, 58, 92]))
+        cy_pos = int(params.get("cy", int(h * 0.78)))
+        cx_pos = int(params.get("cx", int(w * 0.50)))
+        frames = bytearray()
+        for f in range(n_frames):
+            cyc = 2.0 * math.pi * f / n_frames
+            pulse = 1.0 + 0.10 * math.sin(cyc)
+            glow_a = 0.45 + 0.45 * (0.5 + 0.5 * math.sin(cyc))
+            fbuf = bytearray(w * h * 4)
+            # Soft dark pill card backdrop
+            pw_h = 108.0 * (1.0 + 0.03 * math.sin(cyc))
+            ph_h = 34.0 * (1.0 + 0.03 * math.sin(cyc))
+            y0, y1 = max(0, cy_pos - 64), min(h, cy_pos + 64)
+            x0, x1 = max(0, cx_pos - 136), min(w, cx_pos + 136)
+            for y in range(y0, y1):
+                row = y * w * 4
+                for x in range(x0, x1):
+                    d_pill = _dist_round_rect(x + 0.5, y + 0.5, float(cx_pos), float(cy_pos), pw_h, ph_h, ph_h)
+                    if d_pill <= 1.2:
+                        cov = max(0.0, min(1.0, 0.5 - d_pill / 1.2))
+                        _blend_px(buf=fbuf, idx=row + x * 4, r=18, g=20, b=28, a=cov * 0.86)
+                    elif d_pill <= 7.0:
+                        _blend_px(buf=fbuf, idx=row + x * 4, r=accent[0], g=accent[1], b=accent[2], a=max(0.0, 1.0 - d_pill / 7.0) * 0.45 * glow_a)
+                    if abs(d_pill + 2.5) <= 1.4:
+                        _blend_px(buf=fbuf, idx=row + x * 4, r=accent[0], g=accent[1], b=accent[2], a=0.92)
+            # Iconic left glyph + right clean geometric progress/chevrons (zero logos, zero text dependency)
+            gx, gy = cx_pos - 56.0, float(cy_pos)
+            if style == "like":
+                # Pure implicit heart icon on left + expanding sparkle rings
+                for y in range(max(0, cy_pos - 28), min(h, cy_pos + 28)):
+                    row = y * w * 4
+                    for x in range(max(0, int(gx) - 28), min(w, int(gx) + 28)):
+                        hx = (x + 0.5 - gx) / (15.0 * pulse)
+                        hy = -(y + 0.5 - gy) / (15.0 * pulse) - 0.12
+                        t_v = hx * hx + hy * hy - 1.0
+                        if (t_v * t_v * t_v - (hx * hx) * (hy * hy * hy)) <= 0.0:
+                            _blend_px(buf=fbuf, idx=row + x * 4, r=accent[0], g=accent[1], b=accent[2], a=0.98)
+            elif style == "subscribe":
+                # Bell / alert icon: dome + bottom rim + clapper
+                _draw_soft_disc(fbuf, w, h, gx, gy - 4.0, 13.0 * pulse, accent, 0.96, power=0.35)
+                _draw_thick_seg(fbuf, w, h, gx - 14.0 * pulse, gy + 9.0, gx + 14.0 * pulse, gy + 9.0, 3.2, accent, 0.98)
+                _draw_soft_disc(fbuf, w, h, gx, gy + 15.0, 4.5, (255, 255, 255), 0.95, power=0.3)
+            elif style == "follow":
+                # Stylized person + '+' icon
+                _draw_soft_disc(fbuf, w, h, gx - 4.0, gy - 8.0, 8.0 * pulse, accent, 0.98, power=0.3)
+                _draw_soft_disc(fbuf, w, h, gx - 4.0, gy + 11.0, 13.0 * pulse, accent, 0.95, power=0.3)
+                _draw_thick_seg(fbuf, w, h, gx + 14.0, gy - 5.0, gx + 24.0, gy - 5.0, 2.2, (255, 255, 255), 0.96)
+                _draw_thick_seg(fbuf, w, h, gx + 19.0, gy - 10.0, gx + 19.0, gy, 2.2, (255, 255, 255), 0.96)
+            elif style == "share":
+                # Curved forward share arrow
+                _draw_thick_seg(fbuf, w, h, gx - 14.0, gy + 10.0, gx - 2.0, gy - 6.0, 2.8, accent, 0.96)
+                _draw_thick_seg(fbuf, w, h, gx - 2.0, gy - 6.0, gx + 16.0, gy - 6.0, 2.8, accent, 0.96)
+                _draw_thick_seg(fbuf, w, h, gx + 8.0, gy - 14.0, gx + 18.0, gy - 6.0, 2.6, (255, 255, 255), 0.98)
+                _draw_thick_seg(fbuf, w, h, gx + 8.0, gy + 2.0, gx + 18.0, gy - 6.0, 2.6, (255, 255, 255), 0.98)
+            else:
+                # Upward / next swipe chevron cluster
+                _draw_thick_seg(fbuf, w, h, gx - 14.0, gy + 6.0, gx, gy - 8.0, 3.0, accent, 0.98)
+                _draw_thick_seg(fbuf, w, h, gx, gy - 8.0, gx + 14.0, gy + 6.0, 3.0, accent, 0.98)
+            # Animated chevron waveform / progress bars on right half of CTA pill
+            for k in range(4):
+                bx = cx_pos - 16.0 + k * 24.0
+                active = 0.45 + 0.55 * max(0.0, math.sin(cyc - k * 0.9))
+                _draw_thick_seg(fbuf, w, h, bx, cy_pos - 9.0, bx + 9.0, float(cy_pos), 2.5, (245, 248, 255), active)
+                _draw_thick_seg(fbuf, w, h, bx + 9.0, float(cy_pos), bx, cy_pos + 9.0, 2.5, (245, 248, 255), active)
+            frames.extend(fbuf)
+        png = _encode_via_ffmpeg(bytes(frames), w, h, w, h, n_frames, cols, ffmpeg_bin)
+        return png, w, h, {"frames": n_frames, "cols": cols, "fps": fps}
 
     raise BuildError(f"unknown overlay generator: {generator!r}")
 
@@ -2272,18 +4172,41 @@ def _smoothstep(edge0: float, edge1: float, x: float) -> float:
 
 
 def generate_cube_lut(title: str, params: dict[str, Any]) -> bytes:
-    """Generate a gentle, usable 33-point Adobe .cube 3D LUT."""
+    """Generate a smooth, non-clipping 33-point Adobe .cube 3D LUT."""
     size = 33
-    contrast = float(params.get("contrast", 0.0))      # -0.3 .. +0.3
-    sat = float(params.get("saturation", 1.0))         # 0.0 .. 1.3
-    lift = float(params.get("lift", 0.0))              # 0.0 .. 0.08
-    gain = float(params.get("gain", 1.0))              # 0.9 .. 1.08
-    gamma = float(params.get("gamma", 1.0))            # 0.85 .. 1.15
-    warmth = float(params.get("warmth", 0.0))          # -0.15 .. +0.15
+    contrast = float(params.get("contrast", 0.0))
+    sat = float(params.get("saturation", 1.0))
+    lift = float(params.get("lift", 0.0))
+    gain = float(params.get("gain", 1.0))
+    gamma = float(params.get("gamma", 1.0))
+    warmth = float(params.get("warmth", 0.0))
     sh_tint = params.get("shadow_tint", [0.0, 0.0, 0.0])
     hi_tint = params.get("highlight_tint", [0.0, 0.0, 0.0])
     mid_tint = params.get("mid_tint", [0.0, 0.0, 0.0])
     bw = bool(params.get("bw", False))
+    toe = float(params.get("toe", 0.0))
+    shoulder = float(params.get("shoulder", 0.0))
+    vibrance = float(params.get("vibrance", 0.0))
+    skin_protect = float(params.get("skin_protect", 0.0))
+    hue_rot = float(params.get("hue_rot", 0.0))
+    ch_gain = params.get("channel_gain", [1.0, 1.0, 1.0])
+    mono_w = params.get("mono_weights", [0.26, 0.64, 0.10])
+    mono_tint = params.get("mono_tint")
+
+    has_ch_gain = ch_gain != [1.0, 1.0, 1.0]
+    has_hue = abs(hue_rot) > 1e-4
+    if has_hue:
+        h_rad = math.radians(hue_rot)
+        h_cos = math.cos(h_rad)
+        h_sin = math.sin(h_rad)
+        inv_s3 = 1.0 / math.sqrt(3.0)
+    sh0, sh1, sh2 = float(sh_tint[0]), float(sh_tint[1]), float(sh_tint[2])
+    md0, md1, md2 = float(mid_tint[0]), float(mid_tint[1]), float(mid_tint[2])
+    hi0, hi1, hi2 = float(hi_tint[0]), float(hi_tint[1]), float(hi_tint[2])
+    cg0, cg1, cg2 = float(ch_gain[0]), float(ch_gain[1]), float(ch_gain[2])
+    mw0, mw1, mw2 = float(mono_w[0]), float(mono_w[1]), float(mono_w[2])
+    clamp01 = _clamp01
+    smoothstep = _smoothstep
 
     lines = [
         f'TITLE "{title}"',
@@ -2292,56 +4215,92 @@ def generate_cube_lut(title: str, params: dict[str, Any]) -> bytes:
         "DOMAIN_MAX 1.0 1.0 1.0",
     ]
     denom = float(size - 1)
-    for bi in range(size):
-        b0 = bi / denom
-        for gi in range(size):
-            g0 = gi / denom
-            for ri in range(size):
-                r0 = ri / denom
+    coords = [i / denom for i in range(size)]
+    g_pow = gamma != 1.0
+    for b0 in coords:
+        for g0 in coords:
+            for r0 in coords:
                 r, g, b = r0, g0, b0
 
-                # Gentle gamma & S-curve contrast
-                r = r ** gamma
-                g = g ** gamma
-                b = b ** gamma
+                if g_pow:
+                    r = r ** gamma
+                    g = g ** gamma
+                    b = b ** gamma
+                if has_ch_gain:
+                    r *= cg0
+                    g *= cg1
+                    b *= cg2
+                if shoulder > 0.0:
+                    sp = 1.0 + shoulder
+                    r = r * sp / (1.0 + shoulder * r)
+                    g = g * sp / (1.0 + shoulder * g)
+                    b = b * sp / (1.0 + shoulder * b)
+                if toe != 0.0:
+                    r += toe * r * (1.0 - r) * (1.0 - r)
+                    g += toe * g * (1.0 - g) * (1.0 - g)
+                    b += toe * b * (1.0 - b) * (1.0 - b)
                 if contrast != 0.0:
-                    r = r + contrast * (r * (1.0 - r) * (2.0 * r - 1.0) * 1.8)
-                    g = g + contrast * (g * (1.0 - g) * (2.0 * g - 1.0) * 1.8)
-                    b = b + contrast * (b * (1.0 - b) * (2.0 * b - 1.0) * 1.8)
+                    r += contrast * (r * (1.0 - r) * (2.0 * r - 1.0) * 1.8)
+                    g += contrast * (g * (1.0 - g) * (2.0 * g - 1.0) * 1.8)
+                    b += contrast * (b * (1.0 - b) * (2.0 * b - 1.0) * 1.8)
 
-                # Luminance
                 luma = 0.2126 * r + 0.7152 * g + 0.0722 * b
 
                 if bw:
-                    # Subtle monochrome weights
-                    mono = 0.26 * r + 0.64 * g + 0.10 * b
-                    r = g = b = mono
+                    mono = mw0 * r + mw1 * g + mw2 * b
+                    if mono_tint is not None:
+                        r = mono * (1.0 + float(mono_tint[0]) * (1.0 - mono * 0.5))
+                        g = mono * (1.0 + float(mono_tint[1]) * (1.0 - mono * 0.5))
+                        b = mono * (1.0 + float(mono_tint[2]) * (1.0 - mono * 0.5))
+                    else:
+                        r = g = b = mono
                 else:
-                    # Saturation
-                    r = luma + (r - luma) * sat
-                    g = luma + (g - luma) * sat
-                    b = luma + (b - luma) * sat
+                    skin_w = 0.0
+                    if skin_protect > 0.0 and r > g > b:
+                        dom = r - b
+                        if 0.04 < dom < 0.68:
+                            hp = (g - b) / dom
+                            if 0.12 < hp < 0.82:
+                                skin_w = skin_protect * math.sin(math.pi * (hp - 0.12) / 0.70) * min(1.0, dom / 0.15)
+                    sat_eff = sat
+                    if vibrance != 0.0:
+                        chroma = max(r, g, b) - min(r, g, b)
+                        sat_eff += vibrance * max(0.0, 1.0 - chroma * 1.2) * (1.0 - 0.65 * skin_w)
+                    if skin_w > 0.0:
+                        sat_eff = sat_eff * (1.0 - skin_w) + min(sat_eff, 1.08) * skin_w
+                    r = luma + (r - luma) * sat_eff
+                    g = luma + (g - luma) * sat_eff
+                    b = luma + (b - luma) * sat_eff
+                    if has_hue and skin_w < 0.99:
+                        hs = h_sin * (1.0 - skin_w)
+                        hc = h_cos * (1.0 - skin_w) + skin_w
+                        avg = (r + g + b) / 3.0
+                        dr, dg, db = r - avg, g - avg, b - avg
+                        kxr = (db - dg) * inv_s3
+                        kxg = (dr - db) * inv_s3
+                        kxb = (dg - dr) * inv_s3
+                        r = avg + dr * hc + kxr * hs
+                        g = avg + dg * hc + kxg * hs
+                        b = avg + db * hc + kxb * hs
 
-                # White balance warmth
                 if warmth != 0.0:
                     w_mask = 1.0 - (2.0 * luma - 1.0) ** 2 * 0.4
                     r += warmth * w_mask
                     b -= warmth * w_mask
 
-                # 3-way split toning (shadows, midtones, highlights)
-                sh_w = (1.0 - _smoothstep(0.0, 0.55, luma)) * _smoothstep(0.0, 0.12, luma + 0.04)
-                hi_w = _smoothstep(0.45, 0.95, luma) * (1.0 - _smoothstep(0.92, 1.0, luma) * 0.65)
+                sh_w = (1.0 - smoothstep(0.0, 0.55, luma)) * smoothstep(0.0, 0.12, luma + 0.04)
+                hi_w = smoothstep(0.45, 0.95, luma) * (1.0 - smoothstep(0.92, 1.0, luma) * 0.65)
                 md_w = max(0.0, 1.0 - sh_w - hi_w)
-                r += sh_tint[0] * sh_w + mid_tint[0] * md_w + hi_tint[0] * hi_w
-                g += sh_tint[1] * sh_w + mid_tint[1] * md_w + hi_tint[1] * hi_w
-                b += sh_tint[2] * sh_w + mid_tint[2] * md_w + hi_tint[2] * hi_w
+                r += sh0 * sh_w + md0 * md_w + hi0 * hi_w
+                g += sh1 * sh_w + md1 * md_w + hi1 * hi_w
+                b += sh2 * sh_w + md2 * md_w + hi2 * hi_w
 
-                # Lift & gain
-                r = lift + r * (gain - lift)
-                g = lift + g * (gain - lift)
-                b = lift + b * (gain - lift)
+                span = gain - lift
+                r = lift + r * span
+                g = lift + g * span
+                b = lift + b * span
 
-                lines.append(f"{_clamp01(r):.6f} {_clamp01(g):.6f} {_clamp01(b):.6f}")
+                lines.append(f"{clamp01(r):.6f} {clamp01(g):.6f} {clamp01(b):.6f}")
 
     return ("\n".join(lines) + "\n").encode("ascii")
 
@@ -2400,15 +4359,67 @@ def build_asset(
     if lic_id not in ALLOWED_LICENCES:
         raise BuildError(f"{path}: disallowed licence {lic_id!r}")
 
+    group = asset.get("group")
+    if not isinstance(group, str) or group not in CANONICAL_GROUPS.get(kind, frozenset()):
+        raise BuildError(f"{path}: invalid or missing canonical group {group!r} for kind {kind!r}")
+    raw_tags = list(asset.get("tags", []))
+    if not raw_tags or raw_tags[0] != group:
+        raise BuildError(f"{path}: tags[0] must match group {group!r}, got {raw_tags!r}")
+
     src_type = asset["source_type"]
     lic_text = ""
+    st_w = st_h = 0
+    st_sprite: dict[str, Any] | None = None
+    ov_w = ov_h = 0
+    ov_sprite: dict[str, Any] | None = None
 
-    if src_type == "url":
+    if src_type in ("url", "url_audio"):
         url = asset["url"]
-        data = download_cached(url, asset["sha256"], cache_key_path(cache_dir, url), offline)
+        dl_sha = asset.get("source_sha256") or asset["sha256"]
+        raw_dl = download_cached(url, dl_sha, cache_key_path(cache_dir, url), offline)
         lic_url = asset["licence_url"]
         lic_bytes = download_cached(lic_url, asset["licence_sha256"], cache_key_path(cache_dir, lic_url), offline)
         lic_text = lic_bytes.decode("utf-8", errors="replace").strip()
+        if kind == "sound" and (src_type == "url_audio" or asset.get("source_sha256")):
+            data = audio_bytes_to_normalized_wav(raw_dl, ffmpeg_bin)
+            if sha256_bytes(data) != asset["sha256"]:
+                raise BuildError(f"{path}: normalized WAV SHA-256 mismatch (expected {asset['sha256']}, got {sha256_bytes(data)})")
+        else:
+            data = raw_dl
+        source_ref = url
+
+    elif src_type == "url_music_loop":
+        url = asset["url"]
+        raw_dl = download_cached(url, asset["source_sha256"], cache_key_path(cache_dir, url), offline)
+        lic_url = asset["licence_url"]
+        lic_bytes = download_cached(lic_url, asset["licence_sha256"], cache_key_path(cache_dir, lic_url), offline)
+        lic_text = lic_bytes.decode("utf-8", errors="replace").strip()
+        p_m = asset.get("params", {})
+        data = music_bytes_to_loop_m4a(
+            raw_dl,
+            float(p_m.get("start_s", 0.0)),
+            float(p_m.get("dur_s", 24.0)),
+            float(p_m.get("fade_s", 0.45)),
+            ffmpeg_bin,
+        )
+        if sha256_bytes(data) != asset["sha256"]:
+            raise BuildError(f"{path}: music loop M4A SHA-256 mismatch (expected {asset['sha256']}, got {sha256_bytes(data)})")
+        source_ref = url
+
+    elif src_type == "apng_sheet":
+        url = asset["url"]
+        raw_dl = download_cached(url, asset["source_sha256"], cache_key_path(cache_dir, url), offline)
+        lic_url = asset["licence_url"]
+        lic_bytes = download_cached(lic_url, asset["licence_sha256"], cache_key_path(cache_dir, lic_url), offline)
+        lic_text = lic_bytes.decode("utf-8", errors="replace").strip()
+        p_s = asset.get("params", {})
+        st_w = int(p_s.get("w", 192))
+        st_h = int(p_s.get("h", 192))
+        st_frames = int(p_s.get("frames", 20))
+        st_cols = int(p_s.get("cols", 5))
+        data, st_sprite = apng_to_sprite_sheet(raw_dl, st_w, st_h, st_frames, st_cols, ffmpeg_bin)
+        if sha256_bytes(data) != asset["sha256"]:
+            raise BuildError(f"{path}: apng sprite sheet SHA-256 mismatch (expected {asset['sha256']}, got {sha256_bytes(data)})")
         source_ref = url
 
     elif src_type == "zip_member":
@@ -2427,7 +4438,7 @@ def build_asset(
             raise BuildError(f"{path}: zip licence {lic_member} SHA-256 mismatch")
         lic_text = lic_raw.decode("utf-8", errors="replace").strip()
         if kind == "sound":
-            data = ogg_bytes_to_normalized_wav(raw, ffmpeg_bin)
+            data = audio_bytes_to_normalized_wav(raw, ffmpeg_bin)
             if sha256_bytes(data) != asset["sha256"]:
                 raise BuildError(f"{path}: normalized WAV SHA-256 mismatch (expected {asset['sha256']}, got {sha256_bytes(data)})")
         else:
@@ -2438,7 +4449,7 @@ def build_asset(
         gen = asset["generator"]
         params = asset.get("params", {})
         if kind == "sound":
-            data = synthesize_sound(gen, params)
+            data = compose_music_loop(params, ffmpeg_bin) if gen == "music_loop" else synthesize_sound(gen, params)
         elif kind == "sticker":
             data = render_shape_sticker(gen, params)
         elif kind == "overlay":
@@ -2463,7 +4474,7 @@ def build_asset(
         "path": path,
         "kind": kind,
         "title": asset["title"],
-        "tags": list(asset.get("tags", [])),
+        "tags": raw_tags,
         "licence": lic_id,
         "author": asset["author"],
         "source": source_ref,
@@ -2483,11 +4494,17 @@ def build_asset(
         entry["win_descent"] = fmeta["win_descent"]
         entry["scripts"] = detected
     elif kind == "sound":
-        entry["dur"] = wav_duration_ms(data)
+        entry["dur"] = media_duration_ms(data, ffmpeg_bin)
     elif kind == "sticker":
-        w, h = png_dimensions(data)
-        entry["w"] = w
-        entry["h"] = h
+        if st_sprite is not None:
+            entry["w"] = st_w
+            entry["h"] = st_h
+            entry["sprite"] = st_sprite
+            entry["dur"] = int(round(st_sprite["frames"] * 1000.0 / st_sprite["fps"]))
+        else:
+            w, h = png_dimensions(data)
+            entry["w"] = w
+            entry["h"] = h
     elif kind == "overlay":
         if len(data) > MAX_OVERLAY_BYTES:
             raise BuildError(f"{path}: overlay is {len(data)} bytes (limit <= {MAX_OVERLAY_BYTES})")
@@ -2668,42 +4685,57 @@ def render_pack_preview_webp(
                     x_cur += min(40, adv)
         return encode_webp_vp8l(bytes(buf), w, h)
 
-    if pack_id == "sounds":
+    if pack_id in ("sounds", "music"):
         buf = _new_canvas(w, h, (15, 20, 28), (22, 30, 44))
-        all_wavs = [m for m in assets_meta if m["kind"] == "sound"]
-        step = max(1, len(all_wavs) // 8)
-        wavs = [asset_blobs[m["path"]] for m in all_wavs[::step][:8]]
-        colors = ["0xffa424", "0x33d4ff", "0x72f1b8", "0xff5e7e"]
-        for i, wb in enumerate(wavs):
+        all_snds = [m for m in assets_meta if m["kind"] == "sound"]
+        step = max(1, len(all_snds) // 8)
+        snds = [asset_blobs[m["path"]] for m in all_snds[::step][:8]]
+        colors = ["0xffa424", "0x33d4ff", "0x72f1b8", "0xff5e7e"] if pack_id == "sounds" else ["0x72f1b8", "0xc084fc", "0x38bdf8", "0xfbbf24"]
+        for i, sb in enumerate(snds):
             cw, ch = 212, 54
             cmd = [
                 ffmpeg_bin, "-v", "error", "-i", "pipe:0",
                 "-filter_complex", f"showwavespic=s={cw}x{ch}:colors={colors[i % len(colors)]}:split_channels=0",
                 "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgba", "pipe:1",
             ]
-            wave_rgba = _run_ffmpeg(cmd, wb, "ffmpeg showwavespic")
+            wave_rgba = _run_ffmpeg(cmd, sb, "ffmpeg showwavespic")
             gx = 20 + (i % 2) * 228
             gy = 16 + (i // 2) * 62
             _draw_rect(buf, w, h, gx, gy, gx + cw, gy + ch, (24, 32, 46))
             _composite_rgba(buf, w, h, wave_rgba, cw, ch, gx, gy)
         return encode_webp_vp8l(bytes(buf), w, h)
 
-    if pack_id == "stickers":
+    if pack_id in ("stickers", "stickers-animated"):
         buf = _new_canvas(w, h, (20, 24, 34), (32, 38, 54))
         pngs = [m for m in assets_meta if m["kind"] == "sticker"]
         step = max(1, len(pngs) // 18)
         picks = pngs[::step][:18]
         for idx, m in enumerate(picks):
-            tile = _decode_first_frame_rgba(asset_blobs[m["path"]], 64, 64, ffmpeg_bin)
+            sp = m.get("sprite")
+            if sp:
+                cw_f, ch_f = m["w"], m["h"]
+                fidx = min(2, sp["frames"] - 1)
+                cx_f = (fidx % sp["cols"]) * cw_f
+                cy_f = (fidx // sp["cols"]) * ch_f
+                cmd = [
+                    ffmpeg_bin, "-v", "error", "-i", "pipe:0",
+                    "-vf", f"crop={cw_f}:{ch_f}:{cx_f}:{cy_f}:exact=1,scale=64:64:flags=area,format=rgba",
+                    "-frames:v", "1", "-f", "rawvideo", "pipe:1",
+                ]
+                tile = _run_ffmpeg(cmd, asset_blobs[m["path"]], "ffmpeg animated sticker preview")
+            else:
+                tile = _decode_first_frame_rgba(asset_blobs[m["path"]], 64, 64, ffmpeg_bin)
             gx = 24 + (idx % 6) * 74
             gy = 24 + (idx // 6) * 76
             _draw_rect(buf, w, h, gx - 4, gy - 4, gx + 68, gy + 68, (30, 36, 50))
             _composite_rgba(buf, w, h, tile, 64, 64, gx, gy)
         return encode_webp_vp8l(bytes(buf), w, h)
 
-    if pack_id == "overlays":
+    if pack_id in ("overlays", "overlays-2"):
         buf = _new_canvas(w, h, (22, 26, 38), (38, 44, 62))
-        ovs = [m for m in assets_meta if m["kind"] == "overlay"][:8]
+        all_ovs = [m for m in assets_meta if m["kind"] == "overlay"]
+        step = max(1, len(all_ovs) // 8)
+        ovs = all_ovs[::step][:8]
         for idx, m in enumerate(ovs):
             gx = 20 + (idx % 4) * 112
             gy = 16 + (idx // 4) * 122
@@ -2747,7 +4779,9 @@ def render_pack_preview_webp(
                 idx = (y * cw + x) * 4
                 base_tile[idx : idx + 4] = bytes([r, g, b, 255])
         base_png = encode_png_rgba(bytes(base_tile), cw, ch)
-        luts = [m for m in assets_meta if m["kind"] == "look"][:8]
+        all_luts = [m for m in assets_meta if m["kind"] == "look"]
+        step = max(1, len(all_luts) // 8)
+        luts = all_luts[::step][:8]
         with tempfile.TemporaryDirectory() as td:
             tmp_cube = pathlib.Path(td) / "preview.cube"
             for idx, m in enumerate(luts):
@@ -2862,6 +4896,8 @@ def build_all(sources_dir: pathlib.Path, cache_dir: pathlib.Path, out_dir: pathl
                 asset_blobs[p] = data
                 lic_texts[p] = lic_txt
 
+            if len(assets_meta) > MAX_ASSETS_PER_PACK:
+                raise BuildError(f"{pack_id} has {len(assets_meta)} assets, exceeds {MAX_ASSETS_PER_PACK}")
             total_bytes = sum(len(b) for b in asset_blobs.values())
             if total_bytes > MAX_PACK_BYTES:
                 raise BuildError(f"{pack_id} unpacked size {total_bytes} exceeds {MAX_PACK_BYTES}")
@@ -2875,12 +4911,16 @@ def build_all(sources_dir: pathlib.Path, cache_dir: pathlib.Path, out_dir: pathl
                 "assets": assets_meta,
             }
             pack_json_bytes = (json.dumps(pack_json_obj, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+            if len(pack_json_bytes) > MAX_INDEX_BYTES:
+                raise BuildError(f"{pack_id} pack.json index is {len(pack_json_bytes)} bytes, exceeds {MAX_INDEX_BYTES}")
             licenses_bytes = build_licenses_txt(pack_id, assets_meta, lic_texts)
 
             ferroreel_name = f"{pack_id}-{version}.ferroreel"
             ferroreel_path = out_dir / ferroreel_name
             ferroreel_bytes = write_deterministic_ferroreel(ferroreel_path, pack_json_bytes, licenses_bytes, asset_blobs)
 
+            if len(ferroreel_bytes) > MAX_ARCHIVE_BYTES:
+                raise BuildError(f"{pack_id} archive is {len(ferroreel_bytes)} bytes, exceeds {MAX_ARCHIVE_BYTES} split limit")
             if pack_id == "essentials" and len(ferroreel_bytes) >= MAX_ESSENTIALS_BYTES:
                 raise BuildError(f"essentials pack is {len(ferroreel_bytes)} bytes, must be < {MAX_ESSENTIALS_BYTES}")
 
@@ -2919,6 +4959,12 @@ def build_all(sources_dir: pathlib.Path, cache_dir: pathlib.Path, out_dir: pathl
 
     catalog = {"v": 1, "packs": catalog_packs}
     (out_dir / "catalog.json").write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Old versions go only now, so a build that fails halfway leaves the last good one whole.
+    for pack in catalog_packs:
+        stale_re = re.compile(rf"{re.escape(pack['id'])}-\d+\.\d+\.\d+\.ferroreel")
+        for old_fr in sorted(out_dir.glob("*.ferroreel")):
+            if old_fr.name != pack["file"] and stale_re.fullmatch(old_fr.name):
+                old_fr.unlink()
     return catalog
 
 

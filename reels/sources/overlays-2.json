@@ -1,0 +1,1053 @@
+{
+  "pack": "overlays-2",
+  "name": "Video Overlays Vol. 2",
+  "version": "1.0.0",
+  "about": "40 additional transparent borders, gaming HUDs, weather effects, energy ripples, and brand-free end screens.",
+  "assets": [
+    {
+      "path": "overlays/confetti_pastel.png",
+      "kind": "overlay",
+      "group": "particles",
+      "title": "Pastel Confetti Shower",
+      "tags": [
+        "particles",
+        "confetti",
+        "pastel",
+        "cute",
+        "transparent",
+        "overlay"
+      ],
+      "source_type": "generated",
+      "generator": "confetti",
+      "params": {
+        "w": 360,
+        "h": 640,
+        "palette": "pastel",
+        "frames": 20,
+        "cols": 5,
+        "fps": 12.0,
+        "seed": 102
+      },
+      "sha256": "79a0791465b8f7f80b64c369b464f5e8e8d2a399fc7193e48fcaa7709e483a35",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/confetti_neon.png",
+      "kind": "overlay",
+      "group": "particles",
+      "title": "Neon Confetti Burst",
+      "tags": [
+        "particles",
+        "confetti",
+        "neon",
+        "arcade",
+        "transparent",
+        "overlay"
+      ],
+      "source_type": "generated",
+      "generator": "confetti",
+      "params": {
+        "w": 360,
+        "h": 640,
+        "palette": "neon",
+        "frames": 20,
+        "cols": 5,
+        "fps": 14.0,
+        "seed": 103
+      },
+      "sha256": "9bbc10bb380f5dc936747b117f20a0b7eb2b7305c1c412d654aacb7d12243ead",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/embers_gold.png",
+      "kind": "overlay",
+      "group": "particles",
+      "title": "Golden Rising Embers",
+      "tags": [
+        "particles",
+        "embers",
+        "gold",
+        "sparks",
+        "transparent",
+        "overlay"
+      ],
+      "source_type": "generated",
+      "generator": "sparks",
+      "params": {
+        "w": 360,
+        "h": 640,
+        "palette": "gold",
+        "frames": 20,
+        "cols": 5,
+        "fps": 12.0,
+        "seed": 104
+      },
+      "sha256": "f86c2c561b42694958971819ad8a1c6762aab46cc5cb1796502690c0e94479a9",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/embers_violet.png",
+      "kind": "overlay",
+      "group": "particles",
+      "title": "Magic Violet Embers",
+      "tags": [
+        "particles",
+        "embers",
+        "violet",
+        "magic",
+        "sparks",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "sparks",
+      "params": {
+        "w": 360,
+        "h": 640,
+        "palette": "violet",
+        "frames": 20,
+        "cols": 5,
+        "fps": 12.0,
+        "seed": 105
+      },
+      "sha256": "b2081bd2855dea11592a3e2904f6f12aa8d0afd676ca9e156ef0f0e21808002c",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/stars_twinkle_gold.png",
+      "kind": "overlay",
+      "group": "particles",
+      "title": "Twinkling Gold Stars",
+      "tags": [
+        "particles",
+        "stars",
+        "twinkle",
+        "sparkle",
+        "stars-twinkle",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "stars_twinkle",
+      "params": {
+        "palette": "gold",
+        "frames": 20,
+        "cols": 5,
+        "fps": 12.0,
+        "seed": 106
+      },
+      "sha256": "cebd6851440e90e0a07bc443215e45aba7857321d8d87a82b9913eb0ceac3985",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/stars_twinkle_pastel.png",
+      "kind": "overlay",
+      "group": "particles",
+      "title": "Pastel Sparkle Stars",
+      "tags": [
+        "particles",
+        "stars",
+        "pastel",
+        "cute",
+        "stars-twinkle",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "stars_twinkle",
+      "params": {
+        "palette": "pastel",
+        "frames": 20,
+        "cols": 5,
+        "fps": 12.0,
+        "seed": 107
+      },
+      "sha256": "3fa8dea0a4ecdbfc84c47000218f3490701b58f2f91c6577fb08f0d72953eab2",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/money_rain_cash.png",
+      "kind": "overlay",
+      "group": "particles",
+      "title": "Cash Bills & Coins Rain",
+      "tags": [
+        "particles",
+        "money",
+        "cash",
+        "coins",
+        "money-rain",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "money_rain",
+      "params": {
+        "mode": "mix",
+        "frames": 20,
+        "cols": 5,
+        "fps": 14.0,
+        "seed": 108
+      },
+      "sha256": "53b759f57e792c095b7347ac786d1f4f46be0a6d5ad55a3a0d3ccb770403488d",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/money_rain_coins.png",
+      "kind": "overlay",
+      "group": "particles",
+      "title": "Gold Coins Shower",
+      "tags": [
+        "particles",
+        "coins",
+        "gold",
+        "money",
+        "money-rain",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "money_rain",
+      "params": {
+        "mode": "coins",
+        "count": 34,
+        "frames": 20,
+        "cols": 5,
+        "fps": 14.0,
+        "seed": 109
+      },
+      "sha256": "44a47c72517daa0789ef6b398195736e442a3be20f3266b2d9fc7f02fba55940",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/bubbles_iridescent.png",
+      "kind": "overlay",
+      "group": "particles",
+      "title": "Floating Soap Bubbles",
+      "tags": [
+        "particles",
+        "bubbles",
+        "dreamy",
+        "float",
+        "bubbles-rise",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "bubbles_rise",
+      "params": {
+        "frames": 20,
+        "cols": 5,
+        "fps": 12.0,
+        "seed": 110
+      },
+      "sha256": "085f103c07ddb90ce3f0ef8085aaa806965e03ee26130818072eae90040871d5",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/bokeh_pastel.png",
+      "kind": "overlay",
+      "group": "particles",
+      "title": "Pastel Dream Bokeh",
+      "tags": [
+        "particles",
+        "bokeh",
+        "pastel",
+        "soft",
+        "transparent",
+        "overlay"
+      ],
+      "source_type": "generated",
+      "generator": "bokeh",
+      "params": {
+        "palette": "pastel",
+        "frames": 20,
+        "cols": 5,
+        "fps": 12.0,
+        "seed": 111
+      },
+      "sha256": "fee680482334c8a346dd3fc67d54896787039b558e418c056f654494fe12499b",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/game_hitmarker_white.png",
+      "kind": "overlay",
+      "group": "game",
+      "title": "Hit Marker Flash White",
+      "tags": [
+        "game",
+        "hitmarker",
+        "fps",
+        "gamer",
+        "game-hitmarker",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "game_hitmarker",
+      "params": {
+        "palette": "white"
+      },
+      "sha256": "0b683e58f217af849665b2333024e8aec2e1993bb6be467d0a4d57e765a5fbeb",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/game_hitmarker_crit.png",
+      "kind": "overlay",
+      "group": "game",
+      "title": "Critical Hit Marker Red",
+      "tags": [
+        "game",
+        "hitmarker",
+        "crit",
+        "gaming",
+        "game-hitmarker",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "game_hitmarker",
+      "params": {
+        "palette": "crit"
+      },
+      "sha256": "0febd90b3d29541b1572e8d74b44c38c95c07f26dffdfe6b62da2310ec900e4a",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/game_hitmarker_gold.png",
+      "kind": "overlay",
+      "group": "game",
+      "title": "Headshot Hit Marker Gold",
+      "tags": [
+        "game",
+        "hitmarker",
+        "gold",
+        "win",
+        "game-hitmarker",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "game_hitmarker",
+      "params": {
+        "palette": "gold"
+      },
+      "sha256": "a54bb49ee02985ef9a280abcd45ba0c6fdb84fe158a8fd750cf463247298cc59",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/game_scanlines_cyan.png",
+      "kind": "overlay",
+      "group": "game",
+      "title": "CRT Scanlines Cyan",
+      "tags": [
+        "game",
+        "scanlines",
+        "crt",
+        "arcade",
+        "game-scanlines",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "game_scanlines",
+      "params": {
+        "palette": "cyan",
+        "frames": 16,
+        "cols": 4,
+        "fps": 12.0
+      },
+      "sha256": "f1db214e2c9118c8b161e9199429d15e2fd68c69101701553e93009558e9eefc",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/game_scanlines_green.png",
+      "kind": "overlay",
+      "group": "game",
+      "title": "CRT Scanlines Matrix",
+      "tags": [
+        "game",
+        "scanlines",
+        "crt",
+        "matrix",
+        "game-scanlines",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "game_scanlines",
+      "params": {
+        "palette": "green",
+        "frames": 16,
+        "cols": 4,
+        "fps": 12.0
+      },
+      "sha256": "f87e930b122abc300e912e72e82df6f243240fe6e97783627773fa4785d7e90f",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/game_hud_cyan.png",
+      "kind": "overlay",
+      "group": "game",
+      "title": "Tactical HUD Corners Cyan",
+      "tags": [
+        "game",
+        "hud",
+        "tactical",
+        "scifi",
+        "game-hud",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "game_hud",
+      "params": {
+        "palette": "cyan"
+      },
+      "sha256": "f3e50e7157b01981595eb38bc31a3b4e83de85ab665abcacb639a5857880df5f",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/game_hud_amber.png",
+      "kind": "overlay",
+      "group": "game",
+      "title": "Tactical HUD Corners Amber",
+      "tags": [
+        "game",
+        "hud",
+        "amber",
+        "combat",
+        "game-hud",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "game_hud",
+      "params": {
+        "palette": "amber"
+      },
+      "sha256": "746ef218f4ce1769a4e44c9d336b050e7c6376e0da3f1ac7b4b25b35b874a9d4",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/game_low_health.png",
+      "kind": "overlay",
+      "group": "game",
+      "title": "Low Health Red Pulse",
+      "tags": [
+        "game",
+        "low-health",
+        "damage",
+        "red",
+        "game-low-health",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "game_low_health",
+      "params": {
+        "color": [
+          236,
+          18,
+          32
+        ]
+      },
+      "sha256": "0e076cde0dafe7279bb801a5376da28642acc71ee29e0d0c30202f37a36c4d7d",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/game_victory_gold.png",
+      "kind": "overlay",
+      "group": "game",
+      "title": "Victory Rays Gold",
+      "tags": [
+        "game",
+        "victory",
+        "rays",
+        "winner",
+        "game-victory-rays",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "game_victory_rays",
+      "params": {
+        "palette": "gold"
+      },
+      "sha256": "ec0340880b067649466a7becb39d77d82bbbd26c3817f7a87f86749923d928cf",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/game_victory_rainbow.png",
+      "kind": "overlay",
+      "group": "game",
+      "title": "Victory Rays Arcade",
+      "tags": [
+        "game",
+        "victory",
+        "rainbow",
+        "arcade",
+        "game-victory-rays",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "game_victory_rays",
+      "params": {
+        "palette": "rainbow",
+        "frames": 18,
+        "cols": 6,
+        "fps": 14.0
+      },
+      "sha256": "6d8ac69af6cfb1265ad35f41b46c529dbbe097cbdcaba69e023304b22b78ce55",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/speed_lines_cyan.png",
+      "kind": "overlay",
+      "group": "game",
+      "title": "Neon Speed Lines Cyan",
+      "tags": [
+        "game",
+        "speed-lines",
+        "anime",
+        "neon",
+        "transparent",
+        "overlay"
+      ],
+      "source_type": "generated",
+      "generator": "speed_lines",
+      "params": {
+        "w": 360,
+        "h": 640,
+        "frames": 20,
+        "cols": 5,
+        "fps": 16.0,
+        "color": [
+          72,
+          240,
+          255
+        ],
+        "rim_color": [
+          10,
+          28,
+          64
+        ]
+      },
+      "sha256": "268de1cee02e87df513af17366b98e4ff1b5c01524854f1bdf59a104b4cd31d3",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/frame_phone.png",
+      "kind": "overlay",
+      "group": "frames",
+      "title": "Modern Phone Frame",
+      "tags": [
+        "frames",
+        "phone",
+        "device",
+        "bezel",
+        "frame-themed",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "frame_themed",
+      "params": {
+        "style": "phone"
+      },
+      "sha256": "8ce10791c21f05e5903febb2d321a67c5bdb0cc82998f219ff581cf70b6eab62",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/frame_polaroid.png",
+      "kind": "overlay",
+      "group": "frames",
+      "title": "Instant Polaroid Frame",
+      "tags": [
+        "frames",
+        "polaroid",
+        "photo",
+        "print",
+        "frame-themed",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "frame_themed",
+      "params": {
+        "style": "polaroid"
+      },
+      "sha256": "b3604a6770f8c4468bfb9c10d979c2fd436391b73205049fc60748d3dd13c8ef",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/frame_torn_paper.png",
+      "kind": "overlay",
+      "group": "frames",
+      "title": "Torn White Paper Border",
+      "tags": [
+        "frames",
+        "torn-paper",
+        "craft",
+        "scrapbook",
+        "frame-themed",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "frame_themed",
+      "params": {
+        "style": "torn_paper"
+      },
+      "sha256": "597b31ba0fcc4f2424643472a5c2689857dac8496e95a5230b7dc5df4fee69e7",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/frame_comic.png",
+      "kind": "overlay",
+      "group": "frames",
+      "title": "Comic Panel Halftone",
+      "tags": [
+        "frames",
+        "comic",
+        "halftone",
+        "bold",
+        "frame-themed",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "frame_themed",
+      "params": {
+        "style": "comic",
+        "color": [
+          255,
+          255,
+          255
+        ]
+      },
+      "sha256": "8197410180174149de912e9ad62fbce6f63b5e26c7129970ee17bb96e2311e57",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/frame_minimal_white.png",
+      "kind": "overlay",
+      "group": "frames",
+      "title": "Minimal White Keyline",
+      "tags": [
+        "frames",
+        "minimal",
+        "clean",
+        "white",
+        "frame-themed",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "frame_themed",
+      "params": {
+        "style": "minimal",
+        "color": [
+          248,
+          250,
+          255
+        ],
+        "thickness": 5.0
+      },
+      "sha256": "eada5ae0be3f72f5ec804a0f20b94cb5b00ca72de8f153fc665ef0e49bfeb0a1",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/frame_neon_gold.png",
+      "kind": "overlay",
+      "group": "frames",
+      "title": "Neon Gold Frame",
+      "tags": [
+        "frames",
+        "neon",
+        "gold",
+        "glow",
+        "frame-neon",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "frame_neon",
+      "params": {
+        "palette": "gold"
+      },
+      "sha256": "4b7d4099f72d359e626c4dfe7c2540ff94b36f1c1d3dafb4055e261eb4346c01",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/lightning_electric.png",
+      "kind": "overlay",
+      "group": "energy",
+      "title": "Electric Cyan Lightning",
+      "tags": [
+        "energy",
+        "lightning",
+        "electric",
+        "storm",
+        "lightning-arc",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "lightning_arc",
+      "params": {
+        "palette": "electric",
+        "seed": 120
+      },
+      "sha256": "f54f96be20975644f5c70c53fa6f3760ca954b23ff0fae5c96b2aa73c4616a60",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/lightning_violet.png",
+      "kind": "overlay",
+      "group": "energy",
+      "title": "Plasma Violet Lightning",
+      "tags": [
+        "energy",
+        "lightning",
+        "plasma",
+        "purple",
+        "lightning-arc",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "lightning_arc",
+      "params": {
+        "palette": "violet",
+        "seed": 121
+      },
+      "sha256": "89c8842af5c77a684824abc72d29b96e0aebbf01ad51245ae35edb6f0135d899",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/shockwave_cyan.png",
+      "kind": "overlay",
+      "group": "energy",
+      "title": "Shockwave Ripple Cyan",
+      "tags": [
+        "energy",
+        "shockwave",
+        "ripple",
+        "impact",
+        "shockwave-ring",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "shockwave_ring",
+      "params": {
+        "palette": "cyan"
+      },
+      "sha256": "2e5c1199a5251395aef7ad8217e022ea5917a235407c92b5c3deed73f483cf27",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/shockwave_gold.png",
+      "kind": "overlay",
+      "group": "energy",
+      "title": "Shockwave Ripple Gold",
+      "tags": [
+        "energy",
+        "shockwave",
+        "gold",
+        "burst",
+        "shockwave-ring",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "shockwave_ring",
+      "params": {
+        "palette": "gold"
+      },
+      "sha256": "ef118c5d2b23893d8c88e11e222a3be909ba3e90261876a3414c4707b587c3c2",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/glitch_blocks_cyber.png",
+      "kind": "overlay",
+      "group": "energy",
+      "title": "Cyber Glitch Blocks",
+      "tags": [
+        "energy",
+        "glitch",
+        "blocks",
+        "cyber",
+        "glitch-blocks",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "glitch_blocks",
+      "params": {
+        "palette": "cyber",
+        "seed": 122
+      },
+      "sha256": "10b29a79ed9b6d7a8f3a183b7793e58cd0f76781e5ed2d615a7b2723d44797af",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/fire_edge_blue.png",
+      "kind": "overlay",
+      "group": "energy",
+      "title": "Blue Plasma Edge Fire",
+      "tags": [
+        "energy",
+        "fire",
+        "blue",
+        "plasma",
+        "fire-edge",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "fire_edge",
+      "params": {
+        "palette": "blue",
+        "frames": 20,
+        "cols": 5,
+        "fps": 14.0,
+        "seed": 123,
+        "dw": 360,
+        "dh": 640
+      },
+      "sha256": "b4fe82c8030e4be949c22ac00763d5a22dbcec7bc04cc74c185cc62e2db55976",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/energy_aura_gold.png",
+      "kind": "overlay",
+      "group": "energy",
+      "title": "Golden Power Aura",
+      "tags": [
+        "energy",
+        "aura",
+        "anime",
+        "gold",
+        "energy-aura",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "energy_aura",
+      "params": {
+        "palette": "gold"
+      },
+      "sha256": "3ce62c3a9f5916d24111c6f64ab538aa2732bd5f11887a2d56ebf60958ce5178",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/end_like_heart.png",
+      "kind": "overlay",
+      "group": "endscreen",
+      "title": "End Screen Like Pulse",
+      "tags": [
+        "endscreen",
+        "like",
+        "heart",
+        "cta",
+        "end-screen",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "end_screen",
+      "params": {
+        "style": "like",
+        "color": [
+          255,
+          58,
+          96
+        ]
+      },
+      "sha256": "d84781c71350172a5ab92041ca6a484bc788901e246f1af9d2fcd5410a9cf0e9",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/end_subscribe_bell.png",
+      "kind": "overlay",
+      "group": "endscreen",
+      "title": "End Screen Bell Alert",
+      "tags": [
+        "endscreen",
+        "subscribe",
+        "bell",
+        "cta",
+        "end-screen",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "end_screen",
+      "params": {
+        "style": "subscribe",
+        "color": [
+          255,
+          72,
+          62
+        ]
+      },
+      "sha256": "d41a4ce58d690f6f6fdd6621d4bb9a0e4d9c7884af13054233356d89f808cd88",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/end_follow_plus.png",
+      "kind": "overlay",
+      "group": "endscreen",
+      "title": "End Screen Follow Card",
+      "tags": [
+        "endscreen",
+        "follow",
+        "creator",
+        "cta",
+        "end-screen",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "end_screen",
+      "params": {
+        "style": "follow",
+        "color": [
+          52,
+          218,
+          255
+        ]
+      },
+      "sha256": "382ef9b9da47efb981e4456ce1e7a79346138b724953cb7b319d7e1f535a32a3",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/end_share_arrow.png",
+      "kind": "overlay",
+      "group": "endscreen",
+      "title": "End Screen Share Card",
+      "tags": [
+        "endscreen",
+        "share",
+        "repost",
+        "cta",
+        "end-screen",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "end_screen",
+      "params": {
+        "style": "share",
+        "color": [
+          255,
+          198,
+          56
+        ]
+      },
+      "sha256": "a66459542dce90ec44feb52f9a3f61bc077362c4fccff1380aedd0db67013ecd",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/end_next_up.png",
+      "kind": "overlay",
+      "group": "endscreen",
+      "title": "End Screen Swipe Up",
+      "tags": [
+        "endscreen",
+        "next",
+        "swipe",
+        "cta",
+        "end-screen",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "end_screen",
+      "params": {
+        "style": "next",
+        "color": [
+          74,
+          240,
+          162
+        ]
+      },
+      "sha256": "d87f018d7cb77f8e908578df56b72d64612cbf4b5334998ce96464982cf1787f",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    },
+    {
+      "path": "overlays/end_like_gold.png",
+      "kind": "overlay",
+      "group": "endscreen",
+      "title": "End Screen Gold Heart",
+      "tags": [
+        "endscreen",
+        "like",
+        "gold",
+        "cta",
+        "end-screen",
+        "transparent"
+      ],
+      "source_type": "generated",
+      "generator": "end_screen",
+      "params": {
+        "style": "like",
+        "color": [
+          255,
+          214,
+          68
+        ]
+      },
+      "sha256": "801a6addced351b970baa173a76378f53429c8e7e18b5672534d7b23a635ab0c",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio Generator"
+    }
+  ]
+}

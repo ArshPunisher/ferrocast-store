@@ -1,7 +1,7 @@
 {
   "pack": "essentials",
   "name": "Essentials",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "about": "10 bold short-video caption fonts, 24 punchy sound effects, and 24 stickers & shapes.",
   "assets": [
     {
@@ -9,9 +9,12 @@
       "kind": "font",
       "title": "Anton",
       "tags": [
-        "bold",
         "display",
-        "captions"
+        "bold",
+        "captions",
+        "caption",
+        "essential",
+        "latin"
       ],
       "scripts": [
         "latin"
@@ -22,16 +25,21 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/anton/OFL.txt",
       "licence_sha256": "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4",
-      "author": "Vernon Adams"
+      "author": "Vernon Adams",
+      "group": "display"
     },
     {
       "path": "fonts/BebasNeue-Regular.ttf",
       "kind": "font",
       "title": "Bebas Neue",
       "tags": [
+        "display",
         "bold",
         "condensed",
-        "captions"
+        "captions",
+        "caption",
+        "essential",
+        "latin"
       ],
       "scripts": [
         "latin"
@@ -42,16 +50,21 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bebasneue/OFL.txt",
       "licence_sha256": "72082f6cb4d04be2ecf7cc7d9e1e7d73787f0af8a5a278a47cade70c16b78341",
-      "author": "Ryoichi Tsunekawa"
+      "author": "Ryoichi Tsunekawa",
+      "group": "display"
     },
     {
       "path": "fonts/Montserrat-Black.ttf",
       "kind": "font",
       "title": "Montserrat Black",
       "tags": [
+        "display",
         "bold",
         "geometric",
-        "captions"
+        "captions",
+        "caption",
+        "essential",
+        "latin"
       ],
       "scripts": [
         "latin"
@@ -62,17 +75,21 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/JulietaUla/Montserrat/cc8daf2e7085006b9c112542fc82b58afc13521d/OFL.txt",
       "licence_sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
-      "author": "Julieta Ulanovsky, Sol Matas, Juan Pablo del Peral, Jacques Le Bailly"
+      "author": "Julieta Ulanovsky, Sol Matas, Juan Pablo del Peral, Jacques Le Bailly",
+      "group": "display"
     },
     {
       "path": "fonts/Poppins-ExtraBold.ttf",
       "kind": "font",
       "title": "Poppins ExtraBold",
       "tags": [
+        "indian",
         "bold",
         "geometric",
         "captions",
-        "devanagari"
+        "devanagari",
+        "caption",
+        "essential"
       ],
       "scripts": [
         "latin",
@@ -84,17 +101,21 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/poppins/OFL.txt",
       "licence_sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573",
-      "author": "Indian Type Foundry, Jonny Pinhorn, Ninad Kale"
+      "author": "Indian Type Foundry, Jonny Pinhorn, Ninad Kale",
+      "group": "indian"
     },
     {
       "path": "fonts/Bangers-Regular.ttf",
       "kind": "font",
       "title": "Bangers",
       "tags": [
+        "handwritten",
         "comic",
         "bold",
         "display",
-        "captions"
+        "captions",
+        "caption",
+        "essential"
       ],
       "scripts": [
         "latin"
@@ -105,17 +126,21 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bangers/OFL.txt",
       "licence_sha256": "630dd5a307c0657b094d324e069b390edf90182fe5003639e06c02a0e5769af7",
-      "author": "Vernon Adams"
+      "author": "Vernon Adams",
+      "group": "handwritten"
     },
     {
       "path": "fonts/LuckiestGuy-Regular.ttf",
       "kind": "font",
       "title": "Luckiest Guy",
       "tags": [
+        "display",
         "playful",
         "bold",
-        "display",
-        "captions"
+        "captions",
+        "caption",
+        "essential",
+        "latin"
       ],
       "scripts": [
         "latin"
@@ -126,16 +151,21 @@
       "licence": "Apache-2.0",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/luckiestguy/LICENSE.txt",
       "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "author": "Astigmatic"
+      "author": "Astigmatic",
+      "group": "display"
     },
     {
       "path": "fonts/ArchivoBlack-Regular.ttf",
       "kind": "font",
       "title": "Archivo Black",
       "tags": [
+        "display",
         "heavy",
         "sans",
-        "captions"
+        "captions",
+        "caption",
+        "essential",
+        "latin"
       ],
       "scripts": [
         "latin"
@@ -146,16 +176,21 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/archivoblack/OFL.txt",
       "licence_sha256": "3173acd82f8c6159b5b1037b539fcbd4edff68e65c2ea8b9412b5a5ca97b08ff",
-      "author": "Omnibus-Type"
+      "author": "Omnibus-Type",
+      "group": "display"
     },
     {
       "path": "fonts/Rubik-Black.ttf",
       "kind": "font",
       "title": "Rubik Black",
       "tags": [
+        "display",
         "rounded",
         "bold",
-        "captions"
+        "captions",
+        "caption",
+        "essential",
+        "latin"
       ],
       "scripts": [
         "latin"
@@ -166,17 +201,21 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/googlefonts/rubik/9167c98fa8699d75ee51769eba20d81beb16bcb5/OFL.txt",
       "licence_sha256": "472cbe7c25441df63e9c7864b43eb3c0f4b3df950c66a76224e6cfe1eae843fb",
-      "author": "Hubert and Fischer, Meir Sadan, Cyreal, Daniel Grumer, Omaima Dajani"
+      "author": "Hubert and Fischer, Meir Sadan, Cyreal, Daniel Grumer, Omaima Dajani",
+      "group": "display"
     },
     {
       "path": "fonts/Mukta-ExtraBold.ttf",
       "kind": "font",
       "title": "Mukta ExtraBold",
       "tags": [
+        "indian",
         "bold",
         "clean",
         "captions",
-        "devanagari"
+        "devanagari",
+        "caption",
+        "essential"
       ],
       "scripts": [
         "latin",
@@ -188,17 +227,21 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/mukta/OFL.txt",
       "licence_sha256": "2ee5e8e47cd7d08f60bb9555f72b25912c9e81b13f5bc9a0551ddf943da6ca98",
-      "author": "Ek Type"
+      "author": "Ek Type",
+      "group": "indian"
     },
     {
       "path": "fonts/Baloo2-ExtraBold.ttf",
       "kind": "font",
       "title": "Baloo 2 ExtraBold",
       "tags": [
+        "indian",
         "display",
         "bold",
         "rounded",
-        "devanagari"
+        "devanagari",
+        "caption",
+        "essential"
       ],
       "scripts": [
         "latin",
@@ -210,7 +253,8 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/OFL.txt",
       "licence_sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
-      "author": "Ek Type"
+      "author": "Ek Type",
+      "group": "indian"
     },
     {
       "path": "sfx/whoosh.wav",
@@ -218,7 +262,9 @@
       "title": "Whoosh",
       "tags": [
         "whoosh",
-        "transition"
+        "transition",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#whoosh",
@@ -234,7 +280,8 @@
       "sha256": "a7c209dda851846e658a4250ae32430da32daf8405cb015300487c306e91fda9",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "whoosh"
     },
     {
       "path": "sfx/whoosh_deep.wav",
@@ -243,7 +290,9 @@
       "tags": [
         "whoosh",
         "transition",
-        "heavy"
+        "heavy",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#whoosh",
@@ -259,16 +308,20 @@
       "sha256": "ba71a96a6bc989d7df409a704cf12f933da72fa2bdfa728bfda9b779b9f632d3",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "whoosh"
     },
     {
       "path": "sfx/swoosh.wav",
       "kind": "sound",
       "title": "Swoosh Up",
       "tags": [
+        "whoosh",
         "swoosh",
         "transition",
-        "bright"
+        "bright",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#swoosh",
@@ -284,15 +337,19 @@
       "sha256": "c292d11fe0f3d63f9745eebdcfe5bba5cecca9677bd5b88682022fbd3dcd7780",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "whoosh"
     },
     {
       "path": "sfx/swoosh_down.wav",
       "kind": "sound",
       "title": "Swoosh Down",
       "tags": [
+        "whoosh",
         "swoosh",
-        "transition"
+        "transition",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#swoosh",
@@ -308,16 +365,20 @@
       "sha256": "fafca385a64290cfd541e7c25af6df337fa0d219f8926fee5d9023821de56fd3",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "whoosh"
     },
     {
       "path": "sfx/pop.wav",
       "kind": "sound",
       "title": "Pop Bubble",
       "tags": [
+        "ui",
         "pop",
         "sticker",
-        "caption"
+        "caption",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#pop",
@@ -331,15 +392,19 @@
       "sha256": "c291f4fd1ce23c6c82f39cd4b289dedcec0456b5d265a71ffd7ed9cb3cdd817c",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "ui"
     },
     {
       "path": "sfx/pop_mouth.wav",
       "kind": "sound",
       "title": "Pop Cork",
       "tags": [
+        "ui",
         "pop",
-        "snappy"
+        "snappy",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#pop",
@@ -353,16 +418,19 @@
       "sha256": "d273a44de0c4c9c142423367d831caab4f3c35349d93012b8a44b727057064b2",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "ui"
     },
     {
       "path": "sfx/click.wav",
       "kind": "sound",
       "title": "Click Crisp",
       "tags": [
-        "click",
         "ui",
-        "tick"
+        "click",
+        "tick",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#click",
@@ -375,16 +443,20 @@
       "sha256": "6556f0194f04f8d5330518bc44bcdf1cf68cf9cc5990b4927c981d2e68b1be8e",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "ui"
     },
     {
       "path": "sfx/snap.wav",
       "kind": "sound",
       "title": "Finger Snap",
       "tags": [
+        "ui",
         "snap",
         "click",
-        "beat"
+        "beat",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#click",
@@ -397,16 +469,19 @@
       "sha256": "c412ac6e9bd3000b1244ce1af1040b96d1ae0feaeaa4cd815a3245861a719d85",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "ui"
     },
     {
       "path": "sfx/boom.wav",
       "kind": "sound",
       "title": "Boom Sub",
       "tags": [
-        "boom",
         "impact",
-        "bass"
+        "boom",
+        "bass",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#boom",
@@ -420,16 +495,20 @@
       "sha256": "af970f93b086c79ac1c62d708a6225a8fc9942ddf4ef7443da61ae5c262fa735",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "impact"
     },
     {
       "path": "sfx/bass_drop.wav",
       "kind": "sound",
       "title": "Bass Drop",
       "tags": [
+        "impact",
         "boom",
         "drop",
-        "sub"
+        "sub",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#boom",
@@ -443,16 +522,20 @@
       "sha256": "70f714304d80fb26c7c617e2115d47b8da9411e18a95627e9ce4430e2bb5df49",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "impact"
     },
     {
       "path": "sfx/riser.wav",
       "kind": "sound",
       "title": "Riser Tension",
       "tags": [
+        "whoosh",
         "riser",
         "build",
-        "transition"
+        "transition",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#riser",
@@ -466,16 +549,20 @@
       "sha256": "7512381e6a66a41dde2d85b84ba94d79691ce147f4d2df65eaba8b8b63f2d2e7",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "whoosh"
     },
     {
       "path": "sfx/ding.wav",
       "kind": "sound",
       "title": "Ding Bell",
       "tags": [
+        "ui",
         "ding",
         "chime",
-        "alert"
+        "alert",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#ding",
@@ -496,16 +583,20 @@
       "sha256": "3b2aaf5cdb5dd11e53caf2c2fda382b433550c9efe1e01238deb617c7848dfd6",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "ui"
     },
     {
       "path": "sfx/sparkle.wav",
       "kind": "sound",
       "title": "Ding Sparkle",
       "tags": [
+        "ui",
         "ding",
         "sparkle",
-        "reveal"
+        "reveal",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#ding",
@@ -526,7 +617,8 @@
       "sha256": "8f3a76692120264c787666e6376ea2f1ab1ed7c9d83dddca8555ccd315ae782a",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "ui"
     },
     {
       "path": "sfx/glitch.wav",
@@ -535,7 +627,9 @@
       "tags": [
         "glitch",
         "digital",
-        "error"
+        "error",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#glitch",
@@ -549,16 +643,20 @@
       "sha256": "4a5380180d09f7d2fddd48932bd6e9e1aedb7d5212dbf45c5e5907a7262dbcd3",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "glitch"
     },
     {
       "path": "sfx/record_scratch.wav",
       "kind": "sound",
       "title": "Record Scratch",
       "tags": [
+        "ambience",
         "scratch",
         "vinyl",
-        "interrupt"
+        "interrupt",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#scratch",
@@ -571,16 +669,20 @@
       "sha256": "47bdf71fbb5bb41c4790843530902dfcbde9de4a31bf2df9e96d8f8dd5720896",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "ambience"
     },
     {
       "path": "sfx/censor_bleep.wav",
       "kind": "sound",
       "title": "Censor Bleep",
       "tags": [
+        "ui",
         "bleep",
         "censor",
-        "comedy"
+        "comedy",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#bleep",
@@ -593,16 +695,20 @@
       "sha256": "b34795e6bfd264a23d80538e724a6edf33a8a19ae484ed595375569eaa8c9b6b",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "ui"
     },
     {
       "path": "sfx/shutter.wav",
       "kind": "sound",
       "title": "Camera Shutter",
       "tags": [
+        "foley",
         "camera",
         "shutter",
-        "snap"
+        "snap",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#shutter",
@@ -614,16 +720,20 @@
       "sha256": "dc596d254cab27ece8793b8c62fd78c7f26cecb2fc379eb51c9ae97559db1ea5",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "foley"
     },
     {
       "path": "sfx/countdown_tick.wav",
       "kind": "sound",
       "title": "Countdown Tick",
       "tags": [
+        "ui",
         "tick",
         "clock",
-        "timer"
+        "timer",
+        "sfx",
+        "essential"
       ],
       "source_type": "generated",
       "url": "self://build.py#click",
@@ -636,7 +746,8 @@
       "sha256": "4a76b94ffd9f508f6dfa2b8c40f8ce24d2227b71676a081e123a30f28fc6ec64",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "ui"
     },
     {
       "path": "sfx/confirm.wav",
@@ -644,7 +755,9 @@
       "title": "Confirm Chime",
       "tags": [
         "ui",
-        "confirm"
+        "confirm",
+        "sfx",
+        "essential"
       ],
       "source_type": "zip_member",
       "url": "https://raw.githubusercontent.com/mge372585-png/kenney-audio-packs/72299517d40a4b0f04e2bb9cfc425ad4f9203813/kenney_interface-sounds.zip",
@@ -656,7 +769,8 @@
       "licence_member": "License.txt",
       "licence_url": "https://raw.githubusercontent.com/mge372585-png/kenney-audio-packs/72299517d40a4b0f04e2bb9cfc425ad4f9203813/kenney_interface-sounds.zip#License.txt",
       "licence_sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "author": "Kenney Vleugels (Kenney.nl)"
+      "author": "Kenney Vleugels (Kenney.nl)",
+      "group": "ui"
     },
     {
       "path": "sfx/error.wav",
@@ -664,7 +778,9 @@
       "title": "Error Buzz",
       "tags": [
         "ui",
-        "error"
+        "error",
+        "sfx",
+        "essential"
       ],
       "source_type": "zip_member",
       "url": "https://raw.githubusercontent.com/mge372585-png/kenney-audio-packs/72299517d40a4b0f04e2bb9cfc425ad4f9203813/kenney_interface-sounds.zip",
@@ -676,7 +792,8 @@
       "licence_member": "License.txt",
       "licence_url": "https://raw.githubusercontent.com/mge372585-png/kenney-audio-packs/72299517d40a4b0f04e2bb9cfc425ad4f9203813/kenney_interface-sounds.zip#License.txt",
       "licence_sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "author": "Kenney Vleugels (Kenney.nl)"
+      "author": "Kenney Vleugels (Kenney.nl)",
+      "group": "ui"
     },
     {
       "path": "sfx/back.wav",
@@ -684,7 +801,9 @@
       "title": "UI Back",
       "tags": [
         "ui",
-        "back"
+        "back",
+        "sfx",
+        "essential"
       ],
       "source_type": "zip_member",
       "url": "https://raw.githubusercontent.com/mge372585-png/kenney-audio-packs/72299517d40a4b0f04e2bb9cfc425ad4f9203813/kenney_interface-sounds.zip",
@@ -696,7 +815,8 @@
       "licence_member": "License.txt",
       "licence_url": "https://raw.githubusercontent.com/mge372585-png/kenney-audio-packs/72299517d40a4b0f04e2bb9cfc425ad4f9203813/kenney_interface-sounds.zip#License.txt",
       "licence_sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "author": "Kenney Vleugels (Kenney.nl)"
+      "author": "Kenney Vleugels (Kenney.nl)",
+      "group": "ui"
     },
     {
       "path": "sfx/switch.wav",
@@ -704,7 +824,9 @@
       "title": "Switch Click",
       "tags": [
         "ui",
-        "switch"
+        "switch",
+        "sfx",
+        "essential"
       ],
       "source_type": "zip_member",
       "url": "https://raw.githubusercontent.com/mge372585-png/kenney-audio-packs/72299517d40a4b0f04e2bb9cfc425ad4f9203813/kenney_interface-sounds.zip",
@@ -716,15 +838,19 @@
       "licence_member": "License.txt",
       "licence_url": "https://raw.githubusercontent.com/mge372585-png/kenney-audio-packs/72299517d40a4b0f04e2bb9cfc425ad4f9203813/kenney_interface-sounds.zip#License.txt",
       "licence_sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "author": "Kenney Vleugels (Kenney.nl)"
+      "author": "Kenney Vleugels (Kenney.nl)",
+      "group": "ui"
     },
     {
       "path": "sfx/drop.wav",
       "kind": "sound",
       "title": "UI Drop",
       "tags": [
+        "impact",
         "ui",
-        "drop"
+        "drop",
+        "sfx",
+        "essential"
       ],
       "source_type": "zip_member",
       "url": "https://raw.githubusercontent.com/mge372585-png/kenney-audio-packs/72299517d40a4b0f04e2bb9cfc425ad4f9203813/kenney_interface-sounds.zip",
@@ -736,15 +862,19 @@
       "licence_member": "License.txt",
       "licence_url": "https://raw.githubusercontent.com/mge372585-png/kenney-audio-packs/72299517d40a4b0f04e2bb9cfc425ad4f9203813/kenney_interface-sounds.zip#License.txt",
       "licence_sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "author": "Kenney Vleugels (Kenney.nl)"
+      "author": "Kenney Vleugels (Kenney.nl)",
+      "group": "impact"
     },
     {
       "path": "sfx/laser.wav",
       "kind": "sound",
       "title": "Laser Zap",
       "tags": [
+        "glitch",
         "digital",
-        "laser"
+        "laser",
+        "sfx",
+        "essential"
       ],
       "source_type": "zip_member",
       "url": "https://raw.githubusercontent.com/mge372585-png/kenney-audio-packs/72299517d40a4b0f04e2bb9cfc425ad4f9203813/kenney_digital-audio.zip",
@@ -756,16 +886,20 @@
       "licence_member": "License.txt",
       "licence_url": "https://raw.githubusercontent.com/mge372585-png/kenney-audio-packs/72299517d40a4b0f04e2bb9cfc425ad4f9203813/kenney_digital-audio.zip#License.txt",
       "licence_sha256": "654d24e000d1c3b2a1d2264151f49e273e8a26d24e26e9bffc2aeb48cea93815",
-      "author": "Kenney Vleugels (Kenney.nl)"
+      "author": "Kenney Vleugels (Kenney.nl)",
+      "group": "glitch"
     },
     {
       "path": "stickers/fire.png",
       "kind": "sticker",
       "title": "Fire",
       "tags": [
+        "objects",
         "emoji",
         "3d",
-        "fire"
+        "fire",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fire/3D/fire_3d.png",
@@ -773,17 +907,21 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "objects"
     },
     {
       "path": "stickers/hundred_points.png",
       "kind": "sticker",
       "title": "Hundred Points",
       "tags": [
+        "symbols",
         "emoji",
         "3d",
         "hundred",
-        "points"
+        "points",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hundred%20points/3D/hundred_points_3d.png",
@@ -791,16 +929,20 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "symbols"
     },
     {
       "path": "stickers/rocket.png",
       "kind": "sticker",
       "title": "Rocket",
       "tags": [
+        "objects",
         "emoji",
         "3d",
-        "rocket"
+        "rocket",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rocket/3D/rocket_3d.png",
@@ -808,18 +950,21 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "objects"
     },
     {
       "path": "stickers/tears_of_joy.png",
       "kind": "sticker",
       "title": "Tears Of Joy",
       "tags": [
+        "faces",
         "emoji",
         "3d",
         "tears",
         "of",
-        "joy"
+        "joy",
+        "essential"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Face%20with%20tears%20of%20joy/3D/face_with_tears_of_joy_3d.png",
@@ -827,16 +972,20 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "faces"
     },
     {
       "path": "stickers/rofl.png",
       "kind": "sticker",
       "title": "Rofl",
       "tags": [
+        "faces",
         "emoji",
         "3d",
-        "rofl"
+        "rofl",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rolling%20on%20the%20floor%20laughing/3D/rolling_on_the_floor_laughing_3d.png",
@@ -844,16 +993,20 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "faces"
     },
     {
       "path": "stickers/skull.png",
       "kind": "sticker",
       "title": "Skull",
       "tags": [
+        "faces",
         "emoji",
         "3d",
-        "skull"
+        "skull",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Skull/3D/skull_3d.png",
@@ -861,17 +1014,21 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "faces"
     },
     {
       "path": "stickers/exploding_head.png",
       "kind": "sticker",
       "title": "Exploding Head",
       "tags": [
+        "faces",
         "emoji",
         "3d",
         "exploding",
-        "head"
+        "head",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Exploding%20head/3D/exploding_head_3d.png",
@@ -879,16 +1036,20 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "faces"
     },
     {
       "path": "stickers/eyes.png",
       "kind": "sticker",
       "title": "Eyes",
       "tags": [
+        "faces",
         "emoji",
         "3d",
-        "eyes"
+        "eyes",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Eyes/3D/eyes_3d.png",
@@ -896,17 +1057,20 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "faces"
     },
     {
       "path": "stickers/clapping_hands.png",
       "kind": "sticker",
       "title": "Clapping Hands",
       "tags": [
+        "hands",
         "emoji",
         "3d",
         "clapping",
-        "hands"
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Clapping%20hands/Default/3D/clapping_hands_3d_default.png",
@@ -914,17 +1078,21 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "hands"
     },
     {
       "path": "stickers/thumbs_up.png",
       "kind": "sticker",
       "title": "Thumbs Up",
       "tags": [
+        "hands",
         "emoji",
         "3d",
         "thumbs",
-        "up"
+        "up",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Thumbs%20up/Default/3D/thumbs_up_3d_default.png",
@@ -932,17 +1100,21 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "hands"
     },
     {
       "path": "stickers/red_heart.png",
       "kind": "sticker",
       "title": "Red Heart",
       "tags": [
+        "hearts",
         "emoji",
         "3d",
         "red",
-        "heart"
+        "heart",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Red%20heart/3D/red_heart_3d.png",
@@ -950,16 +1122,20 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "hearts"
     },
     {
       "path": "stickers/trophy.png",
       "kind": "sticker",
       "title": "Trophy",
       "tags": [
+        "sports",
         "emoji",
         "3d",
-        "trophy"
+        "trophy",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Trophy/3D/trophy_3d.png",
@@ -967,17 +1143,21 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "sports"
     },
     {
       "path": "stickers/high_voltage.png",
       "kind": "sticker",
       "title": "High Voltage",
       "tags": [
+        "symbols",
         "emoji",
         "3d",
         "high",
-        "voltage"
+        "voltage",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/High%20voltage/3D/high_voltage_3d.png",
@@ -985,16 +1165,20 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "symbols"
     },
     {
       "path": "stickers/sparkles.png",
       "kind": "sticker",
       "title": "Sparkles",
       "tags": [
+        "symbols",
         "emoji",
         "3d",
-        "sparkles"
+        "sparkles",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sparkles/3D/sparkles_3d.png",
@@ -1002,16 +1186,20 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "symbols"
     },
     {
       "path": "stickers/warning.png",
       "kind": "sticker",
       "title": "Warning",
       "tags": [
+        "symbols",
         "emoji",
         "3d",
-        "warning"
+        "warning",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Warning/3D/warning_3d.png",
@@ -1019,16 +1207,20 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "symbols"
     },
     {
       "path": "stickers/crown.png",
       "kind": "sticker",
       "title": "Crown",
       "tags": [
+        "objects",
         "emoji",
         "3d",
-        "crown"
+        "crown",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Crown/3D/crown_3d.png",
@@ -1036,17 +1228,21 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "objects"
     },
     {
       "path": "stickers/glowing_star.png",
       "kind": "sticker",
       "title": "Glowing Star",
       "tags": [
+        "symbols",
         "emoji",
         "3d",
         "glowing",
-        "star"
+        "star",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Glowing%20star/3D/glowing_star_3d.png",
@@ -1054,17 +1250,21 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "symbols"
     },
     {
       "path": "stickers/party_popper.png",
       "kind": "sticker",
       "title": "Party Popper",
       "tags": [
+        "objects",
         "emoji",
         "3d",
         "party",
-        "popper"
+        "popper",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Party%20popper/3D/party_popper_3d.png",
@@ -1072,17 +1272,21 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "objects"
     },
     {
       "path": "stickers/check_mark.png",
       "kind": "sticker",
       "title": "Check Mark",
       "tags": [
+        "symbols",
         "emoji",
         "3d",
         "check",
-        "mark"
+        "mark",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Check%20mark%20button/3D/check_mark_button_3d.png",
@@ -1090,16 +1294,20 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "symbols"
     },
     {
       "path": "stickers/stopwatch.png",
       "kind": "sticker",
       "title": "Stopwatch",
       "tags": [
+        "objects",
         "emoji",
         "3d",
-        "stopwatch"
+        "stopwatch",
+        "essential",
+        "sticker"
       ],
       "source_type": "url",
       "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Stopwatch/3D/stopwatch_3d.png",
@@ -1107,16 +1315,20 @@
       "licence": "MIT",
       "licence_url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
       "licence_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "author": "Microsoft Corporation"
+      "author": "Microsoft Corporation",
+      "group": "objects"
     },
     {
       "path": "stickers/arrow_right_red.png",
       "kind": "sticker",
       "title": "Arrow Right Red",
       "tags": [
+        "shapes",
         "arrow",
         "callout",
-        "red"
+        "red",
+        "essential",
+        "sticker"
       ],
       "source_type": "generated",
       "url": "self://build.py#arrow",
@@ -1138,16 +1350,20 @@
       "sha256": "68124e745016de0144c2b043fe6180082d5698c1891408b39bffcf218750c808",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "shapes"
     },
     {
       "path": "stickers/circle_red.png",
       "kind": "sticker",
       "title": "Circle Highlight Red",
       "tags": [
+        "shapes",
         "circle",
         "highlight",
-        "red"
+        "red",
+        "essential",
+        "sticker"
       ],
       "source_type": "generated",
       "url": "self://build.py#circle",
@@ -1170,16 +1386,20 @@
       "sha256": "24c1e7f78715eb24d5ad3f2f0c1a9972b2e9e1e6092363e7ec52cc1f5a6224ac",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "shapes"
     },
     {
       "path": "stickers/underline_wave_red.png",
       "kind": "sticker",
       "title": "Underline Wave Red",
       "tags": [
+        "shapes",
         "underline",
         "wave",
-        "red"
+        "red",
+        "essential",
+        "sticker"
       ],
       "source_type": "generated",
       "url": "self://build.py#underline",
@@ -1201,16 +1421,20 @@
       "sha256": "a24757d83935c85951151b8040c02dbcc3389a58e3811fa4a38fc2bc4e214f1e",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "shapes"
     },
     {
       "path": "stickers/speech_bubble_white.png",
       "kind": "sticker",
       "title": "Speech Bubble White",
       "tags": [
+        "shapes",
         "bubble",
         "speech",
-        "caption"
+        "caption",
+        "essential",
+        "sticker"
       ],
       "source_type": "generated",
       "url": "self://build.py#bubble",
@@ -1232,7 +1456,8 @@
       "sha256": "90df10f1a8bcd934ad1c99974a70637eaa8b5fe697f80e9ba65286e7068a9007",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Ferrocast"
+      "author": "Ferrocast",
+      "group": "shapes"
     }
   ]
 }

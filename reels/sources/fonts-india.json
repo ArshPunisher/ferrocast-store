@@ -1,18 +1,20 @@
 {
   "pack": "fonts-india",
   "name": "Indian Script Fonts",
-  "version": "1.0.0",
-  "about": "25 fonts covering Devanagari, Gurmukhi, Tamil, Telugu, Bengali, Gujarati, Kannada, and Malayalam.",
+  "version": "1.1.0",
+  "about": "42 static display and body fonts covering Devanagari, Gurmukhi, Tamil, Telugu, Bengali, Gujarati, Kannada, and Malayalam.",
   "assets": [
     {
       "path": "fonts/BalooBhai2-ExtraBold.ttf",
       "kind": "font",
       "title": "Baloo Bhai 2 ExtraBold",
       "tags": [
+        "indian",
         "display",
         "bold",
         "rounded",
-        "gujarati"
+        "gujarati",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -24,17 +26,20 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/OFL.txt",
       "licence_sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
-      "author": "Ek Type"
+      "author": "Ek Type",
+      "group": "indian"
     },
     {
       "path": "fonts/BalooChettan2-ExtraBold.ttf",
       "kind": "font",
       "title": "Baloo Chettan 2 ExtraBold",
       "tags": [
+        "indian",
         "display",
         "bold",
         "rounded",
-        "malayalam"
+        "malayalam",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -46,17 +51,20 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/OFL.txt",
       "licence_sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
-      "author": "Ek Type"
+      "author": "Ek Type",
+      "group": "indian"
     },
     {
       "path": "fonts/BalooDa2-ExtraBold.ttf",
       "kind": "font",
       "title": "Baloo Da 2 ExtraBold",
       "tags": [
+        "indian",
         "display",
         "bold",
         "rounded",
-        "bengali"
+        "bengali",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -68,17 +76,20 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/OFL.txt",
       "licence_sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
-      "author": "Ek Type"
+      "author": "Ek Type",
+      "group": "indian"
     },
     {
       "path": "fonts/BalooPaaji2-ExtraBold.ttf",
       "kind": "font",
       "title": "Baloo Paaji 2 ExtraBold",
       "tags": [
+        "indian",
         "display",
         "bold",
         "rounded",
-        "gurmukhi"
+        "gurmukhi",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -90,17 +101,20 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/OFL.txt",
       "licence_sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
-      "author": "Ek Type"
+      "author": "Ek Type",
+      "group": "indian"
     },
     {
       "path": "fonts/BalooTamma2-ExtraBold.ttf",
       "kind": "font",
       "title": "Baloo Tamma 2 ExtraBold",
       "tags": [
+        "indian",
         "display",
         "bold",
         "rounded",
-        "kannada"
+        "kannada",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -112,17 +126,20 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/OFL.txt",
       "licence_sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
-      "author": "Ek Type"
+      "author": "Ek Type",
+      "group": "indian"
     },
     {
       "path": "fonts/BalooTammudu2-ExtraBold.ttf",
       "kind": "font",
       "title": "Baloo Tammudu 2 ExtraBold",
       "tags": [
+        "indian",
         "display",
         "bold",
         "rounded",
-        "telugu"
+        "telugu",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -134,17 +151,20 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/OFL.txt",
       "licence_sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
-      "author": "Ek Type"
+      "author": "Ek Type",
+      "group": "indian"
     },
     {
       "path": "fonts/BalooThambi2-ExtraBold.ttf",
       "kind": "font",
       "title": "Baloo Thambi 2 ExtraBold",
       "tags": [
+        "indian",
         "display",
         "bold",
         "rounded",
-        "tamil"
+        "tamil",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -156,16 +176,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/EkType/Baloo2-Variable/da4090c1dd5798a3e72d7138e379ee1f94d6349c/OFL.txt",
       "licence_sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
-      "author": "Ek Type"
+      "author": "Ek Type",
+      "group": "indian"
     },
     {
       "path": "fonts/Benne-Regular.ttf",
       "kind": "font",
       "title": "Benne",
       "tags": [
+        "indian",
         "serif",
         "editorial",
-        "kannada"
+        "kannada",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -177,16 +200,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/benne/OFL.txt",
       "licence_sha256": "d4a77174d44252b564b086e4003b9e84c7a4f52859ea3b316c1242d813bbc5c4",
-      "author": "John Harrington"
+      "author": "John Harrington",
+      "group": "indian"
     },
     {
       "path": "fonts/Galada-Regular.ttf",
       "kind": "font",
       "title": "Galada",
       "tags": [
+        "indian",
         "display",
         "script",
-        "bengali"
+        "bengali",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -198,16 +224,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/galada/OFL.txt",
       "licence_sha256": "6a809aeba8af2115ca4b4c3597b1fbeb836a45f0489070f330f9c2dff870da8d",
-      "author": "Black Foundry"
+      "author": "Black Foundry",
+      "group": "indian"
     },
     {
       "path": "fonts/Gayathri-Bold.ttf",
       "kind": "font",
       "title": "Gayathri Bold",
       "tags": [
+        "indian",
         "sans",
         "modern",
-        "malayalam"
+        "malayalam",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -219,16 +248,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/gayathri/OFL.txt",
       "licence_sha256": "b2cc52a7162f0c8f71924211d040de37b19894f563a0190a75c017e2dc28d08a",
-      "author": "SMC, Binoy Dominic"
+      "author": "SMC, Binoy Dominic",
+      "group": "indian"
     },
     {
       "path": "fonts/Hind-Bold.ttf",
       "kind": "font",
       "title": "Hind Bold",
       "tags": [
+        "indian",
         "sans",
         "clean",
-        "devanagari"
+        "devanagari",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -240,16 +272,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hind/OFL.txt",
       "licence_sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f",
-      "author": "Indian Type Foundry"
+      "author": "Indian Type Foundry",
+      "group": "indian"
     },
     {
       "path": "fonts/HindGuntur-Bold.ttf",
       "kind": "font",
       "title": "Hind Guntur Bold",
       "tags": [
+        "indian",
         "sans",
         "clean",
-        "telugu"
+        "telugu",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -261,16 +296,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindguntur/OFL.txt",
       "licence_sha256": "4b255eb44f613a8e426e195f0d0b7e10fcba1af7eb6047d9a7f4f3c449940e19",
-      "author": "Indian Type Foundry"
+      "author": "Indian Type Foundry",
+      "group": "indian"
     },
     {
       "path": "fonts/HindMadurai-Bold.ttf",
       "kind": "font",
       "title": "Hind Madurai Bold",
       "tags": [
+        "indian",
         "sans",
         "clean",
-        "tamil"
+        "tamil",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -282,16 +320,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindmadurai/OFL.txt",
       "licence_sha256": "4b255eb44f613a8e426e195f0d0b7e10fcba1af7eb6047d9a7f4f3c449940e19",
-      "author": "Indian Type Foundry"
+      "author": "Indian Type Foundry",
+      "group": "indian"
     },
     {
       "path": "fonts/HindSiliguri-Bold.ttf",
       "kind": "font",
       "title": "Hind Siliguri Bold",
       "tags": [
+        "indian",
         "sans",
         "clean",
-        "bengali"
+        "bengali",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -303,16 +344,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindsiliguri/OFL.txt",
       "licence_sha256": "4b255eb44f613a8e426e195f0d0b7e10fcba1af7eb6047d9a7f4f3c449940e19",
-      "author": "Indian Type Foundry"
+      "author": "Indian Type Foundry",
+      "group": "indian"
     },
     {
       "path": "fonts/HindVadodara-Bold.ttf",
       "kind": "font",
       "title": "Hind Vadodara Bold",
       "tags": [
+        "indian",
         "sans",
         "clean",
-        "gujarati"
+        "gujarati",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -324,16 +368,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindvadodara/OFL.txt",
       "licence_sha256": "4b255eb44f613a8e426e195f0d0b7e10fcba1af7eb6047d9a7f4f3c449940e19",
-      "author": "Indian Type Foundry"
+      "author": "Indian Type Foundry",
+      "group": "indian"
     },
     {
       "path": "fonts/Kalam-Bold.ttf",
       "kind": "font",
       "title": "Kalam Bold",
       "tags": [
+        "indian",
         "handwritten",
         "casual",
-        "devanagari"
+        "devanagari",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -345,16 +392,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/kalam/OFL.txt",
       "licence_sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f",
-      "author": "Indian Type Foundry"
+      "author": "Indian Type Foundry",
+      "group": "indian"
     },
     {
       "path": "fonts/Khand-Bold.ttf",
       "kind": "font",
       "title": "Khand Bold",
       "tags": [
+        "indian",
         "condensed",
         "display",
-        "devanagari"
+        "devanagari",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -366,16 +416,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/khand/OFL.txt",
       "licence_sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f",
-      "author": "Indian Type Foundry"
+      "author": "Indian Type Foundry",
+      "group": "indian"
     },
     {
       "path": "fonts/Langar-Regular.ttf",
       "kind": "font",
       "title": "Langar",
       "tags": [
+        "indian",
         "display",
         "playful",
-        "gurmukhi"
+        "gurmukhi",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -387,16 +440,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/langar/OFL.txt",
       "licence_sha256": "ade15f17ac8ff3a726d08ef8708242c78312d946dcb834a8811706d281e45cad",
-      "author": "Typeland, Alessia Mazzarella"
+      "author": "Typeland, Alessia Mazzarella",
+      "group": "indian"
     },
     {
       "path": "fonts/Manjari-Bold.ttf",
       "kind": "font",
       "title": "Manjari Bold",
       "tags": [
+        "indian",
         "sans",
         "rounded",
-        "malayalam"
+        "malayalam",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -408,16 +464,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/manjari/OFL.txt",
       "licence_sha256": "2e144823e28b854ff5e1d41db9a2180fdb1d8e44a71c2ae4fca5c4b2a5adde4c",
-      "author": "Santhosh Thottingal"
+      "author": "Santhosh Thottingal",
+      "group": "indian"
     },
     {
       "path": "fonts/MuktaMahee-ExtraBold.ttf",
       "kind": "font",
       "title": "Mukta Mahee ExtraBold",
       "tags": [
+        "indian",
         "sans",
         "bold",
-        "gurmukhi"
+        "gurmukhi",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -429,16 +488,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/muktamahee/OFL.txt",
       "licence_sha256": "46751a31966477e3f038d1e5ff1146a33234a3a523a0e6a21be3221cba082a34",
-      "author": "Ek Type"
+      "author": "Ek Type",
+      "group": "indian"
     },
     {
       "path": "fonts/MuktaMalar-ExtraBold.ttf",
       "kind": "font",
       "title": "Mukta Malar ExtraBold",
       "tags": [
+        "indian",
         "sans",
         "bold",
-        "tamil"
+        "tamil",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -450,16 +512,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/muktamalar/OFL.txt",
       "licence_sha256": "d24ff874133ecd133e55d7c4070d2edab14d3933477c2bccb3a0d8d1cc9c33bf",
-      "author": "Ek Type"
+      "author": "Ek Type",
+      "group": "indian"
     },
     {
       "path": "fonts/MuktaVaani-ExtraBold.ttf",
       "kind": "font",
       "title": "Mukta Vaani ExtraBold",
       "tags": [
+        "indian",
         "sans",
         "bold",
-        "gujarati"
+        "gujarati",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -471,16 +536,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/muktavaani/OFL.txt",
       "licence_sha256": "d24ff874133ecd133e55d7c4070d2edab14d3933477c2bccb3a0d8d1cc9c33bf",
-      "author": "Ek Type"
+      "author": "Ek Type",
+      "group": "indian"
     },
     {
       "path": "fonts/Ramabhadra-Regular.ttf",
       "kind": "font",
       "title": "Ramabhadra",
       "tags": [
+        "indian",
         "display",
         "bold",
-        "telugu"
+        "telugu",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -492,16 +560,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/ramabhadra/OFL.txt",
       "licence_sha256": "0c922e2d65050677c26ae8dc501bc9ad3e0059c4b10df2fc9717d7bdacdfeb6d",
-      "author": "Purushoth Kumar Guttula"
+      "author": "Purushoth Kumar Guttula",
+      "group": "indian"
     },
     {
       "path": "fonts/RozhaOne-Regular.ttf",
       "kind": "font",
       "title": "Rozha One",
       "tags": [
+        "indian",
         "display",
         "serif",
-        "devanagari"
+        "devanagari",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -513,16 +584,19 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/rozhaone/OFL.txt",
       "licence_sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f",
-      "author": "Indian Type Foundry"
+      "author": "Indian Type Foundry",
+      "group": "indian"
     },
     {
       "path": "fonts/TiroKannada-Regular.ttf",
       "kind": "font",
       "title": "Tiro Kannada",
       "tags": [
+        "indian",
         "serif",
         "readable",
-        "kannada"
+        "kannada",
+        "latin"
       ],
       "scripts": [
         "latin",
@@ -534,7 +608,444 @@
       "licence": "OFL-1.1",
       "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/tirokannada/OFL.txt",
       "licence_sha256": "2ed6051706542c5d6d96480318152b17900bb6d4dbadb11d7d5d6464d8b3e0dd",
-      "author": "Tiro Typeworks, John Hudson, Fiona Ross, Kaja Słojewska"
+      "author": "Tiro Typeworks, John Hudson, Fiona Ross, Kaja Słojewska",
+      "group": "indian"
+    },
+    {
+      "path": "fonts/AkayaKanadaka-Regular.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Akaya Kanadaka",
+      "tags": [
+        "indian",
+        "kannada",
+        "playful",
+        "rounded",
+        "latin",
+        "display",
+        "bold"
+      ],
+      "scripts": [
+        "latin",
+        "kannada"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/akayakanadaka/OFL.txt",
+      "licence_sha256": "ca8b6e93436590a2e4efe58431345c0d5c00a43f1f4412c7cbac650215933ad9",
+      "author": "The Akaya Kanadaka Project Authors (https://github.com/vaishnavimurthy/Akaya-Kan",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/akayakanadaka/AkayaKanadaka-Regular.ttf",
+      "sha256": "7891840f8c14326220aafd73f599f592bf44c60e4f8882bcf7c57426d62e9427"
+    },
+    {
+      "path": "fonts/Arya-Bold.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Arya Bold",
+      "tags": [
+        "indian",
+        "devanagari",
+        "bold",
+        "sharp",
+        "latin",
+        "display"
+      ],
+      "scripts": [
+        "latin",
+        "devanagari"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/arya/OFL.txt",
+      "licence_sha256": "dd028a807788d5e22e9f8cc18f026cda23369954673658f2ecc7d30bdb364b89",
+      "author": "Eduardo Tunni",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/arya/Arya-Bold.ttf",
+      "sha256": "96449d0ec5f452f56c05fd3072115435f41ed3f78d362444b79a8379de2479f4"
+    },
+    {
+      "path": "fonts/Atma-Bold.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Atma Bold",
+      "tags": [
+        "indian",
+        "bengali",
+        "rounded",
+        "warm",
+        "latin",
+        "display",
+        "bold"
+      ],
+      "scripts": [
+        "latin",
+        "bengali"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/atma/OFL.txt",
+      "licence_sha256": "b33974ab59e6a711a6e88ceea258abb628146064a1302ab35b87a60689637e17",
+      "author": "The Atma Project Authors (https://github.com/BlackFoundryCom/Atma)",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/atma/Atma-Bold.ttf",
+      "sha256": "d55399f5bcdb78f60da7dbd6c5abfdc92510154361586ad1b07bca7ee739dba6"
+    },
+    {
+      "path": "fonts/Chilanka-Regular.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Chilanka",
+      "tags": [
+        "indian",
+        "malayalam",
+        "handwritten",
+        "friendly",
+        "latin",
+        "display",
+        "bold"
+      ],
+      "scripts": [
+        "latin",
+        "malayalam"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/chilanka/OFL.txt",
+      "licence_sha256": "f7516c3dde20383922ee27750d432cc2b95b4ba275204d374b7305ef95ed2d14",
+      "author": "The Chilanka Project Authors (https://gitlab.com/smc/fonts/chilanka/)",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/chilanka/Chilanka-Regular.ttf",
+      "sha256": "c6ce47d1a8d387310469c8e355351ff2bd4106030c2a45f1cef0c93215075ed7"
+    },
+    {
+      "path": "fonts/Coiny-Regular.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Coiny",
+      "tags": [
+        "indian",
+        "tamil",
+        "chunky",
+        "rounded",
+        "latin",
+        "display",
+        "bold"
+      ],
+      "scripts": [
+        "latin",
+        "tamil"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/coiny/OFL.txt",
+      "licence_sha256": "5c289da4a19f054ace8e31a144a6a254601898cd7faf9eaa301141afda0adbbe",
+      "author": "Marcelo Magalhaes",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/coiny/Coiny-Regular.ttf",
+      "sha256": "ef02d723a54abe4819bea54ea8b2ecf72d77d258010bb336cd4862a37705eac7"
+    },
+    {
+      "path": "fonts/Dhurjati-Regular.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Dhurjati",
+      "tags": [
+        "indian",
+        "telugu",
+        "tall",
+        "headline",
+        "latin",
+        "display",
+        "bold"
+      ],
+      "scripts": [
+        "latin",
+        "telugu"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/dhurjati/OFL.txt",
+      "licence_sha256": "9e53298e3629e00ae4c31531cca09051ddaa654a5de4f7b55e596132fff86e1f",
+      "author": "Andhrapradesh Society for Knowledge Networks (fonts.siliconandhra.org)",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/dhurjati/Dhurjati-Regular.ttf",
+      "sha256": "7f82ab141b77d263f9ea9b31b47faf50c11310f42fce6d9dffeaaa334909bbf9"
+    },
+    {
+      "path": "fonts/HindJalandhar-Bold.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Hind Jalandhar Bold",
+      "tags": [
+        "indian",
+        "gurmukhi",
+        "bold",
+        "clean",
+        "latin",
+        "display"
+      ],
+      "scripts": [
+        "latin",
+        "gurmukhi"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindjalandhar/OFL.txt",
+      "licence_sha256": "4b255eb44f613a8e426e195f0d0b7e10fcba1af7eb6047d9a7f4f3c449940e19",
+      "author": "Indian Type Foundry",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindjalandhar/HindJalandhar-Bold.ttf",
+      "sha256": "40ae9e8beea31bcf27e0a223424a5b904de716f6d3343c9425a268a7c04ac1a8"
+    },
+    {
+      "path": "fonts/HindKochi-Bold.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Hind Kochi Bold",
+      "tags": [
+        "indian",
+        "malayalam",
+        "bold",
+        "clean",
+        "latin",
+        "display"
+      ],
+      "scripts": [
+        "latin",
+        "malayalam"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindkochi/OFL.txt",
+      "licence_sha256": "4b255eb44f613a8e426e195f0d0b7e10fcba1af7eb6047d9a7f4f3c449940e19",
+      "author": "Indian Type Foundry",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindkochi/HindKochi-Bold.ttf",
+      "sha256": "0015eaed80482e33b9cf4c18941e3250915ca5b8bed428b8b0f9d952496f3726"
+    },
+    {
+      "path": "fonts/Kavivanar-Regular.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Kavivanar",
+      "tags": [
+        "indian",
+        "tamil",
+        "brush",
+        "expressive",
+        "latin",
+        "display",
+        "bold"
+      ],
+      "scripts": [
+        "latin",
+        "tamil"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/kavivanar/OFL.txt",
+      "licence_sha256": "0acef93ca37cf19eeb83a1c6a29b78b08377a211c8d80cd27626e210176828da",
+      "author": "Tharique Azeez",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/kavivanar/Kavivanar-Regular.ttf",
+      "sha256": "ab373a218ee8464fee6ed14ee864d5a6c5146ca0458f0a61678a1889fe44b710"
+    },
+    {
+      "path": "fonts/Mina-Bold.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Mina Bold",
+      "tags": [
+        "indian",
+        "bengali",
+        "geometric",
+        "modern",
+        "latin",
+        "display",
+        "bold"
+      ],
+      "scripts": [
+        "latin",
+        "bengali"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/mina/OFL.txt",
+      "licence_sha256": "d2875ded3e44e9ae53ea2b35e825dafffa19e82c5d14addb9f1150fcd7a3463d",
+      "author": "The Mina Project Authors",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/mina/Mina-Bold.ttf",
+      "sha256": "eb125869e00d5e2fa33baa03344923141f31a5f10e1ae3fa65143cb2739fc318"
+    },
+    {
+      "path": "fonts/Modak-Regular.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Modak",
+      "tags": [
+        "indian",
+        "devanagari",
+        "heavy",
+        "chunky",
+        "latin",
+        "display",
+        "bold"
+      ],
+      "scripts": [
+        "latin",
+        "devanagari"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/modak/OFL.txt",
+      "licence_sha256": "5fb0694694dc307d1eb0121689395e634b6329ff545acc53f55ad66a716b3cf1",
+      "author": "Ek Type (www.ektype.in)",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/modak/Modak-Regular.ttf",
+      "sha256": "9a96ba056ddcbb7d0c937c52f744ff5d71004a97689b1fd2cdbd678f314db245"
+    },
+    {
+      "path": "fonts/Mogra-Regular.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Mogra",
+      "tags": [
+        "indian",
+        "gujarati",
+        "bold",
+        "festive",
+        "latin",
+        "display"
+      ],
+      "scripts": [
+        "latin",
+        "gujarati"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/mogra/OFL.txt",
+      "licence_sha256": "889287344475d39b48b6c354fd025ea6f4b726e9b2785b70b5e335f754116984",
+      "author": "The Mogra Project Authors (https://github.com/lipiraval/mogra)",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/mogra/Mogra-Regular.ttf",
+      "sha256": "1d7133f5926cf5e7042b587b838bc5c5bcfe6c86b19157afd544c71a630159d8"
+    },
+    {
+      "path": "fonts/PalanquinDark-Bold.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Palanquin Dark Bold",
+      "tags": [
+        "indian",
+        "devanagari",
+        "heavy",
+        "punchy",
+        "latin",
+        "display",
+        "bold"
+      ],
+      "scripts": [
+        "latin",
+        "devanagari"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/palanquindark/OFL.txt",
+      "licence_sha256": "548890e4083028f04e5feba04b6e00554654d840aab81c8664eb66c2216a571b",
+      "author": "Pria Ravichandran",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/palanquindark/PalanquinDark-Bold.ttf",
+      "sha256": "8bf3591c758a3a35977b9af72c6a9639aa60c6652743ddb9cdc59dc1a30f7971"
+    },
+    {
+      "path": "fonts/Shrikhand-Regular.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Shrikhand",
+      "tags": [
+        "indian",
+        "gujarati",
+        "bold",
+        "script",
+        "latin",
+        "display"
+      ],
+      "scripts": [
+        "latin",
+        "gujarati"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/shrikhand/OFL.txt",
+      "licence_sha256": "325e890b8b26fe0a683c3ba24c506d902bdd7034d9c47bd7fa2bb72b5433b9c9",
+      "author": "Jonny Pinhorn",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/shrikhand/Shrikhand-Regular.ttf",
+      "sha256": "8ba32f6d6a96fb8dbc92fc1acfbc4d2123d5348063d89b2c3dd784e7afcb81af"
+    },
+    {
+      "path": "fonts/Tillana-ExtraBold.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Tillana ExtraBold",
+      "tags": [
+        "indian",
+        "devanagari",
+        "brush",
+        "dynamic",
+        "latin",
+        "display",
+        "bold"
+      ],
+      "scripts": [
+        "latin",
+        "devanagari"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/tillana/OFL.txt",
+      "licence_sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f",
+      "author": "Indian Type Foundry",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/tillana/Tillana-ExtraBold.ttf",
+      "sha256": "66e96f9cca864969fdf12311cb7157bab60d6c7d9a47d803ff06a40efd7dce25"
+    },
+    {
+      "path": "fonts/Timmana-Regular.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Timmana",
+      "tags": [
+        "indian",
+        "telugu",
+        "bold",
+        "poster",
+        "latin",
+        "display"
+      ],
+      "scripts": [
+        "latin",
+        "telugu"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/timmana/OFL.txt",
+      "licence_sha256": "f2fcbde4b8968400d661e7dcc23052b1885815c8e3b45323b26cbb833352f5de",
+      "author": "Andhrapradesh Society for Knowledge Networks (fonts.siliconandhra.org). Copyrigh",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/timmana/Timmana-Regular.ttf",
+      "sha256": "5882968b061fc3f45c0ff2868bc4becd16b1d5f385eca1a63e487af86b6d63c6"
+    },
+    {
+      "path": "fonts/YatraOne-Regular.ttf",
+      "kind": "font",
+      "group": "indian",
+      "title": "Yatra One",
+      "tags": [
+        "indian",
+        "devanagari",
+        "editorial",
+        "brush",
+        "latin",
+        "display",
+        "bold"
+      ],
+      "scripts": [
+        "latin",
+        "devanagari"
+      ],
+      "licence": "OFL-1.1",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/yatraone/OFL.txt",
+      "licence_sha256": "71e5222c549d85a1403b6e709b4328b81d7b51ba021b8bd20df89550da80c087",
+      "author": "The Yatra Project Authors",
+      "source_type": "url",
+      "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/yatraone/YatraOne-Regular.ttf",
+      "sha256": "c47a94a4edf30f4eae0ca1c84777f4b70bc350221b6249de6b64fefdded2d3cd"
     }
   ]
 }

@@ -1,0 +1,839 @@
+{
+  "pack": "music",
+  "name": "Background Music Loops",
+  "version": "1.0.0",
+  "about": "30 seamless looping stereo M4A background music tracks (lofi, synth, chiptune, tense, upbeat, jazz, funk) tagged with mood and BPM.",
+  "assets": [
+    {
+      "path": "music/lofi_rainy_window.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Rainy Window Lofi",
+      "tags": [
+        "music",
+        "chill",
+        "bpm-76",
+        "lofi",
+        "beats",
+        "study",
+        "warm"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio",
+      "source_type": "generated",
+      "generator": "music_loop",
+      "params": {
+        "style": "lofi",
+        "bpm": 76.0,
+        "bars": 8,
+        "root_midi": 60,
+        "seed": 11
+      },
+      "sha256": "03c88cb01fd52b993de1f59775cc18861dc7dc5ecbda8b4f12f5a11bd65c0d8d"
+    },
+    {
+      "path": "music/lofi_midnight_tea.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Midnight Tea Lofi",
+      "tags": [
+        "music",
+        "chill",
+        "bpm-84",
+        "lofi",
+        "jazz",
+        "cozy",
+        "night"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio",
+      "source_type": "generated",
+      "generator": "music_loop",
+      "params": {
+        "style": "lofi",
+        "bpm": 84.0,
+        "bars": 8,
+        "root_midi": 62,
+        "seed": 12
+      },
+      "sha256": "5690ee61bd21bd22ca514f74e90d409c6c1e74488e67594fb94a54b717257454"
+    },
+    {
+      "path": "music/lofi_dusty_vinyl.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Dusty Vinyl Study",
+      "tags": [
+        "music",
+        "chill",
+        "bpm-72",
+        "lofi",
+        "vinyl",
+        "calm",
+        "aesthetic"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio",
+      "source_type": "generated",
+      "generator": "music_loop",
+      "params": {
+        "style": "lofi",
+        "bpm": 72.0,
+        "bars": 8,
+        "root_midi": 65,
+        "seed": 13
+      },
+      "sha256": "1f5abd3f39e34e60917117a55a98623853ef1ccc4f91007fb7933ad6b2a07495"
+    },
+    {
+      "path": "music/lofi_sunset_chords.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Sunset Chords Lofi",
+      "tags": [
+        "music",
+        "chill",
+        "bpm-88",
+        "lofi",
+        "warm",
+        "vlog"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio",
+      "source_type": "generated",
+      "generator": "music_loop",
+      "params": {
+        "style": "lofi",
+        "bpm": 88.0,
+        "bars": 8,
+        "root_midi": 58,
+        "seed": 14
+      },
+      "sha256": "ab85ce74126ad9bcbd3a36aa78cb825db4c690b418525524a4fc76f32eb64184"
+    },
+    {
+      "path": "music/synth_neon_drive.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Neon Highway Synth",
+      "tags": [
+        "music",
+        "energetic",
+        "bpm-112",
+        "synthwave",
+        "retro",
+        "driving",
+        "electronic"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio",
+      "source_type": "generated",
+      "generator": "music_loop",
+      "params": {
+        "style": "synth",
+        "bpm": 112.0,
+        "bars": 8,
+        "root_midi": 57,
+        "seed": 21
+      },
+      "sha256": "2a322e5d1bf9ac67994f6c6799df8d55f87cce2838c33d266c483049f65a817a"
+    },
+    {
+      "path": "music/synth_midnight_arp.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Midnight Pulse Synth",
+      "tags": [
+        "music",
+        "moody",
+        "bpm-104",
+        "synth",
+        "arp",
+        "cyber",
+        "night"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio",
+      "source_type": "generated",
+      "generator": "music_loop",
+      "params": {
+        "style": "synth",
+        "bpm": 104.0,
+        "bars": 8,
+        "root_midi": 60,
+        "seed": 22
+      },
+      "sha256": "1130666a86f4d7f5a519caff4e27ef7632db3a2077910694829131e8fc6abf3b"
+    },
+    {
+      "path": "music/synth_arcade_dawn.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Arcade Dawn Synthwave",
+      "tags": [
+        "music",
+        "upbeat",
+        "bpm-120",
+        "synthwave",
+        "arcade",
+        "bright",
+        "tech"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio",
+      "source_type": "generated",
+      "generator": "music_loop",
+      "params": {
+        "style": "synth",
+        "bpm": 120.0,
+        "bars": 12,
+        "root_midi": 64,
+        "seed": 23
+      },
+      "sha256": "2bdef8fccd5f9c841ad202903fa35e46cd3d7aa0833e6b13c61d91cfd5978721"
+    },
+    {
+      "path": "music/chiptune_level_one.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Level One 8-Bit",
+      "tags": [
+        "music",
+        "playful",
+        "bpm-132",
+        "chiptune",
+        "8bit",
+        "gaming",
+        "retro"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio",
+      "source_type": "generated",
+      "generator": "music_loop",
+      "params": {
+        "style": "chiptune",
+        "bpm": 132.0,
+        "bars": 12,
+        "root_midi": 60,
+        "seed": 31
+      },
+      "sha256": "b87179180c232d93fa7b1d4af3ed49277b833588dcd0aaa70866070d589c23e4"
+    },
+    {
+      "path": "music/chiptune_boss_rush.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Boss Rush 8-Bit",
+      "tags": [
+        "music",
+        "energetic",
+        "bpm-144",
+        "chiptune",
+        "gaming",
+        "fast",
+        "pixel"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio",
+      "source_type": "generated",
+      "generator": "music_loop",
+      "params": {
+        "style": "chiptune",
+        "bpm": 144.0,
+        "bars": 12,
+        "root_midi": 62,
+        "seed": 32
+      },
+      "sha256": "5240ef8172e110f70b48b39dc62e7297485f88ef15aeb5bc6a15ca77815fc5b0"
+    },
+    {
+      "path": "music/chiptune_coin_dash.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Coin Dash Chiptune",
+      "tags": [
+        "music",
+        "upbeat",
+        "bpm-126",
+        "chiptune",
+        "happy",
+        "arcade",
+        "pixel"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio",
+      "source_type": "generated",
+      "generator": "music_loop",
+      "params": {
+        "style": "chiptune",
+        "bpm": 126.0,
+        "bars": 12,
+        "root_midi": 67,
+        "seed": 33
+      },
+      "sha256": "be9f3130f916ac49f08a9ee934cd5ec86cac5a284bed9f80345d7216a20fbb5a"
+    },
+    {
+      "path": "music/tense_stealth_pulse.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Stealth Pulse Bed",
+      "tags": [
+        "music",
+        "tense",
+        "bpm-96",
+        "suspense",
+        "stealth",
+        "dark"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio",
+      "source_type": "generated",
+      "generator": "music_loop",
+      "params": {
+        "style": "tense",
+        "bpm": 96.0,
+        "bars": 8,
+        "root_midi": 53,
+        "seed": 41
+      },
+      "sha256": "324e1e39af67d2b8922ba38c38b1a1c58f689422d4033ba286c0e6730082d45e"
+    },
+    {
+      "path": "music/tense_clockwork_thrill.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Clockwork Thriller",
+      "tags": [
+        "music",
+        "tense",
+        "bpm-110",
+        "thriller",
+        "mystery",
+        "dark"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio",
+      "source_type": "generated",
+      "generator": "music_loop",
+      "params": {
+        "style": "tense",
+        "bpm": 110.0,
+        "bars": 8,
+        "root_midi": 55,
+        "seed": 42
+      },
+      "sha256": "1125c25c4f4b2a00e357d3ad073b3c82da27405a4c49a45a6e3d8fbd1c113127"
+    },
+    {
+      "path": "music/tense_boss_countdown.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Dark Shadow Tension",
+      "tags": [
+        "music",
+        "tense",
+        "bpm-100",
+        "drama",
+        "horror",
+        "sub"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio",
+      "source_type": "generated",
+      "generator": "music_loop",
+      "params": {
+        "style": "tense",
+        "bpm": 100.0,
+        "bars": 8,
+        "root_midi": 50,
+        "seed": 43
+      },
+      "sha256": "127089ba6fc7095172cfa97432406c7c38d0ebb5d448ab020ee3b3746fedeac0"
+    },
+    {
+      "path": "music/upbeat_morning_bounce.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Morning Vlog Bounce",
+      "tags": [
+        "music",
+        "upbeat",
+        "bpm-116",
+        "vlog",
+        "happy",
+        "pop"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio",
+      "source_type": "generated",
+      "generator": "music_loop",
+      "params": {
+        "style": "upbeat",
+        "bpm": 116.0,
+        "bars": 8,
+        "root_midi": 65,
+        "seed": 51
+      },
+      "sha256": "75eafd699d78d06d2a3de0b4715134945ff1e961b97317bce4592c66c2b829e8"
+    },
+    {
+      "path": "music/upbeat_creator_pop.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Creator Showcase Pop",
+      "tags": [
+        "music",
+        "upbeat",
+        "bpm-124",
+        "bright",
+        "lifestyle",
+        "pop"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio",
+      "source_type": "generated",
+      "generator": "music_loop",
+      "params": {
+        "style": "upbeat",
+        "bpm": 124.0,
+        "bars": 12,
+        "root_midi": 60,
+        "seed": 52
+      },
+      "sha256": "5abfeaf2cba60348e4a15cd5decb1cf1dd345234239d8cce60c86fa1dfb5d454"
+    },
+    {
+      "path": "music/upbeat_golden_walk.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Sunny Street Groove",
+      "tags": [
+        "music",
+        "happy",
+        "bpm-108",
+        "upbeat",
+        "groove",
+        "sunny",
+        "travel"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Ferrocast Studio",
+      "source_type": "generated",
+      "generator": "music_loop",
+      "params": {
+        "style": "upbeat",
+        "bpm": 108.0,
+        "bars": 8,
+        "root_midi": 67,
+        "seed": 53
+      },
+      "sha256": "9ee5d58f94c820167c7cf23888f814df442714826b34aec51fa559137d90aabe"
+    },
+    {
+      "path": "music/be_chillin_loop.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Be Chillin Acoustic",
+      "tags": [
+        "music",
+        "chill",
+        "bpm-90",
+        "acoustic",
+        "guitar",
+        "vlog",
+        "warm"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/LICENSE",
+      "licence_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "author": "Alexander Nakarada",
+      "source_type": "url_music_loop",
+      "url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/freepd.com/Be%20Chillin.mp3",
+      "source_sha256": "1abaa9455ced505f10306b34d1fe569a43be28809ae39e62f422c69f312a74cb",
+      "params": {
+        "start_s": 8.0,
+        "dur_s": 24.0,
+        "fade_s": 0.45
+      },
+      "sha256": "363278b12f315503353f4a216e0280c1f8d0a00cbf3a849f662289a57342e5a9"
+    },
+    {
+      "path": "music/be_jammin_loop.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Be Jammin Groove",
+      "tags": [
+        "music",
+        "upbeat",
+        "bpm-112",
+        "funk",
+        "groove",
+        "guitar",
+        "fun"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/LICENSE",
+      "licence_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "author": "Alexander Nakarada",
+      "source_type": "url_music_loop",
+      "url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/freepd.com/Be%20Jammin.mp3",
+      "source_sha256": "139cde03b105145029821b40567f97e3a973c2c5e2b4fce59b68a08a5b9485c3",
+      "params": {
+        "start_s": 8.0,
+        "dur_s": 24.0,
+        "fade_s": 0.45
+      },
+      "sha256": "eb93ce32f6791ca3318238f3b17c744641ea3b5516ea92316e44ed33701e0ff2"
+    },
+    {
+      "path": "music/ambient_bongos_loop.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Ambient Bongos Bed",
+      "tags": [
+        "music",
+        "calm",
+        "bpm-105",
+        "percussion",
+        "travel",
+        "chill",
+        "bongos"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/LICENSE",
+      "licence_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "author": "Alexander Nakarada",
+      "source_type": "url_music_loop",
+      "url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/freepd.com/Ambient%20Bongos.mp3",
+      "source_sha256": "cbd322a98e79909eb2c3747a874310f299da891ee2f9440083fa54bc5bc86e89",
+      "params": {
+        "start_s": 6.0,
+        "dur_s": 24.0,
+        "fade_s": 0.45
+      },
+      "sha256": "a259dcb6dc27eb83e2f861272668ff4a27a8df43b492f04bc0a6f1b8fd5c2905"
+    },
+    {
+      "path": "music/bit_bit_loop.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Bit Bit Arcade Loop",
+      "tags": [
+        "music",
+        "playful",
+        "bpm-125",
+        "arcade",
+        "electronic",
+        "gaming",
+        "quirky"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/LICENSE",
+      "licence_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "author": "Kevin MacLeod",
+      "source_type": "url_music_loop",
+      "url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/freepd.com/Bit%20Bit%20Loop.mp3",
+      "source_sha256": "9316e9f2a0180411f1ee2cbb79c8d3352fef1088a9e35fd05ba0ba4c4e1f6869",
+      "params": {
+        "start_s": 0.0,
+        "dur_s": 25.6,
+        "fade_s": 0.35
+      },
+      "sha256": "71c62fd74af9531691f615658777034c53cf9e20b2a731fb08b3e62042bc5c8d"
+    },
+    {
+      "path": "music/bollywood_groove_loop.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Bollywood Dance Groove",
+      "tags": [
+        "music",
+        "energetic",
+        "bpm-120",
+        "india",
+        "dance",
+        "percussion",
+        "festive"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/LICENSE",
+      "licence_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "author": "Kevin MacLeod",
+      "source_type": "url_music_loop",
+      "url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/freepd.com/Bollywood%20Groove.mp3",
+      "source_sha256": "3b4249f3027222d46f7cf0a9dd89dba1ec8d7c949bd11b7983289232f323480f",
+      "params": {
+        "start_s": 8.0,
+        "dur_s": 24.0,
+        "fade_s": 0.45
+      },
+      "sha256": "3cf37dba360d9c561340f3ae0542e07e5672c1abf7d34e5d882d94db90581abd"
+    },
+    {
+      "path": "music/comic_mischief_loop.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Comic Mischief Game",
+      "tags": [
+        "music",
+        "playful",
+        "bpm-180",
+        "comedy",
+        "cartoon",
+        "gaming",
+        "quirky"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/LICENSE",
+      "licence_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "author": "Kevin MacLeod",
+      "source_type": "url_music_loop",
+      "url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/freepd.com/Comic%20Game%20Loop%20-%20Mischief.mp3",
+      "source_sha256": "e90b8f67d668f2e561ba6ce822050d0bcd4303961cdc120ef377e692f7635a7f",
+      "params": {
+        "start_s": 0.0,
+        "dur_s": 21.3,
+        "fade_s": 0.35
+      },
+      "sha256": "d61517283676da4d6793b5d542033253b87cbd29c6b97f8e102b3e41300c159d"
+    },
+    {
+      "path": "music/compy_jazz_loop.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Late Night Compy Jazz",
+      "tags": [
+        "music",
+        "chill",
+        "bpm-100",
+        "jazz",
+        "cafe",
+        "piano",
+        "smooth"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/LICENSE",
+      "licence_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "author": "Kevin MacLeod",
+      "source_type": "url_music_loop",
+      "url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/freepd.com/Compy%20Jazz.mp3",
+      "source_sha256": "bd7e017374891f01dc5ffad74880ecb773131ffe3706f60c49c1aa79cc2e3f24",
+      "params": {
+        "start_s": 9.6,
+        "dur_s": 24.0,
+        "fade_s": 0.45
+      },
+      "sha256": "01007a9ddb4feccd7ff0f2c57e224840e809c83b8d78f0cdf87923b836e2fe6a"
+    },
+    {
+      "path": "music/flutey_jazz_loop.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Breezy Flute Jazz",
+      "tags": [
+        "music",
+        "upbeat",
+        "bpm-100",
+        "jazz",
+        "flute",
+        "lifestyle",
+        "light"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/LICENSE",
+      "licence_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "author": "Kevin MacLeod",
+      "source_type": "url_music_loop",
+      "url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/freepd.com/Flutey%20Jazz.mp3",
+      "source_sha256": "3f215025780c179b138de83364ab6bd6e922fc57efe4688d3f570bf93105e103",
+      "params": {
+        "start_s": 9.6,
+        "dur_s": 24.0,
+        "fade_s": 0.45
+      },
+      "sha256": "ce70bd016f5839f931842f201a2424fbc1a276886066c1c04a58cc75e7b894ba"
+    },
+    {
+      "path": "music/funkeriffic_loop.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Funkeriffic Bass Beat",
+      "tags": [
+        "music",
+        "groovy",
+        "bpm-108",
+        "funk",
+        "bass",
+        "groove",
+        "retro"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/LICENSE",
+      "licence_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "author": "Kevin MacLeod",
+      "source_type": "url_music_loop",
+      "url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/freepd.com/Funkeriffic.mp3",
+      "source_sha256": "e30cdab0e7e3c0d9fd7169f51c187356bed5d48b69ddd68a0ce5847e3929b235",
+      "params": {
+        "start_s": 8.0,
+        "dur_s": 24.0,
+        "fade_s": 0.45
+      },
+      "sha256": "4d363fdc263a6266e735694687d3ba1fcde14cd58c9b05fc7ab91439675382ac"
+    },
+    {
+      "path": "music/funky_energy_loop.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Funky Energy Drive",
+      "tags": [
+        "music",
+        "energetic",
+        "bpm-118",
+        "funk",
+        "action",
+        "beat"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/LICENSE",
+      "licence_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "author": "Kevin MacLeod",
+      "source_type": "url_music_loop",
+      "url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/freepd.com/Funky%20Energy%20Loop.mp3",
+      "source_sha256": "b7990b4287cc345b2f42af743c96e26e126b2b03adfad661961a28640fb94c55",
+      "params": {
+        "start_s": 4.0,
+        "dur_s": 24.0,
+        "fade_s": 0.45
+      },
+      "sha256": "426aa08740ac08d7233caef6014c06dde97825b847906b2f9754a71d793a82d4"
+    },
+    {
+      "path": "music/meditating_beat_loop.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Meditating Calm Pulse",
+      "tags": [
+        "music",
+        "calm",
+        "bpm-85",
+        "ambient",
+        "meditation",
+        "soft",
+        "focus"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/LICENSE",
+      "licence_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "author": "Kevin MacLeod",
+      "source_type": "url_music_loop",
+      "url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/freepd.com/Meditating%20Beat.mp3",
+      "source_sha256": "e498c2015a413e6cba5ab8dbef2a60cdebf7c4d4a97f9edd84851752ff49d3b6",
+      "params": {
+        "start_s": 8.0,
+        "dur_s": 26.0,
+        "fade_s": 0.5
+      },
+      "sha256": "20a942d69430036be6c526496bc314f6d2b93fc5739b90b170a4c39dd252bb60"
+    },
+    {
+      "path": "music/arpent_synth_loop.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Arpent Happy Synth",
+      "tags": [
+        "music",
+        "happy",
+        "bpm-120",
+        "electronic",
+        "arp",
+        "bright"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/LICENSE",
+      "licence_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "author": "Kevin MacLeod",
+      "source_type": "url_music_loop",
+      "url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/freepd.com/Arpent.mp3",
+      "source_sha256": "ef06d8b524c196a31954dfb1f3261e7d37459e43f4afd9df31ee2965c6094a56",
+      "params": {
+        "start_s": 8.0,
+        "dur_s": 24.0,
+        "fade_s": 0.45
+      },
+      "sha256": "acc4da84a2b23504c9b5506a53df94e595211a51f141247f0cdf6195c9567110"
+    },
+    {
+      "path": "music/goodnightmare_synth.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Goodnightmare 80s Synth",
+      "tags": [
+        "music",
+        "tense",
+        "bpm-120",
+        "synth",
+        "80s",
+        "dark",
+        "action"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/LICENSE",
+      "licence_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "author": "Kevin MacLeod",
+      "source_type": "url_music_loop",
+      "url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/freepd.com/Goodnightmare.mp3",
+      "source_sha256": "b3793f15317a70bbbd857fa4a77872a42bcdc27445f25bce397bb7a442f91b9c",
+      "params": {
+        "start_s": 8.0,
+        "dur_s": 24.0,
+        "fade_s": 0.45
+      },
+      "sha256": "44c0944d35e9d855139127d311a42da5fbe4c0d4280a2012c7c2a389063819d5"
+    },
+    {
+      "path": "music/dreams_of_vain_cinema.m4a",
+      "kind": "sound",
+      "group": "music",
+      "title": "Dreams of Vain Cinema",
+      "tags": [
+        "music",
+        "cinematic",
+        "bpm-90",
+        "orchestral",
+        "emotional",
+        "drama"
+      ],
+      "licence": "CC0-1.0",
+      "licence_url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/LICENSE",
+      "licence_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "author": "Rafael Krux",
+      "source_type": "url_music_loop",
+      "url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/655388f987eacf6d08d73080fcc3e727f267bfde/freepd.com/Dreams%20of%20Vain.mp3",
+      "source_sha256": "9891b7815c32d914858ae21a8328cc782d0dcc6a5e8f8cd30cb6c95e0b6cf6c8",
+      "params": {
+        "start_s": 8.0,
+        "dur_s": 26.0,
+        "fade_s": 0.5
+      },
+      "sha256": "39da64847b307cba35a9ea792ebd55919718865bcd54dabdfa4f50cff1d8f8ef"
+    }
+  ]
+}
